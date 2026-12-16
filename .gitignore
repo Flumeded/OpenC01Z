@@ -1,0 +1,14 @@
+**/.deps
+**/__pycache__/
+*.pyc
+firmware/out/
+*.zigbee
+*.bin
+backups/
+logs/
+.venv/
+.DS_Store
+node_modules/
+analysis/recovered/ghidra/
+*.log
+*.elf

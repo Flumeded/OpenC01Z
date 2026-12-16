@@ -1,0 +1,131 @@
+symbol	address	object_or_binding	reference_sites	section_bytes
+zb_buf_allocate	000014c8	code	0003793e,00048cf6,00055ffc	0
+tl_zbTaskPost	00001618	code	000370ea,00050b40	0
+ev_timer_taskCancel	0002b4bc	code	00048fde,0004ebc2	0
+nv_flashReadByIndex	0002c54c	code	000502f4,000503c6	0
+nv_itemDeleteByIndex	0002c584	code	0005034e,000503e4	0
+nv_flashWriteNew	0002c694	code	0005031e,00050368	0
+nv_flashReadNew	0002ca8c	code	000502c6,00050390	0
+listHead	0002cf38	code	00032c92,00046602	0
+listRemove	0002cf58	code	00046664	0
+listLength	0002cf84	code	00032c80,000465f6	0
+memcmp	0002cfa8	code	00032cda,00032cf2,00050302,000503d4	0
+memset	0002d00c	code	00032626,00049046,00055ab0	0
+memcpy	0002d05c	code	00033908,00033914,00033924,0003415c,00034174,0004673e,0004c00e,0004e548,0004e55c,0004ea2a,0004eab2,0004eac4,0004ee8e,00050536,00050540,000529da,00053676,00054f5c,00054f7e,00054fc8,00054fda,00055ce4,00055cfe,00055f26,00055f32,00055f4e,00055f82,00055fd6,0005600a,00056014,00056020	0
+brcTransRecordEntryGet	000308f0	code	000505d2	0
+zbBufferSizeGet	0003090c	code	0003261a	0
+is_ev_buf	0003116c	code	00032a66	0
+ev_buf_free	000311b0	code	0004666a	0
+tl_zbBufferInit	00032618	zb_buffer.o		116
+tl_phyRxBufTozbBuf	0003268c	zb_buffer.o		12
+zb_buf_free	00032698	code	00033ea6,00033ede,00035052,00046734,00049020,00055a9c	0
+tl_bufInitalloc	000328c4	zb_buffer.o	000335d2,00048d04,0004ee5a,000527c4,000529c6,00054f48,00054fb2,00055cba,00055f02,00055fae	24
+is_zb_buf	00032914	zb_buffer.o	00032a58	40
+zb_info_save	00032958	code	&000370f0	0
+drv_u32Rand	00032a48	code	0004d7ea	0
+buf_type_get	00032a54	zb_task_queue.o		32
+tl_zbPrimitivePost	00032c14	code	00037950,00037c58,00046748,000469b4	0
+tl_zbMacPendingDataSearch	00032c74	mac_indirect_data.o		140
+nwkEndDevTimeoutRspCmdSend	000335c4	nwk_endDev_timeout.o		48
+nwkRouteReplySendDelay	000338e8	nwk_route_disc.o		104
+gpTxQueueListClear	00033e8c	dGP_stub.o		48
+gpTxQueueListReplace	00033ebc	dGP_stub.o		60
+gpTxQueueInit	00033ef8	code	00034040	0
+gpDataIndSecReqTabInit	00034020	code	00034044	0
+gpStubCbInit	0003403c	dGP_stub.o		24
+gpNwkHdrParse	00034118	dGP_stub.o		156
+gpTxQueueCheck	00034efc	code	00035044	0
+gpDataReq	00035024	dGP_stub.o		52
+gpAliasSrcAddrDerived	00035564	gp_base.o		116
+aps_get_handle	000366b8	aps.o		20
+zdo_af_get_rejoin_duration	00036c84	zdo.o		12
+zdo_af_get_rejoin_backoff_time	00036c9c	zdo.o		12
+zdo_af_get_nwk_time_btwn_scans	00036cc0	zdo.o		12
+zdo_channel_page2num	00036f74	zdo.o		36
+zdo_nlmeChannelShift	000370d0	zb_api.o		36
+zdo_nlmePermitJoinReq	00037938	zdo_nwk_manager.o		32
+zdoMgmtLeaveCmdProcessCb	00037c50	zdp_services.o		20
+tl_zbMacChannelSet	0004539c	code	000370e2	0
+tl_zbMacTxConfirmCb	000454a8	code	0004665c	0
+tl_zbMacBeaconRequestCb	00045e3c	code	00045eb0	0
+tl_zbMacMlmeBeaconSendConfirm	00045e9c	mac_cr_coordinator.o		32
+macIndirPeriodic	000465f0	mac_indirect_data.o		140
+tl_zbMlmeCmdOrphanNotifyRecvd	00046728	mac_mlme.o		40
+tl_zbMacResetRequestHandler	000469a8	mac_mlme.o		20
+aps_txBufInit	00048cec	aps.o		36
+apsDataFragmentRcvWinClear	00048fc0	aps_data.o		156
+aps_nwk_data_confirm_cb	0004a414	code	&00050b48	0
+tl_zbApsPibSet	0004bff8	aps_me.o		32
+ss_devKeyPairSave	0004cf84	code	0004e562	0
+ss_tlChallengeGen	0004d7dc	ss_tlCCM.o		32
+ss_zdoLinkKeyConfigure	0004e534	ss_zdoSecurityME.o		56
+nwkHdrParse	0004ea20	nwk_common.o		176
+getNwkHdrSize	0004ead0	nwk_common.o		60
+tl_zbNwkLinkStatusStop	0004ebac	nwk_link_status.o		36
+nwkLinkStatusCmdSend	0004ee34	nwk_link_status.o		120
+tl_zbNwkSendLinkStatus	0004eeac	code	0004f0ae	0
+tl_zbNwkLinkStatusStart	0004f0ac	nwk_link_status.o		32
+tl_addrMapListAdd	0004f850	nwk_addr_map.o		116
+tl_addrMapListDelete	0004f8c4	nwk_addr_map.o		268
+tl_zbExtAddrPtrByShortAddr	0004fc04	nwk_addr_map.o		108
+nwk_bindAddrInfoUpdate	000502a4	nwk_addr_map.o		204
+nwk_bindAddrInfoDelete	00050370	nwk_addr_map.o		140
+nwkMsgSendCb	00050528	nwk_pend.o		44
+nwkBrcTransTabEntryRst	00050554	code	000505d6	0
+nwkBrcTransTabInit	000505c4	nwk_brc.o		40
+nwkBrcCheckDevMatch	00050aec	nwk_brc.o		60
+nwkNldeDataCnf	00050b34	nwk_data.o	00055a64	24
+nwk_tx	00050f3c	code	000527e8,000529fe,00055f6c	0
+nwk_fwdPacket	0005103c	code	000335ee,0004eea0,0005054c,00054f90,00054fec,00055d10,00055fe8	0
+tl_zbNwkSendRejoinReqCmd	000527b4	nwk_join.o		60
+tl_zbNwkSendRejoinRespCmd	000529a4	nwk_join.o		108
+tl_zbBeaconSurveyResultReset	00054d50	nwk_discovery.o		12
+nwkReportCmdSend	00054f24	nwk_panid_conflict.o		120
+nwkUpdateCmdSend	00054f9c	nwk_panid_conflict.o		92
+nwkTxDataPendTabEntryClear	00055554	code	00055a72	0
+nwkTxDataPendTabEntryRtDiscFind	00055620	code	00055a3e,00055a7a	0
+nwkDiscDataPendClear	00055a38	nwk_route_disc.o		112
+nwkRouteDiscTabEntryRst	00055aa8	nwk_route_disc.o	00055b36	36
+nwkRouteDiscTabInit	00055b28	nwk_route_disc.o		32
+nwkRouteDiscEntryFind	00055b48	nwk_route_disc.o		60
+nwkRouteDiscEntryDstFind	00055b84	nwk_route_disc.o		52
+nwkRouteDiscEntryCreate	00055bf0	nwk_route_disc.o		164
+nwkRouteReqCmdSend	00055c94	nwk_route_disc.o		140
+nwkRouteReplyCmdSend	00055ed0	nwk_route_disc.o		192
+nwkRouteRecordCmdSend	00055f90	nwk_route_disc.o		100
+nwkRouteDiscCachePacketCopy	00055ff4	nwk_route_disc.o		60
+nwkRouteReplySend	00056278	code	0003393e	0
+nwkRouteDiscStart	0005636c	code	00056f5a	0
+nwkTxDataRouteDiscStart	00056f34	nwk_route_disc.o		48
+nwkRoutingTabEntryClear	00057144	nwk_routing.o	0005717e,00057506	40
+nwkRoutingTabInit	0005716c	nwk_routing.o	0005719a	44
+nwkRoutingTabRst	00057198	nwk_routing.o		8
+nwkRoutingTabActiveNumGet	000571a0	nwk_routing.o		56
+nwkRoutingTabEntryDstActiveGet	000571d8	nwk_routing.o		80
+nwkRoutingTabEntryNextHopActiveGet	00057228	nwk_routing.o		80
+nwkRoutingTabEntryFind	00057278	nwk_routing.o		104
+nwkRoutingTabEntryDstFind	000572e0	nwk_routing.o		84
+nwkRoutingTabGetNextHop	00057448	nwk_routing.o		128
+nwkRoutingTabEntryDstDel	000574c8	nwk_routing.o		88
+nwkSrcRouteRequiredClear	000576cc	nwk_routing.o		96
+nwkRoutingTabPeriodic	00057834	nwk_routing.o		112
+NWK_BRC_TRANSTBL_SIZE	00843472	data	000505e8	0
+RX_ZBBUF_OFFSET	0084347f	data	00032694	0
+ZB_BUF_POOL_SIZE	00843484	data	00032688,00032938	0
+ROUTING_TABLE_SIZE	0084348a	data	00057190,000571d0,00057220,00057270,000572d8,0005732c,000574bc,00057518,00057724,00057898	0
+aps_handle	0084781c	aps.o:.bss.aps_handle	000366c8	0
+macPendingQueue_list	00847970	mac_indirect_data.o:.bss.macPendingQueue_list	00032cfc,00046678	0
+linkStExpiry	00847988	nwk_link_status.o:.bss.linkStExpiry	0004ebc8,0004f0c8	0
+linkStTimer	0084798c	nwk_link_status.o:.bss.linkStTimer	0004ebcc	0
+g_beaconSurveyResult	008479ac	nwk_discovery.o:.bss.g_beaconSurveyResult	00054d58	0
+g_routeDiscTabCnt	008479c5	nwk_route_disc.o:.bss.g_routeDiscTabCnt	00055c90	0
+gpStubCb	00847a68	dGP_stub.o:.bss.gpStubCb	00034050	0
+g_zbInfo	00847e00	data	0004f0c4,00050b24	0
+zdo_cfg_attributes	008483b0	data	00036c8c,00036ca4,00036cc8	0
+g_mPool	00849c64	data	00032684,00032934+8	0
+g_nwkAddrMap	0084b9ac	data	0004f8c0,0004f9cc,0004fc6c	0
+g_routingTab	0084c3b8	data	00057194,000571d4+4,00057224+4,00057274+4,000572dc+4,00057330,000574c0,0005751c,00057728,0005789c+4,000578a0	0
+g_zbMacCtx	0084d678	data	00045eb8	0
+g_routeDiscTab	0084d770	data	00055b44,00055b80+16,00055bb4+21,00055c8c+21	0
+g_apsDataFragmentRcvWin	0084d85c	aps_data.o:.bss.g_apsDataFragmentRcvWin	00049058	0
+aps_ib	0084da0c	data	0004c014+4	0

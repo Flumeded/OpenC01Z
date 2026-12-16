@@ -1,0 +1,2392 @@
+image	entry	ghidra_name	documented_role	sdk_matches	sdk_names_inferred_from_callers	timer_argument	decompilation
+boot	00000000	boot_reset_vector	boot_reset_vector			0	ok
+boot	00000010	boot_irq_vector	boot_irq_vector			0	ok
+boot	00000086	boot_reset	boot_reset			0	ok
+boot	00000170	boot_irq_entry	boot_irq_entry			0	ok
+boot	00006000	delay_us_16ticks	delay_us_16ticks		sleep_us	0	ok
+boot	00006014	analog_calibration_sequence	analog_calibration_sequence			0	ok
+boot	00006068	spi_send_address24	spi_send_address24	flash_send_addr		0	ok
+boot	000060a8	spi_begin_opcode	spi_begin_opcode	flash_send_cmd	flash_send_cmd	0	ok
+boot	000060d4	spi_wait_flash_ready	spi_wait_flash_ready	flash_wait_done		0	ok
+boot	00006118	boot_flash_sector_erase	boot_flash_sector_erase			0	ok
+boot	0000614c	boot_flash_page_program	boot_flash_page_program			0	ok
+boot	000061a8	boot_flash_read	boot_flash_read			0	ok
+boot	00006220	spi_read_flash_status	spi_read_flash_status			0	ok
+boot	0000625c	spi_set_flash_status	spi_set_flash_status			0	ok
+boot	000062c4	spi_block_command_52	spi_block_command_52			0	ok
+boot	000062f8	spi_block_command_d8	spi_block_command_d8			0	ok
+boot	0000632c	spi_enter_deep_power_down	spi_enter_deep_power_down			0	ok
+boot	00006354	spi_release_deep_power_down	spi_release_deep_power_down			0	ok
+boot	0000637c	spi_address_command_81	spi_address_command_81			0	ok
+boot	000063b0	spi_command_60	spi_command_60			0	ok
+boot	000063dc	sequence_flash_sleep_and_analog_power	sequence_flash_sleep_and_analog_power			0	ok
+boot	00006494	read_stable_counter	read_stable_counter			0	ok
+boot	000064fc	apply_boot_register_config	apply_boot_register_config			0	ok
+boot	00006524	cpu_set_gpio_wakeup	cpu_set_gpio_wakeup	cpu_set_gpio_wakeup		0	ok
+boot	0000658c	analog_read	analog_read	analog_read		0	ok
+boot	000065cc	analog_write	analog_write	analog_write		0	ok
+boot	00006610	empty_boot_interrupt_hook	empty_boot_interrupt_hook			0	ok
+boot	00006614	persist_boot_record	persist_boot_record			0	ok
+boot	00006638	factory_boot_dispatch	factory_boot_dispatch			0	ok
+boot	00006830	branch_to_r3	branch_to_r3			0	ok
+boot	00006834	select_boot_clock	select_boot_clock			0	ok
+boot	00006880	set_boot_timer_threshold	set_boot_timer_threshold			0	ok
+boot	000068b8	run_boot_command_table	run_boot_command_table			0	ok
+boot	00006938	update_analog_bit_field	update_analog_bit_field			0	ok
+application	00000000	application_reset_vector	application_reset_vector			0	ok
+application	00000010	application_irq_vector	application_irq_vector			0	ok
+application	00000020	FUN_00000020	request_processor_suspend			0	ok
+application	00000050	FUN_00000050	copy_initialized_application_data			0	ok
+application	00000070	FUN_00000070	clear_application_bss			0	ok
+application	00000086	application_reset	initialize_application_reset_state			0	ok
+application	00000190	FUN_00000190	save_and_restore_application_irq_context			0	ok
+application	000001c0	sub_0001c0	select_framework_timer_slot			0	ok
+application	00000244	unreferenced_prologue_00000244	poll_32_timer_slots			0	ok
+application	000002f0	FUN_000002f0	invoke_32_slot_timer_callback			0	ok
+application	000002f4	FUN_000002f4	commissioning_elapsed_ms_with_rollover			0	ok
+application	00000304	sub_000304	stage_received_frame_for_observer			0	ok
+application	00000388	FUN_00000388	send_flash_address_msb_first	flash_send_addr		0	ok
+application	000003c8	sub_0003c8	send_spi_flash_command	flash_send_cmd	flash_send_cmd	0	ok
+application	000003f4	sub_0003f4	poll_flash_write_in_progress	flash_wait_done		0	ok
+application	00000438	sub_000438	issue_sector_erase_and_wait_ready			0	ok
+application	0000048c	sub_00048c	program_one_flash_page_fragment			0	ok
+application	00000520	sub_000520	read_spi_flash_bytes			0	ok
+application	000005a8	unreferenced_prologue_000005a8	send_flash_deep_power_down			0	ok
+application	000005d0	unreferenced_prologue_000005d0	release_flash_power_down_and_poll_ready			0	ok
+application	000005f8	sub_0005f8	write_low_flash_status_byte			0	ok
+application	00000648	sub_000648	clear_low_flash_status_byte			0	ok
+application	00000690	sub_000690	read_low_flash_status_byte			0	ok
+application	000006cc	sub_0006cc	read_three_byte_flash_jedec_id			0	ok
+application	00000734	sub_000734	read_sixteen_flash_identity_bytes			0	ok
+application	000007e4	sub_0007e4	select_and_validate_flash_uid_read			0	ok
+application	00000874	unreferenced_prologue_00000874	suspend_with_flash_asleep_and_restore_ram_word			0	ok
+application	00000944	unreferenced_prologue_00000944	read_stable_clock_capture			0	ok
+application	000009ac	sub_0009ac	initialize_peripherals_and_calibrate_32k			0	ok
+application	00000a70	FUN_00000a70	read_radio_deadline_clock			0	ok
+application	00000a7c	FUN_00000a7c	disable_external_radio_front_end			0	ok
+application	00000ac4	sub_000ac4	select_phy_transmit_receive_or_idle		rf_setTrxState	0	ok
+application	00000bc4	sub_000bc4	start_staged_radio_transmission			0	ok
+application	00000be8	sub_000be8	assess_channel_from_mean_rssi			0	ok
+application	00000c54	sub_000c54	handle_radio_receive_irq			0	ok
+application	00000f8c	sub_000f8c	handle_radio_transmit_complete_irq			0	ok
+application	00001024	FUN_00001024	return_from_flash_timing_hook			0	ok
+application	00001028	sub_001028	dispatch_application_interrupt_sources			0	ok
+application	0000113c	sub_00113c	analog_read	analog_read	analog_read	0	ok
+application	0000117c	sub_00117c	analog_write	analog_write	analog_write	0	ok
+application	000011bc	FUN_000011bc	request_chip_reboot			0	ok
+application	000011c8	FUN_000011c8	wait_microseconds_at_16_ticks_per_us		sleep_us	0	ok
+application	000011dc	rf_set_channel	rf_set_channel	rf_set_channel		0	ok
+application	00001278	sub_001278	restore_rf_mode_on_channel_change			0	ok
+application	00001318	rf_tx_pkt	rf_tx_pkt	rf_tx_pkt		0	ok
+application	0000133c	sub_00133c	allocate_stack_buffer			0	ok
+application	000014c8	sub_0014c8	request_stack_buffer		zb_buf_allocate	0	ok
+application	000014d0	sub_0014d0	allocate_radio_dma_receive_area			0	ok
+application	000014ec	sub_0014ec	enqueue_stack_work_record			0	ok
+application	00001618	sub_001618	post_stack_callback		tl_zbTaskPost	0	ok
+application	0000166c	FUN_0000166c	compute_mac_header_length_from_frame_control			0	ok
+application	000016a8	sub_0016a8	select_pending_frame_for_child			0	ok
+application	00001764	sub_001764	filter_received_mac_addressing			0	ok
+application	000018a8	sub_0018a8	queue_phy_receive_for_mac			0	ok
+application	00001960	sub_001960	notify_mac_of_radio_tx_completion			0	ok
+application	00009970	FUN_00009970	__modsi3			0	ok
+application	00009974	FUN_00009974	__divsi3		__divsi3	0	ok
+application	00009978	FUN_00009978	__umodsi3			0	ok
+application	0000997c	FUN_0000997c	__udivsi3			0	ok
+application	00009980	FUN_00009980	integer_divider_dispatch	div		0	ok
+application	00009b10	sub_009b10	power_float_wrapper			0	ok
+application	00009e58	sub_009e58	power_float_core			0	ok
+application	0000a5c0	sub_00a5c0	square_root_float			0	ok
+application	0000a674	FUN_0000a674	default_math_error_hook			0	ok
+application	0000a678	sub_00a678	round_half_exponent_for_power_range_check			0	ok
+application	0000a7a0	FUN_0000a7a0	absolute_value_float			0	ok
+application	0000a7a8	FUN_0000a7a8	is_finite_float			0	ok
+application	0000a7bc	sub_00a7bc	classify_float			0	ok
+application	0000a840	FUN_0000a840	canonical_quiet_nan_float			0	ok
+application	0000a848	sub_00a848	scale_float_by_power_of_two			0	ok
+application	0000a90c	FUN_0000a90c	copy_sign_float			0	ok
+application	0000a918	sub_00a918	__adddf3	__adddf3		0	ok
+application	0000af54	sub_00af54	__addsf3	__addsf3		0	ok
+application	0000b284	sub_00b284	__divdf3	__divdf3		0	ok
+application	0000b890	sub_00b890	__divsf3	__divsf3		0	ok
+application	0000bb08	sub_00bb08	__eqdf2	__eqdf2,__nedf2		0	ok
+application	0000bb8c	sub_00bb8c	__eqsf2	__eqsf2,__nesf2		0	ok
+application	0000bbe0	sub_00bbe0	__extendsfdf2	__extendsfdf2		0	ok
+application	0000bc88	sub_00bc88	__fixdfsi	__fixdfsi		0	ok
+application	0000bcec	sub_00bcec	__fixsfsi	__fixsfsi		0	ok
+application	0000bd2c	sub_00bd2c	__fixunsdfsi	__fixunsdfsi		0	ok
+application	0000bd98	sub_00bd98	__fixunssfsi	__fixunssfsi		0	ok
+application	0000bddc	sub_00bddc	__floatsidf	__floatsidf		0	ok
+application	0000be60	sub_00be60	__floatsisf	__floatsisf		0	ok
+application	0000bf14	sub_00bf14	__floatunsidf	__floatunsidf		0	ok
+application	0000bf88	sub_00bf88	__floatunsisf	__floatunsisf		0	ok
+application	0000c034	sub_00c034	__gedf2	__gedf2,__gtdf2		0	ok
+application	0000c124	sub_00c124	__gesf2	__gesf2,__gtsf2		0	ok
+application	0000c1c0	sub_00c1c0	__ledf2	__ledf2,__ltdf2		0	ok
+application	0000c2c8	sub_00c2c8	__lesf2	__lesf2,__ltsf2		0	ok
+application	0000c388	sub_00c388	__muldf3	__muldf3		0	ok
+application	0000c8b4	sub_00c8b4	__mulsf3	__mulsf3		0	ok
+application	0000caf0	sub_00caf0	__subdf3	__subdf3		0	ok
+application	0000d180	sub_00d180	__subsf3	__subsf3		0	ok
+application	0000d4c8	FUN_0000d4c8	__clzsi2	__clzsi2		0	ok
+application	0000d508	FUN_0000d508	__ctzsi2	__ctzsi2		0	ok
+application	0000d53c	unreferenced_prologue_0000d53c	find_first_set_in_r0			0	ok
+application	0000d550	unreferenced_prologue_0000d550	runtime_abort_jump_zero			0	ok
+application	0000d55a	FUN_0000d55a	branch_to_runtime_abort_target			0	ok
+application	0000d55c	sub_00d55c	__truncdfsf2	__truncdfsf2		0	ok
+application	0000d684	sub_00d684	install_builtin_light_identity			0	ok
+application	0000d6a0	load_light_profile_on_start	load_light_profile_on_start			0	ok
+application	0000db04	sub_00db04	zigbee_hue_to_degrees			0	ok
+application	0000db48	sub_00db48	zigbee_saturation_to_internal			0	ok
+application	0000db8c	sub_00db8c	degrees_to_zigbee_hue			0	ok
+application	0000dbc4	sub_00dbc4	internal_saturation_to_zigbee			0	ok
+application	0000dbfc	sub_00dbfc	zigbee_level_to_internal			0	ok
+application	0000dc40	sub_00dc40	internal_level_to_zigbee			0	ok
+application	0000dc74	sub_00dc74	mireds_to_white_temperature_level			0	ok
+application	0000dcc0	sub_00dcc0	white_temperature_level_to_mireds			0	ok
+application	0000dd18	FUN_0000dd18	directed_hue_distance			0	ok
+application	0000dd58	sub_00dd58	select_light_report_mode_and_delay			0	ok
+application	0000dd84	timer_0000dd84	arm_periodic_effect_step_sync			1	ok
+application	0000ddac	candidate_0000ddac	handle_effect_step_send_result			0	ok
+application	0000ddd4	timer_0000ddd4	apply_light_state_timer			1	ok
+application	0000dddc	sub_00dddc	queue_countdown_attribute_report			0	ok
+application	0000de54	sub_00de54	report_packed_effect_attribute			0	ok
+application	0000ded4	sub_00ded4	store_light_state_vector_attribute			0	ok
+application	0000df1c	sub_00df1c	configure_production_test_pa7_input			1	ok
+application	0000df34	start_configured_network_window	start_configured_network_window			1	ok
+application	0000df6c	candidate_0000df6c	identify_lighting_observer			0	ok
+application	0000df84	candidate_0000df84	try_scheduled_wake_row_three			0	ok
+application	0000dfc0	candidate_0000dfc0	try_scheduled_wake_row_two			0	ok
+application	0000dff8	candidate_0000dff8	try_scheduled_wake_row_one			0	ok
+application	0000e030	candidate_0000e030	try_scheduled_wake_row_zero			0	ok
+application	0000e068	candidate_0000e068	try_scheduled_dim_row_three			0	ok
+application	0000e0a4	candidate_0000e0a4	try_scheduled_dim_row_two			0	ok
+application	0000e0dc	candidate_0000e0dc	try_scheduled_dim_row_one			0	ok
+application	0000e114	candidate_0000e114	run_first_daily_lighting_action			0	ok
+application	0000e14c	sub_00e14c	compile_local_light_schedules			0	ok
+application	0000e334	sub_00e334	save_pending_light_snapshot_after_apply			0	ok
+application	0000e34c	light_network_status	light_network_status			0	ok
+application	0000e368	FUN_0000e368	endpoint_device_version			0	ok
+application	0000e374	sub_00e374	get_execute_while_off_option			0	ok
+application	0000e3bc	sub_00e3bc	queue_onoff_attribute_report			0	ok
+application	0000e420	sub_00e420	report_light_operating_mode			0	ok
+application	0000e490	sub_00e490	queue_internal_brightness_report			0	ok
+application	0000e510	sub_00e510	queue_vendor_white_temperature_report			0	ok
+application	0000e594	sub_00e594	queue_vendor_hsv_report			0	ok
+application	0000e620	sub_00e620	queue_vendor_light_state_vector			0	ok
+application	0000e69c	update_light_attributes	update_light_attributes			0	ok
+application	0000e804	sub_00e804	publish_transition_onoff_and_cancel_countdown			0	ok
+application	0000e848	sub_00e848	apply_onoff_for_level_change			0	ok
+application	0000e88c	sub_00e88c	apply_onoff_command_and_cancel_countdown			0	ok
+application	0000e908	sub_00e908	handle_countdown_seconds_command			0	ok
+application	0000e948	sub_00e948	handle_light_operating_mode_command			0	ok
+application	0000e9e0	sub_00e9e0	handle_vendor_white_brightness			0	ok
+application	0000eaec	sub_00eaec	handle_vendor_white_temperature			0	ok
+application	0000ec14	sub_00ec14	handle_vendor_hsv			0	ok
+application	0000ed20	sub_00ed20	handle_packed_effect_upload			0	ok
+application	0000ee64	sub_00ee64	handle_live_effect_frame			0	ok
+application	0000eed4	sub_00eed4	handle_requested_light_level			0	ok
+application	0000f0b4	sub_00f0b4	step_from_current_level_attribute			0	ok
+application	0000f120	sub_00f120	start_continuous_level_move			0	ok
+application	0000f1e0	sub_00f1e0	handle_zcl_hue_target			0	ok
+application	0000f304	sub_00f304	handle_zcl_continuous_hue			0	ok
+application	0000f374	sub_00f374	handle_zcl_saturation_target			0	ok
+application	0000f474	sub_00f474	handle_zcl_hue_saturation_target			0	ok
+application	0000f5ac	sub_00f5ac	apply_zigbee_move_to_color			0	ok
+application	0000f650	sub_00f650	choose_xy_target_for_signed_move			0	ok
+application	0000f754	sub_00f754	apply_zigbee_color_temperature			0	ok
+application	0000f86c	sub_00f86c	publish_light_countdown			0	ok
+application	0000f8c0	sub_00f8c0	queue_effect_step_sync			0	ok
+application	0000f924	sub_00f924	send_armed_effect_row			0	ok
+application	0000f978	sub_00f978	schedule_initial_effect_sync			0	ok
+application	0000f9ac	sub_00f9ac	clear_light_timer_11_state			0	ok
+application	0000f9c8	FUN_0000f9c8	boot_count_enabled			0	ok
+application	0000f9cc	sub_00f9cc	call_post_boot_count_clear_hook			0	ok
+application	0000f9d4	arm_commissioning_delay	arm_commissioning_delay			0	ok
+application	0000f9f0	sub_00f9f0	queue_dim_schedule_configuration_report			0	ok
+application	0000fa6c	sub_00fa6c	apply_vendor_dim_schedule_command			0	ok
+application	0000fb04	FUN_0000fb04	report_current_dim_schedule_rows			0	ok
+application	0000fb54	sub_00fb54	queue_wake_schedule_configuration_report			0	ok
+application	0000fbd4	FUN_0000fbd4	report_current_wake_schedule_rows			0	ok
+application	0000fc24	sub_00fc24	apply_vendor_wake_schedule_command			0	ok
+application	0000fcbc	sub_00fcbc	queue_daily_light_profile_report			0	ok
+application	0000fd38	FUN_0000fd38	report_current_daily_light_profile			0	ok
+application	0000fd98	sub_00fd98	apply_vendor_daily_light_profile			0	ok
+application	0000fe58	sub_00fe58	clear_one_shot_dim_entries_in_mode_three			0	ok
+application	0000fe7c	sub_00fe7c	clear_one_shot_wake_entries_in_mode_three			0	ok
+application	0000fea0	sub_00fea0	stop_daily_profile_if_light_mode_three			0	ok
+application	0000fec4	sub_00fec4	queue_power_on_policy_report			0	ok
+application	0000ff40	sub_00ff40	queue_do_not_disturb_report			0	ok
+application	0000ffa4	sub_00ffa4	queue_power_on_policy_and_do_not_disturb_reports			0	ok
+application	00010000	sub_010000	apply_color_command_power_on_policy			0	ok
+application	00010064	sub_010064	apply_color_command_do_not_disturb			0	ok
+application	000100c0	sub_0100c0	queue_switch_transition_report			0	ok
+application	0001013c	sub_01013c	apply_color_command_switch_times			0	ok
+application	000101a4	sub_0101a4	queue_vendor_f00a_array_report			0	ok
+application	00010220	FUN_00010220	report_packed_f00a_value			0	ok
+application	00010244	sub_010244	report_and_apply_random_window_command			0	ok
+application	00010294	sub_010294	queue_vendor_f00b_array_report			0	ok
+application	00010310	FUN_00010310	report_packed_f00b_value			0	ok
+application	00010334	sub_010334	accept_cycle_window_command_and_queue_report			0	ok
+application	00010384	sub_010384	queue_tuya_vendor_payload_reply			0	ok
+application	000103e4	sub_0103e4	queue_tuya_vendor_status_payload			0	ok
+application	00010444	sub_010444	report_signed_zll_profile_value			0	ok
+application	00010480	sub_010480	echo_vendor_payload_and_apply_zll_value			0	ok
+application	000104ec	sub_0104ec	refresh_light_attributes_from_state			0	ok
+application	00010638	sub_010638	queue_current_light_reports_for_network_status			0	ok
+application	00010948	sub_010948	apply_and_cache_signed_zll_setting			0	ok
+application	00010964	sub_010964	initialize_light_features_before_stack_registration			0	ok
+application	00010a20	sub_010a20	initialize_light_state_for_network_status			0	ok
+application	00010a4c	FUN_00010a4c	get_minimum_supply_millivolts			0	ok
+application	00010a54	dispatch_startup_network_state	dispatch_startup_network_state			0	ok
+application	00010b3c	sub_010b3c	reset_light_settings_and_reapply_profile_policies			0	ok
+application	00010bc4	candidate_00010bc4	inhibit_commissioning_from_serial_callback			0	ok
+application	00010bf8	sub_010bf8	interrupt_light_schedules_and_enter_production_test			0	ok
+application	00010c40	sub_010c40	queue_startup_light_reports_if_ready			0	ok
+application	00010c58	sub_010c58	reset_light_settings_to_profile_defaults			0	ok
+application	00010c60	sub_010c60	apply_network_status_to_light			0	ok
+application	00010d84	sub_010d84	refresh_cached_network_report_class			0	ok
+application	00010d94	sub_010d94	refresh_and_test_network_report_readiness			0	ok
+application	00010da8	sub_010da8	cancel_light_effects_for_new_command			0	ok
+application	00010e28	sub_010e28	dispatch_light_application_command			0	ok
+application	00010ea0	caseD_b	onoff_application_unhandled_return			0	ok
+application	00010ea2	FUN_00010ea2	return_from_light_command_dispatcher			0	ok
+application	00010f00	FUN_00010f00	advance_onoff_command_row			0	ok
+application	00010f7c	FUN_00010f7c	dispatch_level_stop_branch			0	ok
+application	00010f82	FUN_00010f82	advance_level_control_command_row			0	ok
+application	00010fb6	FUN_00010fb6	resolve_move_to_level_execute_if_off			0	ok
+application	00010fc8	FUN_00010fc8	gate_plain_move_to_level_while_off			0	ok
+application	00010fe4	FUN_00010fe4	select_color_control_command_case			0	ok
+application	0001101a	FUN_0001101a	gate_color_move_hue			0	ok
+application	00011048	FUN_00011048	advance_color_control_command_row			0	ok
+application	00011064	FUN_00011064	apply_move_to_color_temperature_if_enabled			0	ok
+application	000110c0	FUN_000110c0	dispatch_bounded_temperature_step			0	ok
+application	0001114e	FUN_0001114e	use_unclipped_temperature_step			0	ok
+application	00011152	FUN_00011152	apply_temperature_step_with_duration			0	ok
+application	0001118e	FUN_0001118e	dispatch_bounded_temperature_move			0	ok
+application	0001120a	FUN_0001120a	select_temperature_move_rate			0	ok
+application	00011220	FUN_00011220	calculate_temperature_travel_time			0	ok
+application	00011316	FUN_00011316	accept_live_frame_sequence_and_dispatch			0	ok
+application	00011382	FUN_00011382	select_color_mode_profile_check			0	ok
+application	0001138a	FUN_0001138a	dispatch_accepted_light_operating_mode			0	ok
+application	00011624	caseD_0	decode_color_move_to_hue			0	ok
+application	00011862	FUN_00011862	dispatch_extended_level_commands			0	ok
+application	000118a2	FUN_000118a2	dispatch_onoff_extension_branch			0	ok
+application	000118ce	FUN_000118ce	dispatch_off_command_branch			0	ok
+application	000118da	FUN_000118da	dispatch_level_step_branch			0	ok
+application	00011932	FUN_00011932	dispatch_level_move_branch			0	ok
+application	00011974	FUN_00011974	dispatch_toggle_command_branch			0	ok
+application	000119aa	FUN_000119aa	initialize_live_frame_sequence_tracking			0	ok
+application	000119b6	FUN_000119b6	gate_peer_group_or_broadcast_temperature_on_power			0	ok
+application	000119c4	FUN_000119c4	gate_peer_group_or_broadcast_effect_sync_on_power			0	ok
+application	000119d2	FUN_000119d2	gate_peer_group_or_broadcast_effect_upload_on_power			0	ok
+application	000119e0	FUN_000119e0	gate_peer_group_or_broadcast_hsv_on_power			0	ok
+application	000119ee	FUN_000119ee	select_continuous_hue_direction			0	ok
+application	00011a0c	FUN_00011a0c	load_move_to_level_options			0	ok
+application	00011a1a	FUN_00011a1a	load_step_level_options			0	ok
+application	00011a20	FUN_00011a20	load_temperature_move_options			0	ok
+application	00011a32	FUN_00011a32	decode_step_saturation_options			0	ok
+application	00011a3a	FUN_00011a3a	decode_step_hue_options			0	ok
+application	00011a42	FUN_00011a42	decode_move_to_saturation_options			0	ok
+application	00011a4a	FUN_00011a4a	load_temperature_step_options			0	ok
+application	00011a5c	FUN_00011a5c	use_xy_step_duration_as_options			0	ok
+application	00011a64	FUN_00011a64	decode_move_to_hue_options			0	ok
+application	00011a6c	FUN_00011a6c	decode_move_hue_options			0	ok
+application	00011a76	FUN_00011a76	load_move_to_color_temperature_options			0	ok
+application	00011a88	FUN_00011a88	decode_extended_move_to_color_options			0	ok
+application	00011a90	FUN_00011a90	gate_peer_group_or_broadcast_live_frame_on_power			0	ok
+application	00011a9e	FUN_00011a9e	gate_peer_group_or_broadcast_operating_mode_on_power			0	ok
+application	00011aac	FUN_00011aac	apply_signed_y_step_or_floor_at_zero			0	ok
+application	00011abe	FUN_00011abe	dispatch_move_to_level_with_onoff_branch			0	ok
+application	00011ad2	FUN_00011ad2	dispatch_level_move_with_onoff_branch			0	ok
+application	00011ae2	FUN_00011ae2	use_default_temperature_move_rate			0	ok
+application	00011af6	FUN_00011af6	select_requested_cooling_limit			0	ok
+application	00011b12	FUN_00011b12	compute_positive_hue_step_target			0	ok
+application	00011b3e	FUN_00011b3e	select_warming_move_limit			0	ok
+application	00011b72	FUN_00011b72	cap_warming_temperature_step			0	ok
+application	00011bc2	FUN_00011bc2	select_longest_hue_arc			0	ok
+application	00011bea	FUN_00011bea	floor_negative_step_color_x			0	ok
+application	00011bfa	FUN_00011bfa	select_zero_target_for_downward_saturation_move			0	ok
+application	00011c02	FUN_00011c02	start_forward_continuous_hue			0	ok
+application	00011c20	FUN_00011c20	filter_white_operating_mode_by_profile			0	ok
+application	00011c2c	FUN_00011c2c	finish_effect_sync_from_self			0	ok
+application	00011c32	FUN_00011c32	filter_color_operating_mode_by_profile			0	ok
+application	00011c3e	FUN_00011c3e	stop_temperature_move_at_applied_state			0	ok
+application	00011c68	sub_011c68	parse_scene_extension_sets			0	ok
+application	00011d78	sub_011d78	normalize_added_light_scene			0	ok
+application	00011ea4	sub_011ea4	capture_light_scene_snapshot			0	ok
+application	00011f68	sub_011f68	apply_light_scene_snapshot			0	ok
+application	00012198	FUN_00012198	return_from_empty_attribute_notification_hook			0	ok
+application	0001219c	sub_01219c	set_touchlink_identify_light_duration			0	ok
+application	000121d4	sub_0121d4	select_serial_pin_configuration			0	ok
+application	00012238	FUN_00012238	get_optional_startup_pin_defaults			0	ok
+application	00012248	sub_012248	configure_light_endpoints			0	ok
+application	0001257c	pwm_enable_pair	pwm_enable_pair			0	ok
+application	000125e0	pwm_configure_channels	pwm_configure_channels			0	ok
+application	00012888	write_logical_pwm	write_logical_pwm			0	ok
+application	000128e0	scale_pwm_duration	scale_pwm_duration			0	ok
+application	0001292c	sub_01292c	update_marked_light_nv_slice			0	ok
+application	00012984	sub_012984	read_marked_light_nv_slice			0	ok
+application	000129e0	sub_0129e0	copy_factory_profile_if_it_fits			0	ok
+application	00012a1c	sub_012a1c	profile_pin_port_index			0	ok
+application	00012acc	sub_012acc	profile_pin_bit_index			0	ok
+application	00012b7c	FUN_00012b7c	get_module_pin_map_selector			0	ok
+application	00012b88	sub_012b88	select_module_pin_map_by_name			0	ok
+application	00012bc0	sub_012bc0	configure_logical_digital_output			0	ok
+application	00012c08	sub_012c08	read_logical_pin_output_latch			0	ok
+application	00012c28	sub_012c28	write_logical_pin_output_latch			0	ok
+application	00012c4c	sub_012c4c	clear_logical_output_latch			0	ok
+application	00012c5c	sub_012c5c	set_logical_output_latch			0	ok
+application	00012c6c	sub_012c6c	clear_driver_pin_0			0	ok
+application	00012c80	sub_012c80	set_driver_pin_0			0	ok
+application	00012c94	sub_012c94	clear_driver_pin_1			0	ok
+application	00012ca8	sub_012ca8	set_driver_pin_1			0	ok
+application	00012cbc	sub_012cbc	initialize_driver_digital_pins			0	ok
+application	00012d08	sub_012d08	clear_driver_pin_2			0	ok
+application	00012d1c	sub_012d1c	set_driver_pin_2			0	ok
+application	00012d30	sub_012d30	read_driver_pin_0_latch			0	ok
+application	00012d40	sub_012d40	initialize_pwm_from_logical_pins			0	ok
+application	00012df4	set_light_channel_level	set_light_channel_level			0	ok
+application	00012e40	sub_012e40	cancel_offset_light_timer			0	ok
+application	00012e54	sub_012e54	arm_offset_light_timer			0	ok
+application	00012e70	sub_012e70	query_offset_light_timer			0	ok
+application	00012e84	sub_012e84	initialize_selected_output_driver			0	ok
+application	00012f1c	sub_012f1c	dispatch_five_channel_levels			0	ok
+application	000131f8	sub_0131f8	write_twelve_byte_serial_light_frame			0	ok
+application	0001327c	sub_01327c	initialize_selector5_light_driver			0	ok
+application	00013340	sub_013340	encode_selector5_light_frame			0	ok
+application	000136c0	sub_0136c0	initialize_selector6_light_driver			0	ok
+application	000137bc	sub_0137bc	render_selector6_serial_channels			0	ok
+application	00013b1c	sub_013b1c	shift_selector1_light_byte			0	ok
+application	00013ba4	sub_013ba4	write_selector1_rgb_frame			0	ok
+application	00013c64	sub_013c64	initialize_selector1_light_outputs			0	ok
+application	00013d44	sub_013d44	render_selector1_rgb_and_optional_white			0	ok
+application	00013e58	sub_013e58	write_eight_byte_serial_light_frame			0	ok
+application	00014038	sub_014038	initialize_selector2_light_driver			0	ok
+application	000140bc	sub_0140bc	render_selector2_light_banks			0	ok
+application	00014248	sub_014248	initialize_selector34_light_driver			0	ok
+application	0001432c	sub_01432c	render_selector34_light_channels			0	ok
+application	000145e4	sub_0145e4	all_light_channels_zero_and_off			0	ok
+application	00014618	sub_014618	initialize_selector78_light_driver			0	ok
+application	000146d8	sub_0146d8	render_selector78_light_channels			0	ok
+application	000148bc	sub_0148bc	write_light_snapshot_slice			0	ok
+application	000148d4	sub_0148d4	write_light_test_record			0	ok
+application	000148ec	sub_0148ec	read_light_snapshot_slice			0	ok
+application	00014904	sub_014904	read_light_test_record			0	ok
+application	0001491c	sub_01491c	read_factory_light_profile_status			0	ok
+application	0001492c	sub_01492c	configure_light_pwm_outputs			0	ok
+application	000149c8	dispatch_light_output	dispatch_light_output			0	ok
+application	00014b14	arm_light_timer	arm_light_timer			0	ok
+application	00014b28	sub_014b28	cancel_light_timer_slot			0	ok
+application	00014b34	sub_014b34	update_marked_settings_slice			0	ok
+application	00014b98	sub_014b98	read_marked_settings_slice			0	ok
+application	00014c00	sub_014c00	clear_light_settings_image			0	ok
+application	00014c2c	FUN_00014c2c	reject_incompatible_preset_color			0	ok
+application	00014c64	sub_014c64	scale_color_level_to_configured_range			0	ok
+application	00014d48	sub_014d48	calculate_light_transition_step			0	ok
+application	00014e3c	sub_014e3c	clear_light_transition_progress			0	ok
+application	00014e64	timer_00014e64	apply_delayed_zero_light_output			1	ok
+application	00014e8c	sub_014e8c	dispatch_light_transition_timer			0	ok
+application	00014f04	timer_00014f04	advance_identify_light_effect			1	ok
+application	00015108	sub_015108	convert_effect_color_to_output_channels			0	ok
+application	00015244	timer_00015244	step_ramped_light_indication			1	ok
+application	00015418	sub_015418	map_internal_level_through_channel_curve			0	ok
+application	00015490	sub_015490	apply_rgb_curves_and_power_limit			0	ok
+application	000154bc	sub_0154bc	largest_channel_level_difference			0	ok
+application	00015520	sub_015520	build_light_output_target			0	ok
+application	000158b4	timer_000158b4	restore_light_output_after_join_indicator			1	ok
+application	000158f8	FUN_000158f8	set_plain_on_duration_ms			0	ok
+application	00015904	FUN_00015904	set_plain_off_duration_ms			0	ok
+application	00015910	sub_015910	cancel_light_mode_timers_before_apply			0	ok
+application	00015920	clear_boot_count_after_uptime	clear_boot_count_after_uptime			1	ok
+application	00015934	timer_00015934	advance_five_channel_transition			1	ok
+application	00016014	timer_00016014	advance_directed_hue_transition			1	ok
+application	00016384	timer_00016384	update_mode_zero_transition			1	ok
+application	000167e0	FUN_000167e0	read_installed_color_maximum_percent			0	ok
+application	000167ec	FUN_000167ec	read_installed_color_minimum_percent			0	ok
+application	000167f8	FUN_000167f8	read_transition_time_adjustment			0	ok
+application	00016804	sub_016804	load_light_profile_defaults			0	ok
+application	00016920	sub_016920	load_commissioning_light_preset			0	ok
+application	000169b8	install_light_profile	install_light_profile			0	ok
+application	00016b94	FUN_00016b94	mark_light_state_pending			0	ok
+application	00016bac	FUN_00016bac	read_light_onoff_state			0	ok
+application	00016bbc	FUN_00016bbc	request_off_at_transition_end			0	ok
+application	00016bc8	FUN_00016bc8	select_light_operating_mode			0	ok
+application	00016c20	FUN_00016c20	read_light_mode			0	ok
+application	00016c30	FUN_00016c30	read_light_color_submode			0	ok
+application	00016c40	sub_016c40	set_white_light_level			0	ok
+application	00016ce8	FUN_00016ce8	read_white_light_level			0	ok
+application	00016d08	sub_016d08	set_white_color_temperature			0	ok
+application	00016da4	FUN_00016da4	read_white_color_temperature			0	ok
+application	00016dc8	sub_016dc8	copy_light_rgb_levels			0	ok
+application	00016df4	sub_016df4	apply_hsv_light_target			0	ok
+application	00016ef4	sub_016ef4	read_light_color_vector			0	ok
+application	00016f20	sub_016f20	store_effect_sequence_text			0	ok
+application	00016f94	sub_016f94	set_requested_internal_brightness			0	ok
+application	000170f0	sub_0170f0	set_continuous_move_target_and_time			0	ok
+application	000171a8	sub_0171a8	set_directed_hue_target			0	ok
+application	00017274	sub_017274	start_continuous_hue_move			0	ok
+application	000172dc	sub_0172dc	set_saturation_transition_target			0	ok
+application	0001735c	sub_01735c	set_hue_saturation_transition_targets			0	ok
+application	000173d0	sub_0173d0	apply_bounded_xy_light_target			0	ok
+application	000174b8	FUN_000174b8	read_light_xy			0	ok
+application	000174cc	sub_0174cc	stop_fade_at_applied_brightness			0	ok
+application	00017540	FUN_00017540	get_light_state_pointer			0	ok
+application	00017548	sub_017548	apply_stored_light_state			0	ok
+application	00017808	sub_017808	apply_next_effect_row			0	ok
+application	00017d74	sub_017d74	advance_effect_row_timer			1	ok
+application	00017dac	sub_017dac	jump_to_effect_row			0	ok
+application	00017dd0	sub_017dd0	apply_plain_light_output_immediately			0	ok
+application	00017fc4	sub_017fc4	cancel_light_timers_and_clear_restart_count			0	ok
+application	0001800c	sub_01800c	set_light_countdown_seconds			0	ok
+application	00018068	timer_00018068	advance_brightness_transition_and_finish_off			1	ok
+application	000185bc	FUN_000185bc	set_engine_onoff_byte			0	ok
+application	000185d8	FUN_000185d8	light_hook_return_zero			0	ok
+application	000185dc	sub_0185dc	store_changed_live_effect_frame			0	ok
+application	00018610	sub_018610	render_live_effect_frame			0	ok
+application	00018bec	count_start_and_arm_clear	count_start_and_arm_clear			0	ok
+application	00018c20	test_boot_sequence	test_boot_sequence			0	ok
+application	00018c64	sub_018c64	save_light_engine_snapshot			0	ok
+application	00018cd0	timer_00018cd0	light_snapshot_timer_callback			1	ok
+application	00018cd8	sub_018cd8	defer_light_snapshot			0	ok
+application	00018cfc	timer_00018cfc	tick_light_countdown			1	ok
+application	00018d5c	sub_018d5c	apply_light_state_record			0	ok
+application	00018f60	sub_018f60	start_identify_light_effect_when_idle			0	ok
+application	00018f94	sub_018f94	start_square_wave_pairing_indication			0	ok
+application	00018fcc	sub_018fcc	stop_square_wave_and_render_profile_default			0	ok
+application	0001916c	timer_0001916c	tick_square_wave_pairing_indication			1	ok
+application	000193c4	sub_0193c4	initialize_ramped_light_indication			0	ok
+application	00019444	sub_019444	end_ramped_indication_from_current_state			0	ok
+application	000194a4	sub_0194a4	start_short_network_status_light_indication			0	ok
+application	000194f8	sub_0194f8	prepare_light_engine_for_output_override			0	ok
+application	00019510	sub_019510	start_network_window_light_indication			0	ok
+application	00019578	sub_019578	stop_network_window_light_indication			0	ok
+application	000195b0	sub_0195b0	defer_cycle_window_settings_save			0	ok
+application	000195c8	sub_0195c8	finish_cycle_window_row			0	ok
+application	00019650	timer_00019650	commit_cycle_window_table			1	ok
+application	000196d4	candidate_000196d4	read_calendar_and_allow_cycle_window			0	ok
+application	000196ec	sub_0196ec	apply_cycle_window_light_action			0	ok
+application	0001975c	candidate_0001975c	start_cycle_window_row			0	ok
+application	00019890	candidate_00019890	end_cycle_window_and_restore_onoff			0	ok
+application	000198dc	timer_000198dc	tick_cycle_window_onoff_phase			1	ok
+application	00019a5c	candidate_00019a5c	decode_cycle_window_row			0	ok
+application	00019ae4	sub_019ae4	install_cycle_window_payload			0	ok
+application	00019b5c	sub_019b5c	initialize_cycle_window_schedule			0	ok
+application	00019c0c	sub_019c0c	interrupt_active_cycle_window			0	ok
+application	00019c30	sub_019c30	split_white_channel_levels			0	ok
+application	00019dec	sub_019dec	load_output_mode_and_power_limits			0	ok
+application	00019e40	sub_019e40	map_white_output_pair			0	ok
+application	00019e98	sub_019e98	limit_combined_rgb_output			0	ok
+application	00019f54	sub_019f54	seed_power_policy_from_profile			0	ok
+application	0001a018	sub_01a018	defer_power_policy_save			0	ok
+application	0001a02c	sub_01a02c	persist_power_policy			0	ok
+application	0001a044	timer_0001a044	persist_quiet_restart_counter			1	ok
+application	0001a078	timer_0001a078	power_policy_save_callback			1	ok
+application	0001a088	sub_01a088	schedule_power_policy_save			0	ok
+application	0001a09c	FUN_0001a09c	post_do_not_disturb_setting_noop			0	ok
+application	0001a0a0	sub_01a0a0	set_do_not_disturb			0	ok
+application	0001a0d0	FUN_0001a0d0	update_light_snapshot_flags			0	ok
+application	0001a110	sub_01a110	decode_power_memory_setting			0	ok
+application	0001a1d0	sub_01a1d0	apply_power_on_memory_policy			0	ok
+application	0001a474	sub_01a474	refresh_profile_power_policy			0	ok
+application	0001a47c	sub_01a47c	arm_light_test_stage_three_intro			0	ok
+application	0001a4a4	timer_0001a4a4	clear_production_test_entry_count			1	ok
+application	0001a4e4	sub_01a4e4	apply_light_test_channel_selector			0	ok
+application	0001a5ac	timer_0001a5ac	tick_two_minute_production_light_test			1	ok
+application	0001a758	timer_0001a758	tick_production_test_channel_intro			1	ok
+application	0001a928	timer_0001a928	tick_production_test_output_ramp			1	ok
+application	0001ab98	timer_0001ab98	tick_timed_production_light_hold			1	ok
+application	0001ae08	sub_01ae08	select_retained_production_test_stage			0	ok
+application	0001aee0	sub_01aee0	build_light_output_driver_from_profile			0	ok
+application	0001b1f4	candidate_0001b1f4	random_window_first_clock_hook			0	ok
+application	0001b20c	sub_01b20c	defer_random_window_settings_save			0	ok
+application	0001b234	sub_01b234	finish_or_cancel_random_window_row			0	ok
+application	0001b2bc	timer_0001b2bc	commit_random_window_settings			1	ok
+application	0001b354	sub_01b354	apply_random_window_light_output			0	ok
+application	0001b3c8	candidate_0001b3c8	start_random_window_row			0	ok
+application	0001b4cc	candidate_0001b4cc	end_active_random_window_row			0	ok
+application	0001b510	candidate_0001b510	choose_random_window_minutes			0	ok
+application	0001b6b0	sub_01b6b0	install_random_window_payload			0	ok
+application	0001b728	sub_01b728	initialize_random_window_schedule			0	ok
+application	0001b7e4	sub_01b7e4	interrupt_random_window_for_manual_command			0	ok
+application	0001b818	sub_01b818	schedule_daily_profile_evaluation			0	ok
+application	0001b858	timer_0001b858	tick_daily_profile_suspension			1	ok
+application	0001b8a0	sub_01b8a0	apply_daily_light_phase			0	ok
+application	0001b950	timer_0001b950	daily_light_phase_ramp_tick			1	ok
+application	0001ba7c	timer_0001ba7c	evaluate_daily_light_profile			1	ok
+application	0001bf38	sub_01bf38	save_daily_lighting_profile			0	ok
+application	0001bf4c	sub_01bf4c	read_saved_daily_lighting_profile			0	ok
+application	0001bf60	sub_01bf60	sort_phase_minutes_ascending			0	ok
+application	0001bfa0	FUN_0001bfa0	persist_phases_in_minute_order			0	ok
+application	0001c0c8	sub_01c0c8	disable_daily_lighting_profile			0	ok
+application	0001c0fc	FUN_0001c0fc	apply_saved_daily_profile_and_arm			0	ok
+application	0001c1f0	sub_01c1f0	stop_daily_timers_preserving_profile_enable			0	ok
+application	0001c214	sub_01c214	restore_daily_profile_at_boot			0	ok
+application	0001c24c	sub_01c24c	suspend_daily_profile_after_manual_command			0	ok
+application	0001c2f0	sub_01c2f0	stop_configured_daily_profile			0	ok
+application	0001c304	sub_01c304	rebuild_schedules_from_dim_settings			0	ok
+application	0001c344	sub_01c344	defer_dim_table_save			0	ok
+application	0001c35c	sub_01c35c	apply_scheduled_dim_step			0	ok
+application	0001c420	sub_01c420	save_dim_schedule_table			0	ok
+application	0001c430	timer_0001c430	commit_dim_table_from_timer			1	ok
+application	0001c440	sub_01c440	read_dim_schedule_table			0	ok
+application	0001c454	sub_01c454	start_dim_schedule_row			0	ok
+application	0001c4c8	sub_01c4c8	cancel_scheduled_dim_ramp			0	ok
+application	0001c4d4	timer_0001c4d4	advance_dim_schedule_ramp			1	ok
+application	0001c77c	sub_01c77c	disable_all_dim_schedule_rows			0	ok
+application	0001c814	sub_01c814	clear_nonrepeating_dim_schedule_rows			0	ok
+application	0001c87c	FUN_0001c87c	install_packed_dim_schedule_table			0	ok
+application	0001c8b4	sub_01c8b4	restore_dim_schedule_at_boot			0	ok
+application	0001c8f4	sub_01c8f4	save_switch_transition_record			0	ok
+application	0001c904	timer_0001c904	commit_switch_transition_timer			1	ok
+application	0001c918	sub_01c918	load_switch_transition_record			0	ok
+application	0001c92c	sub_01c92c	schedule_switch_transition_save			0	ok
+application	0001c944	sub_01c944	apply_switch_transition_record			0	ok
+application	0001c988	sub_01c988	restore_switch_transition_policy			0	ok
+application	0001ca0c	sub_01ca0c	reset_switch_transition_policy			0	ok
+application	0001ca60	sub_01ca60	rebuild_schedules_from_wake_settings			0	ok
+application	0001caa4	sub_01caa4	defer_wake_table_save			0	ok
+application	0001cabc	timer_0001cabc	switch_off_after_wake_hold			1	ok
+application	0001cae4	sub_01cae4	apply_scheduled_wake_step			0	ok
+application	0001cb5c	sub_01cb5c	save_wake_schedule_table			0	ok
+application	0001cb6c	timer_0001cb6c	commit_wake_table_from_timer			1	ok
+application	0001cb80	sub_01cb80	read_wake_schedule_table			0	ok
+application	0001cb94	sub_01cb94	cancel_scheduled_wake_hold			0	ok
+application	0001cba0	sub_01cba0	start_wake_schedule_row			0	ok
+application	0001cc10	sub_01cc10	cancel_scheduled_wake_hold_and_ramp			0	ok
+application	0001cc20	timer_0001cc20	advance_wake_schedule_ramp			1	ok
+application	0001cebc	sub_01cebc	disable_all_wake_schedule_rows			0	ok
+application	0001cf54	sub_01cf54	clear_nonrepeating_wake_schedule_rows			0	ok
+application	0001cfbc	FUN_0001cfbc	install_packed_wake_schedule_table			0	ok
+application	0001cfe0	sub_01cfe0	restore_wake_schedule_at_boot			0	ok
+application	0001d024	sub_01d024	estimate_scene_mireds_from_x			0	ok
+application	0001d194	sub_01d194	build_rgb_xyz_matrices			0	ok
+application	0001d57c	sub_01d57c	multiply_rgb_into_xyz			0	ok
+application	0001d634	sub_01d634	convert_xyz_to_normalized_rgb			0	ok
+application	0001d788	sub_01d788	convert_xyz_to_xy_luminance			0	ok
+application	0001d818	sub_01d818	rgb_bytes_to_zigbee_xy			0	ok
+application	0001d8a4	sub_01d8a4	convert_xy_luminance_to_xyz			0	ok
+application	0001d96c	sub_01d96c	zigbee_xy_to_rgb_bytes			0	ok
+application	0001da20	sub_01da20	initialize_default_color_matrices			0	ok
+application	0001da60	parse_light_profile	parse_light_profile			0	ok
+application	0001db68	timer_0001db68	update_one_rgb_curve_row			1	ok
+application	0001dbfc	load_profile_defaults	load_profile_defaults			0	ok
+application	0001dc58	sub_01dc58	lookup_light_channel_mode			0	ok
+application	0001dc9c	initialize_light_config	initialize_light_config			0	ok
+application	0001dedc	sub_01dedc	copy_profile_module_name			0	ok
+application	0001df10	get_commissioning_mode_matches_string	get_commissioning_mode_matches_string			0	ok
+application	0001df54	get_boot_threshold	get_boot_threshold			0	ok
+application	0001df78	get_extra_boot_threshold	get_extra_boot_threshold			0	ok
+application	0001df94	get_network_window_minutes	get_network_window_minutes			0	ok
+application	0001dfb0	FUN_0001dfb0	read_profile_reminder_mode			0	ok
+application	0001dfcc	FUN_0001dfcc	read_pairing_light_duration			0	ok
+application	0001dff4	sub_01dff4	read_profile_rstcor			0	ok
+application	0001e044	FUN_0001e044	read_profile_rstbr			0	ok
+application	0001e06c	FUN_0001e06c	read_profile_rsttemp			0	ok
+application	0001e094	sub_01e094	read_profile_defcolor			0	ok
+application	0001e0e4	FUN_0001e0e4	read_profile_defbright			0	ok
+application	0001e10c	FUN_0001e10c	read_profile_deftemp			0	ok
+application	0001e134	FUN_0001e134	read_profile_zllvalue			0	ok
+application	0001e164	FUN_0001e164	get_profile_switch_mode			0	ok
+application	0001e180	FUN_0001e180	read_profile_power_memory_mode			0	ok
+application	0001e19c	FUN_0001e19c	read_profile_do_not_disturb			0	ok
+application	0001e1b8	FUN_0001e1b8	read_profile_cwtype			0	ok
+application	0001e1d4	FUN_0001e1d4	read_profile_cwmaxp			0	ok
+application	0001e1f0	FUN_0001e1f0	read_profile_brightmin			0	ok
+application	0001e20c	FUN_0001e20c	read_profile_brightmax			0	ok
+application	0001e228	FUN_0001e228	read_profile_colormin			0	ok
+application	0001e244	FUN_0001e244	read_profile_colormax			0	ok
+application	0001e260	FUN_0001e260	read_profile_dmod			0	ok
+application	0001e27c	FUN_0001e27c	read_profile_ctrl_pin			0	ok
+application	0001e298	FUN_0001e298	read_profile_ctrl_lv			0	ok
+application	0001e2b4	FUN_0001e2b4	read_profile_pwmhz			0	ok
+application	0001e2d0	FUN_0001e2d0	read_profile_r_pin			0	ok
+application	0001e2ec	FUN_0001e2ec	read_profile_r_lv			0	ok
+application	0001e308	FUN_0001e308	read_profile_g_pin			0	ok
+application	0001e324	FUN_0001e324	read_profile_b_pin			0	ok
+application	0001e340	FUN_0001e340	read_profile_c_pin			0	ok
+application	0001e35c	FUN_0001e35c	read_profile_c_lv			0	ok
+application	0001e378	FUN_0001e378	read_profile_w_pin			0	ok
+application	0001e394	FUN_0001e394	read_profile_iicr			0	ok
+application	0001e3b0	FUN_0001e3b0	read_profile_iicg			0	ok
+application	0001e3cc	FUN_0001e3cc	read_profile_iicb			0	ok
+application	0001e3e8	FUN_0001e3e8	read_profile_iicc			0	ok
+application	0001e404	FUN_0001e404	read_profile_iicw			0	ok
+application	0001e420	FUN_0001e420	read_profile_iicscl			0	ok
+application	0001e43c	FUN_0001e43c	read_profile_iicsda			0	ok
+application	0001e458	FUN_0001e458	read_profile_wampere			0	ok
+application	0001e474	FUN_0001e474	read_profile_campere			0	ok
+application	0001e490	FUN_0001e490	read_profile_ehwcur			0	ok
+application	0001e4ac	FUN_0001e4ac	read_profile_ehccur			0	ok
+application	0001e4c8	FUN_0001e4c8	read_profile_2235wcur			0	ok
+application	0001e4e4	FUN_0001e4e4	read_profile_2235ccur			0	ok
+application	0001e500	FUN_0001e500	read_profile_2335wcur			0	ok
+application	0001e51c	FUN_0001e51c	read_profile_2335ccur			0	ok
+application	0001e538	FUN_0001e538	read_profile_iicwcur			0	ok
+application	0001e554	FUN_0001e554	read_profile_iicccur			0	ok
+application	0001e570	FUN_0001e570	read_profile_cjwcur			0	ok
+application	0001e58c	FUN_0001e58c	read_profile_cjccur			0	ok
+application	0001e5a8	FUN_0001e5a8	read_profile_dccur			0	ok
+application	0001e5c4	FUN_0001e5c4	read_profile_dwcur			0	ok
+application	0001e5e0	FUN_0001e5e0	read_profile_drgbcur			0	ok
+application	0001e5fc	FUN_0001e5fc	lookup_red_output_curve			0	ok
+application	0001e628	FUN_0001e628	lookup_green_output_curve			0	ok
+application	0001e654	FUN_0001e654	lookup_blue_output_curve			0	ok
+application	0001e680	FUN_0001e680	read_profile_prodagain			0	ok
+application	0001e69c	FUN_0001e69c	read_profile_cagt			0	ok
+application	0001e6b8	FUN_0001e6b8	read_profile_wt			0	ok
+application	0001e6d4	FUN_0001e6d4	read_profile_rgbt			0	ok
+application	0001e6f0	FUN_0001e6f0	read_profile_colormaxp			0	ok
+application	0001e70c	FUN_0001e70c	read_profile_colorpfun			0	ok
+application	0001e728	FUN_0001e728	read_profile_ready_status			0	ok
+application	0001e73c	FUN_0001e73c	get_profile_switch_duration_ms			0	ok
+application	0001e75c	sub_01e75c	free_compiled_window_list			0	ok
+application	0001e788	timer_0001e788	service_window_schedule_clock			1	ok
+application	0001ea24	FUN_0001ea24	dispatch_window_clock_callback			0	ok
+application	0001ea28	sub_01ea28	compile_packed_window_rows			0	ok
+application	0001ec08	FUN_0001ec08	dispatch_window_row_decoder			0	ok
+application	0001ec0c	sub_01ec0c	register_window_schedule_context			0	ok
+application	0001ed40	sub_01ed40	calculate_output_curve_byte			0	ok
+application	0001edb8	sub_01edb8	max_of_five_unsigned_words			0	ok
+application	0001edd8	FUN_0001edd8	unsigned_magnitude_of_signed_word			0	ok
+application	0001ede0	FUN_0001ede0	map_schedule_day_to_mask_bit			0	ok
+application	0001edf4	FUN_0001edf4	test_weekday_mask_bit			0	ok
+application	0001ee04	sub_01ee04	parse_profile_decimal_and_select_width			0	ok
+application	0001ee90	FUN_0001ee90	decode_effect_hex_digit			0	ok
+application	0001eed0	FUN_0001eed0	pack_effect_hex_byte			0	ok
+application	0001eee4	FUN_0001eee4	pack_effect_hex_word			0	ok
+application	0001ef00	sub_01ef00	convert_hsv_to_three_rgb_levels			0	ok
+application	0001f0c8	sub_01f0c8	rgb_light_levels_to_xy			0	ok
+application	0001f158	sub_01f158	xy_and_level_to_rgb_light_target			0	ok
+application	0001f1f4	sub_01f1f4	rgb_levels_to_hsv			0	ok
+application	0001f390	sub_01f390	nul_terminated_strings_equal			0	ok
+application	0001f3c8	sub_01f3c8	rebuild_packed_effect_from_text			0	ok
+application	0001f538	sub_01f538	expand_packed_effect_to_hex_text			0	ok
+application	0001f700	sub_01f700	index_persistent_attribute			0	ok
+application	0001f7c0	sub_01f7c0	initialize_attribute_value			0	ok
+application	0001f840	sub_01f840	restore_indexed_attribute			0	ok
+application	0001f920	sub_01f920	load_attribute_persistence_index			0	ok
+application	0001f95c	candidate_0001f95c	handle_light_identify_callback			0	ok
+application	0001f978	FUN_0001f978	allocate_endpoint_arena			0	ok
+application	0001f9b0	sub_01f9b0	install_profile_overrides			0	ok
+application	0001f9dc	sub_01f9dc	lookup_device_id_for_profile			0	ok
+application	0001fa5c	sub_01fa5c	lookup_device_version_for_profile			0	ok
+application	0001fae0	FUN_0001fae0	get_endpoint_id_at_index			0	ok
+application	0001fb08	sub_01fb08	find_first_endpoint_with_cluster			0	ok
+application	0001fb70	sub_01fb70	count_application_diagnostic_key			0	ok
+application	0001fbbc	candidate_0001fbbc	adjust_channel_assessment_threshold_after_confirmation			0	ok
+application	0001fc3c	sub_01fc3c	register_factory_clusters			0	ok
+application	0001fddc	sub_01fddc	build_factory_endpoint_tables			0	ok
+application	0002053c	sub_02053c	write_factory_attribute			0	ok
+application	00020804	sub_020804	write_factory_attribute_with_persistence			0	ok
+application	00020828	sub_020828	read_factory_attribute			0	ok
+application	000209ec	sub_0209ec	get_endpoint_profile_id			0	ok
+application	00020a34	FUN_00020a34	reject_manufacturer_specific_zcl_header			0	ok
+application	00020a38	sub_020a38	notify_factory_attribute_change			0	ok
+application	00020ab0	FUN_00020ab0	save_and_disable_interrupts			0	ok
+application	00020ac0	FUN_00020ac0	restore_interrupt_mask			0	ok
+application	00020acc	sub_020acc	cancel_framework_timer_slot			0	ok
+application	00020af8	FUN_00020af8	query_framework_timer_active			0	ok
+application	00020b14	sub_020b14	initialize_scheduler_seconds			0	ok
+application	00020b38	update_scheduler_clock	update_scheduler_clock			0	ok
+application	00020bd8	sub_020bd8	read_scheduler_milliseconds			0	ok
+application	00020be8	install_timer_slot	install_timer_slot			0	ok
+application	00020c7c	sub_020c7c	rearm_framework_timer_slot			0	ok
+application	00020ca8	timer_00020ca8	dispatch_next_framework_slot			1	ok
+application	00020d48	FUN_00020d48	call_framework_slot_callback			0	ok
+application	00020d4c	timer_00020d4c	deliver_frame_snapshot_to_observer			1	ok
+application	00020da8	FUN_00020da8	invoke_registered_frame_observer			0	ok
+application	00020dac	candidate_00020dac	handle_factory_radio_diagnostic_sample			0	ok
+application	00020ea8	sub_020ea8	read_product_id_from_basic_manufacturer			0	ok
+application	00020f20	candidate_00020f20	cancel_pending_reboot_timer			0	ok
+application	00020f34	sub_020f34	update_factory_auxiliary_settings_field			0	ok
+application	00021008	timer_00021008	run_delayed_reboot_callback			1	ok
+application	00021010	FUN_00021010	return_zero_at_diagnostic_gpio_test_entry			0	ok
+application	00021014	FUN_00021014	return_disabled_optional_diagnostic_status_bit			0	ok
+application	00021018	sub_021018	submit_framed_reply_to_diagnostic_transport			0	ok
+application	00021040	sub_021040	encode_application_serial_frame			0	ok
+application	00021124	sub_021124	build_boolean_diagnostic_result			0	ok
+application	00021178	candidate_00021178	handle_production_diagnostic_selector_8			0	ok
+application	0002119c	FUN_0002119c	invoke_production_callback_for_selector_8			0	ok
+application	000211a0	candidate_000211a0	handle_production_diagnostic_selector_7			0	ok
+application	000211c4	FUN_000211c4	invoke_production_callback_for_selector_7			0	ok
+application	000211c8	candidate_000211c8	handle_production_diagnostic_selector_6			0	ok
+application	000211ec	FUN_000211ec	invoke_production_callback_for_selector_6			0	ok
+application	000211f0	candidate_000211f0	handle_production_diagnostic_selector_3_5			0	ok
+application	00021240	FUN_00021240	invoke_production_callback_for_selector_3_5			0	ok
+application	00021244	candidate_00021244	handle_production_diagnostic_selector_0_2			0	ok
+application	00021294	FUN_00021294	invoke_production_callback_for_selector_0_2			0	ok
+application	00021298	candidate_00021298	acknowledge_diagnostic_and_schedule_restart			0	ok
+application	000212d8	candidate_000212d8	reply_with_mode_one_diagnostic_error			0	ok
+application	0002132c	candidate_0002132c	format_factory_provisioning_identity_reply			0	ok
+application	000213d4	candidate_000213d4	format_diagnostic_product_id_reply			0	ok
+application	00021440	sub_021440	format_profile_crc_reply			0	ok
+application	00021498	candidate_00021498	report_stored_profile_crc			0	ok
+application	000214d0	sub_0214d0	format_diagnostic_cu_result			0	ok
+application	0002152c	candidate_0002152c	report_firmware_name_and_version			0	ok
+application	000215b4	candidate_000215b4	report_device_ieee_as_hex			0	ok
+application	00021628	timer_00021628	retry_diagnostic_probe_three_times			1	ok
+application	0002166c	sub_02166c	find_value_token_for_diagnostic_json_key			0	ok
+application	000216fc	sub_0216fc	copy_diagnostic_json_string_field			0	ok
+application	00021778	candidate_00021778	store_factory_provisioning_identity_fields			0	ok
+application	00021804	candidate_00021804	store_and_check_factory_signed_record_text			0	ok
+application	00021864	candidate_00021864	apply_product_id_to_basic_name_and_factory_record			0	ok
+application	0002195c	sub_02195c	copy_board_record_text_at_offset_68			0	ok
+application	000219c4	sub_0219c4	read_auxiliary_radio_record			0	ok
+application	00021a0c	candidate_00021a0c	report_factory_radio_configuration			0	ok
+application	00021a88	sub_021a88	read_marked_auxiliary_record			0	ok
+application	00021ac0	sub_021ac0	parse_channel_power_values			0	ok
+application	00021b90	sub_021b90	read_product_suffix_from_factory_record			0	ok
+application	00021c00	sub_021c00	copy_board_record_text_at_offset_14			0	ok
+application	00021c68	sub_021c68	parse_unsigned_decimal_diagnostic_token			0	ok
+application	00021cbc	sub_021cbc	read_diagnostic_boolean_or_numeric_field			0	ok
+application	00021d44	candidate_00021d44	validate_and_store_factory_radio_configuration			0	ok
+application	00021e78	FUN_00021e78	noop_diagnostic_transport_open_hook			0	ok
+application	00021e7c	FUN_00021e7c	return_from_diagnostic_result_hook			0	ok
+application	00021e80	candidate_00021e80	record_production_test_result_and_schedule_restart			0	ok
+application	00021ee4	sub_021ee4	encode_reply_with_saved_frame_version			0	ok
+application	00021f00	dispatch_gpio_test_request	dispatch_gpio_test_request			0	ok
+application	00022460	sub_022460	allocate_serial_parser_buffer			0	ok
+application	0002249c	sub_02249c	feed_application_serial_parser			0	ok
+application	000227ac	FUN_000227ac	invoke_selected_application_frame_callback			0	ok
+application	000227b0	sub_0227b0	feed_parser_from_input_three			0	ok
+application	000227c4	candidate_000227c4	save_source_identity_and_submit_accepted_input			0	ok
+application	000227f0	candidate_000227f0	deliver_uart_bytes_to_parser			0	ok
+application	00022804	sub_022804	feed_parser_from_input_one			0	ok
+application	00022818	sub_022818	release_shared_application_parser_buffer			0	ok
+application	00022830	candidate_00022830	end_parser_session_and_arm_alternate_status			0	ok
+application	00022850	sub_022850	open_factory_new_serial_window			0	ok
+application	00022904	FUN_00022904	continue_startup_when_serial_window_bypassed			0	ok
+application	00022906	FUN_00022906	continue_startup_when_already_joined			0	ok
+application	00022908	sub_022908	locate_marked_factory_profile			0	ok
+application	0002295c	sub_02295c	store_and_verify_board_profile			0	ok
+application	00022b4c	candidate_00022b4c	handle_board_profile_save			0	ok
+application	00022b70	FUN_00022b70	read_active_diagnostic_mode			0	ok
+application	00022b84	sub_022b84	register_frame_observer			0	ok
+application	00022bc8	candidate_00022bc8	start_radio_probe_measurement			0	ok
+application	00022c3c	sub_022c3c	prepare_radio_dma_and_start_diagnostic_transmission			0	ok
+application	00022c6c	sub_022c6c	send_length_prefixed_diagnostic_radio_frame			0	ok
+application	00022c7c	sub_022c7c	unregister_frame_observer			0	ok
+application	00022cb4	candidate_00022cb4	apply_product_matched_radio_test_settings			0	ok
+application	00022d94	candidate_00022d94	build_radio_diagnostic_channel_status_reply			0	ok
+application	00022e58	sub_022e58	convert_signed_or_offset_signal_to_lqi			0	ok
+application	00022e94	sub_022e94	close_diagnostic_channel_observer			0	ok
+application	00022e9c	sub_022e9c	apply_channel_and_register_diagnostic_observer			0	ok
+application	00022ebc	sub_022ebc	apply_integer_radio_power_request			0	ok
+application	00022ed8	sub_022ed8	configure_diagnostic_radio_and_send_payload			0	ok
+application	00022f4c	sub_022f4c	initialize_diagnostic_transport_and_timer			0	ok
+application	00022fe8	sub_022fe8	open_mode_three_diagnostic_transport			0	ok
+application	00023034	timer_00023034	dispatch_startup_uart_and_production_test_timers			1	ok
+application	000231a8	FUN_000231a8	invoke_uart_window_close_continuation			0	ok
+application	000231b4	sub_0231b4	close_commissioning_window_and_cancel_timers			0	ok
+application	000231d4	candidate_000231d4	handle_normal_basic_status_completion			0	ok
+application	000231fc	sub_0231fc	discard_stored_and_active_groups			0	ok
+application	00023208	sub_023208	discard_stored_and_active_scenes			0	ok
+application	00023214	sub_023214	invalidate_join_records_1_3_and_2_6			0	ok
+application	00023228	test_non_factory_new	test_non_factory_new			0	ok
+application	00023234	sub_023234	classify_factory_network_configuration			0	ok
+application	00023244	candidate_00023244	complete_startup_basic_status_report			0	ok
+application	000232f8	FUN_000232f8	set_broadcast_delivery_window_to_two_seconds			0	ok
+application	00023308	sub_023308	write_network_identity_record			0	ok
+application	00023320	sub_023320	read_network_identity_record			0	ok
+application	0002333c	FUN_0002333c	pre_restore_reset_noop			0	ok
+application	00023340	FUN_00023340	test_network_table_restore_mode			0	ok
+application	00023360	sub_023360	request_reboot_for_saved_network_restore			0	ok
+application	000233cc	sub_0233cc	save_application_network_options			0	ok
+application	000233f4	sub_0233f4	load_application_network_options			0	ok
+application	00023458	sub_023458	stamp_full_basic_interview			0	ok
+application	00023468	sub_023468	set_network_options_inhibit_flag			0	ok
+application	00023480	sub_023480	clear_network_options_inhibit_flag			0	ok
+application	00023498	sub_023498	load_framework_window_options			0	ok
+application	000234ac	sub_0234ac	invalidate_identity_and_clear_network_records			0	ok
+application	000234d0	sub_0234d0	invalidate_identity_and_clear_group_scene_state			0	ok
+application	000234f0	FUN_000234f0	return_after_configured_pairing_window_request			0	ok
+application	000234f4	FUN_000234f4	post_boot_count_clear_noop			0	ok
+application	000234f8	FUN_000234f8	return_before_zdo_management_leave_dispatch			0	ok
+application	000234fc	sub_0234fc	persist_network_status_transition			0	ok
+application	00023544	sub_023544	schedule_alternate_commissioning_timer			0	ok
+application	00023558	sub_023558	arm_alternate_network_loss_status			0	ok
+application	00023578	set_network_window_deadline	set_network_window_deadline			0	ok
+application	000235d8	FUN_000235d8	configure_touchlink_steering_poll_delay			0	ok
+application	000235e8	FUN_000235e8	set_network_table_restore_flag			0	ok
+application	000235f4	sub_0235f4	configure_periodic_status_timer			0	ok
+application	00023680	sub_023680	resume_periodic_status_if_idle			0	ok
+application	000236a4	sub_0236a4	set_persisted_report_readiness			0	ok
+application	000236f4	sub_0236f4	change_application_network_status			0	ok
+application	00023814	sub_023814	prepare_network_for_commissioning			0	ok
+application	00023890	sub_023890	prepare_commissioning_with_mode_one			0	ok
+application	000238a4	sub_0238a4	open_application_steering_window			0	ok
+application	000238f4	sub_0238f4	enter_commissioning_status			0	ok
+application	0002390c	request_network_window	request_network_window			0	ok
+application	00023968	sub_023968	check_joined_short_address_change			0	ok
+application	000239a8	sub_0239a8	arm_joined_network_mark_timer			0	ok
+application	000239cc	sub_0239cc	cancel_joined_network_mark			0	ok
+application	000239ec	sub_0239ec	copy_active_network_identity			0	ok
+application	00023a30	sub_023a30	reconcile_saved_network_identity_on_join			0	ok
+application	00023ad8	sub_023ad8	initialize_network_status_and_saved_device_report_timer			0	ok
+application	00023bcc	sub_023bcc	rearm_steering_poll_on_touchlink_receive			0	ok
+application	00023bf4	sub_023bf4	radio_power_request_to_index			0	ok
+application	00023c2c	sub_023c2c	apply_configured_radio_power			0	ok
+application	00023c78	FUN_00023c78	mark_application_commissioning_status_six			0	ok
+application	00023c84	sub_023c84	steer_or_expire_commissioning_window			0	ok
+application	00023d38	sub_023d38	poll_commissioning_network_state			0	ok
+application	00023e1c	FUN_00023e1c	return_no_optional_basic_status_string			0	ok
+application	00023e20	sub_023e20	queue_basic_application_status_report			0	ok
+application	00023f58	FUN_00023f58	use_default_battery_report_format			0	ok
+application	00023f5c	sub_023f5c	schedule_application_status_service			0	ok
+application	00023f70	sub_023f70	choose_deferred_status_delay			0	ok
+application	00023f88	sub_023f88	service_commissioning_watchdog			0	ok
+application	00024010	sub_024010	arm_application_commissioning_poll			0	ok
+application	00024024	candidate_00024024	handle_application_network_update			0	ok
+application	00024030	candidate_00024030	restart_commissioning_after_local_leave			0	ok
+application	00024070	sub_024070	read_all_ones_peer_predicate_for_light_status			0	ok
+application	00024078	sub_024078	copy_local_extended_address_to_caller			0	ok
+application	0002408c	get_network_status_class	get_network_status_class			0	ok
+application	000240a8	sub_0240a8	classify_network_state_for_application_reports			0	ok
+application	000240c8	sub_0240c8	service_periodic_application_status			0	ok
+application	0002423c	sub_02423c	defer_status_after_coordinator_foundation_frame			0	ok
+application	0002427c	sub_02427c	convert_and_store_zll_link_quality_threshold			0	ok
+application	00024290	sub_024290	register_cluster_command_observers			0	ok
+application	000242c4	sub_0242c4	dispatch_cluster_command_observers			0	ok
+application	00024314	FUN_00024314	invoke_registered_cluster_observer			0	ok
+application	00024318	FUN_00024318	return_from_foundation_response_hook			0	ok
+application	0002431c	sub_02431c	process_foundation_response_for_application_queue			0	ok
+application	000243e4	FUN_000243e4	return_from_light_startup_hook			0	ok
+application	000243e8	FUN_000243e8	return_from_endpoint_reporting_setup_hook			0	ok
+application	000243ec	FUN_000243ec	test_staged_reporting_rule_count			0	ok
+application	000243fc	sub_0243fc	stage_profile_reporting_declarations			0	ok
+application	00024504	sub_024504	apply_profile_reporting_defaults			0	ok
+application	000245b8	sub_0245b8	reset_reporting_from_profile_declarations			0	ok
+application	000245e8	sub_0245e8	service_joined_attribute_reporting			0	ok
+application	00024610	sub_024610	stop_application_attribute_reporting			0	ok
+application	00024618	FUN_00024618	test_registered_light_feature_mask			0	ok
+application	00024628	FUN_00024628	enable_identify_server_registration			0	ok
+application	00024648	sub_024648	register_identify_server_if_enabled			0	ok
+application	00024664	FUN_00024664	invoke_identify_registration_hook			0	ok
+application	00024668	sub_024668	offer_identify_attributes_to_optional_registration_hook			0	ok
+application	00024684	FUN_00024684	invoke_optional_identify_registration_hook			0	ok
+application	00024688	FUN_00024688	set_startup_feature_byte_at_847fdb			0	ok
+application	00024694	FUN_00024694	empty_startup_network_state_hook			0	ok
+application	00024698	FUN_00024698	set_application_commissioning_profile_option			0	ok
+application	000246a4	FUN_000246a4	read_application_commissioning_option_byte			0	ok
+application	000246b0	FUN_000246b0	first_empty_hook_after_gpio_slot_setup			0	ok
+application	000246b4	FUN_000246b4	second_empty_hook_after_gpio_slot_setup			0	ok
+application	000246b8	FUN_000246b8	empty_post_cluster_registration_startup_hook			0	ok
+application	000246bc	FUN_000246bc	read_periodic_ota_query_enable			0	ok
+application	000246c8	candidate_000246c8	handle_application_attribute_read_completion			0	ok
+application	000246f0	FUN_000246f0	set_periodic_time_read_interval_limits			0	ok
+application	00024704	sub_024704	schedule_time_read_for_network_status			0	ok
+application	00024760	sub_024760	accept_local_time_read_response			0	ok
+application	000247ec	FUN_000247ec	invoke_registered_clock_observer			0	ok
+application	000247f0	sub_0247f0	cancel_status_reporting_timers			0	ok
+application	00024800	sub_024800	read_application_clock_seconds			0	ok
+application	00024810	sub_024810	convert_calendar_to_zigbee_seconds			0	ok
+application	00024944	sub_024944	convert_zigbee_seconds_to_calendar			0	ok
+application	00024a50	sub_024a50	get_local_calendar_and_weekday			0	ok
+application	00024ae4	sub_024ae4	queue_cluster_attribute_read_request			0	ok
+application	00024b4c	sub_024b4c	request_local_time_and_schedule_refresh			1	ok
+application	00024b8c	sub_024b8c	cancel_delayed_time_read_and_request_now			0	ok
+application	00024b9c	timer_00024b9c	start_time_read_on_profile_endpoint			1	ok
+application	00024bb8	FUN_00024bb8	drv_wd_clear	drv_wd_clear		0	ok
+application	00024bc4	sub_024bc4	forward_application_reboot_request			0	ok
+application	00024bcc	sub_024bcc	restore_irq_at_main_loop_tail			0	ok
+application	00024be8	app_main	factory_application_main			0	ok
+application	00024ddc	candidate_00024ddc	format_application_event_four_status			0	ok
+application	00024df0	FUN_00024df0	invoke_application_event_four_subscriber			0	ok
+application	00024df4	candidate_00024df4	format_application_event_three_report_status			0	ok
+application	00024e08	FUN_00024e08	invoke_report_status_event_subscriber			0	ok
+application	00024e0c	candidate_00024e0c	translate_application_event_two_status			0	ok
+application	00024e34	FUN_00024e34	invoke_translated_event_two_subscriber			0	ok
+application	00024e38	candidate_00024e38	count_local_status_by_peer_and_reason			0	ok
+application	00024e50	candidate_00024e50	assemble_attribute_and_cached_battery_event			0	ok
+application	00024e74	FUN_00024e74	invoke_battery_event_subscriber			0	ok
+application	00024e78	candidate_00024e78	continue_startup_after_serial_window			0	ok
+application	00024ef0	timer_00024ef0	tick_identify_time_attribute			1	ok
+application	00024f4c	candidate_00024f4c	handle_factory_foundation_callback			0	ok
+application	00024f88	sub_024f88	free_application_heap_if_present			0	ok
+application	00024f94	sub_024f94	allocate_application_heap_u16			0	ok
+application	00024fa0	sub_024fa0	free_application_heap_payload			0	ok
+application	00024fa8	sub_024fa8	start_identify_countdown			0	ok
+application	00025000	sub_025000	clear_identify_time_after_settings_reset			0	ok
+application	0002500c	sub_02500c	arm_seven_day_application_check			0	ok
+application	00025028	FUN_00025028	weekly_deadline_empty_hook			0	ok
+application	0002502c	sub_02502c	weekly_deadline_check_enabled			0	ok
+application	00025038	sub_025038	poll_seven_day_application_check			0	ok
+application	00025080	candidate_00025080	poll_application_clock_and_reporting			0	ok
+application	00025094	sub_025094	initialize_startup_check_and_arm_deadline			0	ok
+application	000250bc	sub_0250bc	initialize_application_queues			0	ok
+application	000250dc	sub_0250dc	initialize_factory_ota_client			0	ok
+application	00025104	sub_025104	initialize_profile_reporting_at_stack_start			0	ok
+application	0002510c	sub_02510c	initialize_bdb_for_registered_device			0	ok
+application	00025174	FUN_00025174	bdb_defaults_keep_initialized_option			0	ok
+application	00025178	sub_025178	register_application_reporting_poll			0	ok
+application	00025188	sub_025188	start_input_poll_timers			0	ok
+application	000251b0	sub_0251b0	initialize_startup_serial_and_input_poll			0	ok
+application	000251ec	sub_0251ec	initialize_framework_and_basic_identity_attributes			0	ok
+application	000253e4	sub_0253e4	initialize_factory_zcl_and_endpoints			0	ok
+application	00025410	sub_025410	initialize_application_and_zigbee_services			0	ok
+application	00025450	sub_025450	finish_matching_application_transmission			0	ok
+application	00025518	FUN_00025518	invoke_transmission_completion_callback			0	ok
+application	0002551c	sub_02551c	complete_application_queue_entry_from_response			0	ok
+application	00025534	FUN_00025534	queued_zcl_manufacturer_header_disabled			0	ok
+application	00025538	sub_025538	encode_and_send_application_frame			0	ok
+application	00025720	sub_025720	finish_matching_transmission_successfully			0	ok
+application	00025738	sub_025738	filter_application_send_queues			0	ok
+application	00025910	sub_025910	enqueue_application_transmission			0	ok
+application	00025a44	FUN_00025a44	invoke_enqueue_failure_callback			0	ok
+application	00025a48	sub_025a48	install_light_application_configuration			0	ok
+application	00025a64	sub_025a64	build_application_identity_descriptor			0	ok
+application	00025b48	sub_025b48	dispatch_registered_application_event			0	ok
+application	00025b90	FUN_00025b90	invoke_selected_application_event_wrapper			0	ok
+application	00025b94	sub_025b94	persist_application_event_journal			0	ok
+application	00025bb0	sub_025bb0	load_application_event_journal			0	ok
+application	00025bcc	sub_025bcc	enqueue_event_journal_attribute_report			0	ok
+application	00025c2c	sub_025c2c	append_timestamped_application_event			0	ok
+application	00025d0c	sub_025d0c	record_application_event_0d			0	ok
+application	00025d18	sub_025d18	record_application_event_03			0	ok
+application	00025d24	sub_025d24	queue_next_event_journal_batch			0	ok
+application	00025da0	candidate_00025da0	confirm_and_advance_event_journal			0	ok
+application	00025dc0	sub_025dc0	prepare_scene_extension_storage			0	ok
+application	00025e20	sub_025e20	apply_scene_entry			0	ok
+application	00025e5c	FUN_00025e5c	empty_light_profile_enable_hook			0	ok
+application	00025e60	sub_025e60	handle_basic_light_settings_reset			0	ok
+application	00025eb0	sub_025eb0	dispatch_registered_light_cluster_frame			0	ok
+application	000260bc	dispatch_framework_timers	dispatch_framework_timers			1	ok
+application	00026298	FUN_00026298	invoke_expired_report_completion			0	ok
+application	0002629c	FUN_0002629c	empty_ota_status_hook			0	ok
+application	000262a0	sub_0262a0	mark_application_ota_transfer_started			0	ok
+application	000262b4	sub_0262b4	clear_application_ota_transfer_and_report_result			0	ok
+application	000262f4	FUN_000262f4	read_configured_network_scan_duration			0	ok
+application	00026304	FUN_00026304	set_touchlink_scan_result_byte			0	ok
+application	00026310	FUN_00026310	empty_touchlink_success_pan_hook			0	ok
+application	00026314	sub_026314	finish_application_touchlink_success			0	ok
+application	00026334	FUN_00026334	return_from_optional_commissioning_cleanup_hook			0	ok
+application	00026338	sub_026338	prepare_commissioning_and_set_status_12_after_touchlink_reset			0	ok
+application	00026370	FUN_00026370	set_touchlink_target_receive_enabled			0	ok
+application	00026380	FUN_00026380	get_touchlink_target_receive_enabled			0	ok
+application	0002638c	FUN_0002638c	empty_touchlink_no_scan_response_hook			0	ok
+application	00026390	FUN_00026390	get_touchlink_channel_dwell_ms			0	ok
+application	000263b0	FUN_000263b0	noop_touchlink_scan_observation_hook			0	ok
+application	000263b4	FUN_000263b4	noop_touchlink_selected_candidate_hook			0	ok
+application	000263b8	sub_0263b8	lookup_gpio_interrupt_class			0	ok
+application	000263f8	dispatch_gpio_level_event	dispatch_gpio_level_event			0	ok
+application	000264b4	FUN_000264b4	invoke_gpio_application_callback			0	ok
+application	000264b8	candidate_000264b8	dispatch_gpio_input_slot_15			0	ok
+application	000264c4	candidate_000264c4	dispatch_gpio_input_slot_14			0	ok
+application	000264d0	candidate_000264d0	dispatch_gpio_input_slot_13			0	ok
+application	000264dc	candidate_000264dc	dispatch_gpio_input_slot_12			0	ok
+application	000264e8	candidate_000264e8	dispatch_gpio_input_slot_11			0	ok
+application	000264f4	candidate_000264f4	dispatch_gpio_input_slot_10			0	ok
+application	00026500	candidate_00026500	dispatch_gpio_input_slot_9			0	ok
+application	0002650c	candidate_0002650c	dispatch_gpio_input_slot_8			0	ok
+application	00026518	candidate_00026518	dispatch_gpio_input_slot_7			0	ok
+application	00026524	candidate_00026524	dispatch_gpio_input_slot_6			0	ok
+application	00026530	candidate_00026530	dispatch_gpio_input_slot_5			0	ok
+application	0002653c	candidate_0002653c	dispatch_gpio_input_slot_4			0	ok
+application	00026548	candidate_00026548	dispatch_gpio_input_slot_3			0	ok
+application	00026554	candidate_00026554	dispatch_gpio_input_slot_2			0	ok
+application	00026560	candidate_00026560	dispatch_gpio_input_slot_1			0	ok
+application	0002656c	candidate_0002656c	dispatch_gpio_input_slot_0			0	ok
+application	00026578	candidate_00026578	wake_idle_gpio_scanner			0	ok
+application	00026594	FUN_00026594	encode_port_and_bit			0	ok
+application	000265a8	initialize_gpio_slot_callbacks	initialize_gpio_slot_callbacks			0	ok
+application	00026664	sub_026664	translate_gpio_pull_setting			0	ok
+application	00026684	sub_026684	refresh_serial_configuration_during_endpoint_setup			0	ok
+application	0002668c	configure_gpio_port_bit	configure_gpio_port_bit			0	ok
+application	00026764	sub_026764	reapply_registered_gpio_outputs			0	ok
+application	0002679c	sub_02679c	configure_gpio_interrupt_slot			0	ok
+application	00026890	read_gpio_port_bit	read_gpio_port_bit			0	ok
+application	000268b8	FUN_000268b8	read_gpio_output_latch			0	ok
+application	000268e0	FUN_000268e0	write_gpio_output_latch			0	ok
+application	00026920	read_registered_gpio	read_registered_gpio			0	ok
+application	00026964	FUN_00026964	return_gpio_idle_poll_policy			0	ok
+application	00026968	sub_026968	initialize_gpio_poll_parameters			0	ok
+application	00026988	sub_026988	reapply_enabled_gpio_irq_slots			0	ok
+application	000269e4	sub_0269e4	reapply_gpio_interrupts_and_outputs			0	ok
+application	000269f0	poll_registered_gpio_inputs	poll_registered_gpio_inputs			0	ok
+application	00026b10	FUN_00026b10	invoke_gpio_scan_notification			0	ok
+application	00026b14	FUN_00026b14	set_registered_gpio_output_active			0	ok
+application	00026b80	sub_026b80	advance_registered_gpio_blinks			0	ok
+application	00026c84	sub_026c84	service_gpio_blinks_at_20ms			0	ok
+application	00026c90	sub_026c90	measure_module_supply_millivolts			0	ok
+application	00026cb8	sub_026cb8	interpolate_battery_percentage			0	ok
+application	00026d50	sub_026d50	read_battery_attributes_as_mv_and_percent			0	ok
+application	00026dac	candidate_00026dac	dispatch_battery_report_completion			0	ok
+application	00026dd8	FUN_00026dd8	invoke_battery_report_observer			0	ok
+application	00026ddc	sub_026ddc	tl_printf_putChar	tl_printf_putChar		0	ok
+application	00026df4	FUN_00026df4	invoke_registered_status_byte_sink			0	ok
+application	00026df8	sub_026df8	get_cached_battery_voltage_and_percentage			0	ok
+application	00026e14	sub_026e14	dispatch_battery_attribute_readback			0	ok
+application	00026e1c	timer_00026e1c	deliver_deferred_uart_rx			1	ok
+application	00026e50	FUN_00026e50	dispatch_uart_rx_consumer			0	ok
+application	00026e54	candidate_00026e54	defer_uart_rx_interrupt			0	ok
+application	00026e70	sub_026e70	select_uart_pin_mux			0	ok
+application	00026eec	sub_026eec	open_application_uart			0	ok
+application	00027000	sub_027000	close_application_uart			0	ok
+application	00027090	sub_027090	send_uart_in_chunks			0	ok
+application	000270f8	find_last_boot_record	find_last_boot_record			0	ok
+application	00027140	candidate_00027140	forward_settings_sector_erase			0	ok
+application	00027148	sub_027148	write_checksummed_light_nv			0	ok
+application	000271a4	sub_0271a4	read_checksummed_light_nv			0	ok
+application	00027218	sub_027218	replace_settings_sector_data			0	ok
+application	00027250	FUN_00027250	call_settings_sector_erase_hook			0	ok
+application	00027254	sub_027254	read_settings_sector_data			0	ok
+application	0002726c	sub_02726c	read_flash_and_return_requested_count			0	ok
+application	00027280	append_boot_record	append_boot_record			0	ok
+application	000272c4	read_boot_count	read_boot_count			0	ok
+application	000272dc	sub_0272dc	restore_flash_block_protect_bits			0	ok
+application	00027304	timer_00027304	restore_flash_status_on_slot_32_expiry			1	ok
+application	00027314	sub_027314	open_five_second_flash_write_window			0	ok
+application	0002733c	sub_02733c	insert_and_coalesce_application_heap_block			0	ok
+application	00027390	sub_027390	allocate_application_heap_block			0	ok
+application	000274a4	sub_0274a4	release_application_heap_block			0	ok
+application	000274f0	sub_0274f0	format_integer_digits_with_width			0	ok
+application	000276b8	sub_0276b8	split_double_for_decimal_formatting			0	ok
+application	000277c4	FUN_000277c4	format_floating_point_conversion			0	ok
+application	00027cb4	sub_027cb4	format_into_bounded_string_buffer			0	ok
+application	00028188	FUN_00028188	format_string_with_variadic_arguments			0	ok
+application	0002819c	FUN_0002819c	scan_signed_decimal_string_fields			0	ok
+application	00028224	sub_028224	tokenize_diagnostic_json_document			0	ok
+application	000285ac	FUN_000285ac	initialize_diagnostic_json_tokenizer			0	ok
+application	000285bc	sub_0285bc	verify_hex_encoded_board_signature			0	ok
+application	0002861c	sub_02861c	format_local_ieee_with_tuya_zigbee_suffix			0	ok
+application	0002868c	sub_02868c	check_board_signature_if_configured			0	ok
+application	000286a8	sub_0286a8	refresh_saved_board_signature_result			0	ok
+application	0002872c	sub_02872c	read_cached_board_signature_result			0	ok
+application	00028748	FUN_00028748	bit_length_of_little_endian_integer			0	ok
+application	000287ac	sub_0287ac	compare_little_endian_unsigned_integers			0	ok
+application	00028800	sub_028800	add_little_endian_integers_with_carry			0	ok
+application	00028830	sub_028830	subtract_little_endian_integers_with_borrow			0	ok
+application	00028860	sub_028860	multiply_little_endian_integers_full_width			0	ok
+application	000289a0	sub_0289a0	add_reduced_integers_modulo_m			0	ok
+application	000289d8	sub_0289d8	subtract_reduced_integers_modulo_m			0	ok
+application	000289fc	sub_0289fc	multiply_integers_modulo_m			0	ok
+application	00028bf4	sub_028bf4	halve_integer_modulo_odd_m			0	ok
+application	00028c44	sub_028c44	invert_integer_modulo_odd_m			0	ok
+application	00028e44	sub_028e44	fold_160_bit_high_part_by_2pow31_plus_one			0	ok
+application	00028ea0	candidate_00028ea0	reduce_product_modulo_factory_160_bit_prime			0	ok
+application	00028f50	sub_028f50	import_big_endian_prefix_modulo_order			0	ok
+application	00029018	sub_029018	multiply_field_elements_using_reduction_callback			0	ok
+application	00029034	FUN_00029034	invoke_field_product_reduction			0	ok
+application	00029038	sub_029038	square_field_element_using_descriptor			0	ok
+application	00029050	candidate_00029050	double_jacobian_point_for_curve_a_minus_three			0	ok
+application	0002925c	candidate_0002925c	evaluate_curve_rhs_x_cubed_minus_three_x_plus_b			0	ok
+application	000292d8	candidate_000292d8	raise_field_element_to_p_plus_one_over_four			0	ok
+application	000293d8	sub_0293d8	apply_projective_scale_to_point_coordinates			0	ok
+application	00029434	sub_029434	add_points_with_shared_z_and_rescale_first_point			0	ok
+application	00029540	FUN_00029540	get_factory_arithmetic_descriptor			0	ok
+application	00029548	sub_029548	verify_ecdsa_signature_with_curve_descriptor			0	ok
+application	000299d4	FUN_000299d4	dispatch_point_doubling_from_curve_descriptor			0	ok
+application	000299d8	timer_000299d8	service_local_schedule_timer			1	ok
+application	000299ec	FUN_000299ec	invoke_schedule_timer_clock_observer			0	ok
+application	000299f0	sub_0299f0	get_bounded_stack_random_value			0	ok
+application	00029a14	sub_029a14	copy_bytes_in_reverse_order			0	ok
+application	00029a38	sub_029a38	encode_bytes_as_hex_pairs			0	ok
+application	00029ac4	sub_029ac4	decode_hex_pairs_to_bytes			0	ok
+application	00029b70	sub_029b70	format_packed_version_components			0	ok
+application	00029ba0	FUN_00029ba0	lookup_diagnostic_gpio_pin_fields			0	ok
+application	00029bb8	sub_029bb8	measure_nonnegative_calendar_difference			0	ok
+application	00029be0	sub_029be0	calculate_next_schedule_boundary			0	ok
+application	00029d80	sub_029d80	reevaluate_local_light_schedules			0	ok
+application	00029f30	FUN_00029f30	invoke_due_schedule_action			0	ok
+application	00029f34	sub_029f34	install_local_schedule_records			0	ok
+application	00029fc8	sub_029fc8	sum_diagnostic_frame_bytes_modulo_256			0	ok
+application	00029fec	candidate_00029fec	process_received_diagnostic_transport_segment			0	ok
+application	0002a190	FUN_0002a190	dispatch_diagnostic_acknowledgment_to_descriptor_output			0	ok
+application	0002a192	FUN_0002a192	dispatch_received_diagnostic_payload_to_application			0	ok
+application	0002a194	sub_02a194	prepend_diagnostic_transport_header_and_assign_id			0	ok
+application	0002a244	sub_02a244	submit_diagnostic_payload_to_peer_queue			0	ok
+application	0002a2e0	sub_02a2e0	remove_queued_diagnostic_message_by_id			0	ok
+application	0002a3a8	sub_02a3a8	unlink_and_release_diagnostic_peer_queue			0	ok
+application	0002a42c	sub_02a42c	select_eligible_diagnostic_segment_or_retire_expired_message			0	ok
+application	0002a4d4	sub_02a4d4	enqueue_diagnostic_segment_by_peer_and_identifier			0	ok
+application	0002a604	sub_02a604	apply_received_diagnostic_acknowledgement_to_peer_queue			0	ok
+application	0002a6cc	sub_02a6cc	service_queued_diagnostic_transmissions			0	ok
+application	0002a754	FUN_0002a754	invoke_registered_diagnostic_send_callback			0	ok
+application	0002a758	sub_02a758	forward_prepared_diagnostic_segment_to_queue			0	ok
+application	0002a764	sub_02a764	unlink_and_free_fragment_context			0	ok
+application	0002a788	sub_02a788	age_pending_fragment_assemblies			0	ok
+application	0002a840	sub_02a840	allocate_pending_fragment_context			0	ok
+application	0002a884	sub_02a884	finish_diagnostic_fragment_assembly			0	ok
+application	0002a96c	sub_02a96c	accept_diagnostic_fragment			0	ok
+application	0002ab70	FUN_0002ab70	install_diagnostic_heap_callbacks			0	ok
+application	0002ab80	sub_02ab80	release_diagnostic_allocation			0	ok
+application	0002ab90	FUN_0002ab90	dispatch_diagnostic_free			0	ok
+application	0002ab94	sub_02ab94	allocate_diagnostic_bytes			0	ok
+application	0002aba4	FUN_0002aba4	dispatch_diagnostic_alloc			0	ok
+application	0002aba8	sub_02aba8	allocate_diagnostic_buffer_segment			0	ok
+application	0002ac10	FUN_0002ac10	dispatch_segment_allocation			0	ok
+application	0002ac14	sub_02ac14	release_diagnostic_buffer_chain			0	ok
+application	0002ac4c	FUN_0002ac4c	dispatch_segment_release			0	ok
+application	0002ac50	FUN_0002ac50	count_diagnostic_buffer_segments			0	ok
+application	0002ac68	sub_02ac68	append_diagnostic_buffer_chain			0	ok
+application	0002ac9c	sub_02ac9c	prepend_diagnostic_buffer_space			0	ok
+application	0002acf0	sub_02acf0	trim_diagnostic_buffer_prefix			0	ok
+application	0002ad34	sub_02ad34	scatter_write_diagnostic_buffer_chain			0	ok
+application	0002ad98	sub_02ad98	gather_read_diagnostic_buffer_chain			0	ok
+application	0002ae28	sub_02ae28	register_diagnostic_transport_context			0	ok
+application	0002ae7c	FUN_0002ae7c	dispatch_diagnostic_context_initializer			0	ok
+application	0002ae80	FUN_0002ae80	select_active_diagnostic_context			0	ok
+application	0002ae98	FUN_0002ae98	get_active_diagnostic_context			0	ok
+application	0002aea4	FUN_0002aea4	find_diagnostic_context_by_id			0	ok
+application	0002aec4	sub_02aec4	find_diagnostic_context_by_address			0	ok
+application	0002aef0	sub_02aef0	send_diagnostic_payload_using_descriptor_radio_settings			0	ok
+application	0002af08	candidate_0002af08	check_diagnostic_segment_length_and_submit_to_radio			0	ok
+application	0002af34	sub_02af34	copy_diagnostic_frame_into_segment_and_deliver			0	ok
+application	0002af64	FUN_0002af64	invoke_diagnostic_descriptor_input_callback			0	ok
+application	0002af68	candidate_0002af68	filter_diagnostic_frames_by_length_and_destination			0	ok
+application	0002afb0	sub_02afb0	configure_diagnostic_channel_and_optional_receiver			0	ok
+application	0002afdc	candidate_0002afdc	initialize_diagnostic_transport_descriptor			0	ok
+application	0002b008	candidate_0002b008	service_diagnostic_transport_timer			0	ok
+application	0002b038	FUN_0002b038	dispatch_diagnostic_timer_rearm			0	ok
+application	0002b03c	sub_02b03c	arm_initial_diagnostic_timer			0	ok
+application	0002b05c	FUN_0002b05c	dispatch_initial_diagnostic_timer_arm			0	ok
+application	0002b060	sub_02b060	configure_diagnostic_timer			0	ok
+application	0002b088	sub_02b088	compare_event_deadlines			0	ok
+application	0002b0ec	sub_02b0ec	find_nearest_event			0	ok
+application	0002b158	FUN_0002b158	register_poll_callback			0	ok
+application	0002b16c	FUN_0002b16c	enable_poll_callback		ev_enable_poll	0	ok
+application	0002b17c	FUN_0002b17c	disable_poll_callback			0	ok
+application	0002b18c	FUN_0002b18c	event_queue_contains_node			0	ok
+application	0002b1c8	sub_02b1c8	schedule_event_node			0	ok
+application	0002b2e8	FUN_0002b2e8	invoke_exception_for_null_timer_schedule			0	ok
+application	0002b2ec	sub_02b2ec	unlink_event_node			0	ok
+application	0002b3c8	FUN_0002b3c8	invoke_exception_for_null_timer_unlink			0	ok
+application	0002b3cc	sub_02b3cc	allocate_timed_event			0	ok
+application	0002b4b8	FUN_0002b4b8	invoke_exception_for_exhausted_event_pool			0	ok
+application	0002b4bc	sub_02b4bc	cancel_timed_event_handle		ev_timer_taskCancel	0	ok
+application	0002b4dc	FUN_0002b4dc	has_software_timer_capacity			0	ok
+application	0002b4f0	sub_02b4f0	clear_event_pool			0	ok
+application	0002b504	sub_02b504	record_event_diagnostic	sys_exceptionPost		0	ok
+application	0002b52c	FUN_0002b52c	call_event_diagnostic_callback			0	ok
+application	0002b530	FUN_0002b530	set_event_diagnostic_callback			0	ok
+application	0002b53c	sub_02b53c	pump_timed_events_and_polls			0	ok
+application	0002b6f8	FUN_0002b6f8	call_event_or_poll_callback			0	ok
+application	0002b6fc	FUN_0002b6fc	timer_set_mode	timer_set_mode		0	ok
+application	0002b764	FUN_0002b764	timer_stop	timer_stop		0	ok
+application	0002b79c	FUN_0002b79c	timer_start	timer_start		0	ok
+application	0002b7d4	sub_02b7d4	dispatch_hardware_timer_record			0	ok
+application	0002b8fc	FUN_0002b8fc	invoke_armed_hardware_timer_callback			0	ok
+application	0002b900	sub_02b900	clear_hardware_timer_record			0	ok
+application	0002b91c	sub_02b91c	arm_hardware_timer_record			0	ok
+application	0002ba34	FUN_0002ba34	invoke_short_interval_callback			0	ok
+application	0002ba38	sub_02ba38	initialize_hardware_timer_slot			0	ok
+application	0002ba90	sub_02ba90	arm_hardware_timer_in_microseconds			0	ok
+application	0002bac8	sub_02bac8	dispatch_timer_zero_interrupt			0	ok
+application	0002bad4	sub_02bad4	dispatch_timer_one_interrupt			0	ok
+application	0002bae0	sub_02bae0	dispatch_system_compare_interrupt			0	ok
+application	0002baec	sub_02baec	request_hardware_timer_callback			0	ok
+application	0002baf8	sub_02baf8	configure_hardware_timer			0	ok
+application	0002bb08	sub_02bb08	poll_timer_slot_three			0	ok
+application	0002bb64	sub_02bb64	initialize_supply_adc_driver			0	ok
+application	0002bb70	sub_02bb70	read_filtered_adc_millivolts			0	ok
+application	0002bb7c	sub_02bb7c	drv_adc_mode_pin_set	drv_adc_mode_pin_set		0	ok
+application	0002bb9c	sub_02bb9c	drv_adc_enable	drv_adc_enable		0	ok
+application	0002bbc0	sub_02bbc0	split_flash_transfer_at_page_boundaries			0	ok
+application	0002bc50	sub_02bc50	program_flash_after_supply_check			0	ok
+application	0002bca0	sub_02bca0	read_flash_through_paged_transfer			0	ok
+application	0002bcb4	sub_02bcb4	erase_flash_sector_by_address			0	ok
+application	0002bd0c	sub_02bd0c	register_or_rearm_gpio_interrupt			0	ok
+application	0002be98	sub_02be98	dispatch_gpio_interrupt_class			0	ok
+application	0002bf0c	FUN_0002bf0c	invoke_registered_gpio_irq_wrapper			0	ok
+application	0002bf10	sub_02bf10	invoke_peripheral_startup			0	ok
+application	0002bf18	sub_02bf18	read_retained_outgoing_frame_counter		drv_pm_deepSleep_frameCnt_get	0	ok
+application	0002bf48	FUN_0002bf48	return_without_action_before_pwm_register_write			0	ok
+application	0002bf4c	write_pwm_cycle	write_pwm_cycle			0	ok
+application	0002bf88	sub_02bf88	initialize_uart_receive_driver			0	ok
+application	0002c020	sub_02c020	handle_uart_receive_irq			0	ok
+application	0002c034	FUN_0002c034	dispatch_uart_receive_irq_callback			0	ok
+application	0002c038	sub_02c038	drv_uart_tx_irq_handler	drv_uart_tx_irq_handler		0	ok
+application	0002c05c	sub_02c05c	drv_uart_tx_start	drv_uart_tx_start		0	ok
+application	0002c0e8	FUN_0002c0e8	dispatch_uart_transmit_callback			0	ok
+application	0002c0ec	sub_02c0ec	service_uart_parity_status			0	ok
+application	0002c0fc	FUN_0002c0fc	enable_commissioning_nv_read_filter			0	ok
+application	0002c108	FUN_0002c108	disable_commissioning_nv_read_filter			0	ok
+application	0002c114	sub_02c114	check_flash_density_and_select_sectors			0	ok
+application	0002c16c	sub_02c16c	search_nv_index_for_item			0	ok
+application	0002c258	sub_02c258	find_active_nv_bank			0	ok
+application	0002c2d8	sub_02c2d8	append_nv_item_and_commit_index			0	ok
+application	0002c4e0	sub_02c4e0	locate_committed_nv_item_data			0	ok
+application	0002c54c	sub_02c54c	read_nv_item_at_index			0	ok
+application	0002c584	sub_02c584	invalidate_nv_index_entry			0	ok
+application	0002c5c0	sub_02c5c0	invalidate_matching_nv_records			0	ok
+application	0002c694	sub_02c694	write_nv_item_with_bank_rollover			0	ok
+application	0002ca8c	sub_02ca8c	read_nv_item_or_return_bank_and_index			0	ok
+application	0002cb4c	sub_02cb4c	scan_counter_bank_for_latest_entry_and_append_position			0	ok
+application	0002ccc0	sub_02ccc0	save_network_frame_counter_to_flash		nv_nwkFrameCountSaveToFlash	0	ok
+application	0002ce08	sub_02ce08	load_outgoing_counter_from_active_flash_bank			0	ok
+application	0002ce3c	sub_02ce3c	clear_nv_namespace_sector_pair			0	ok
+application	0002ce70	sub_02ce70	clear_selected_network_nv_records			0	ok
+application	0002ce9c	sub_02ce9c	invalidate_nv_record_1_2			0	ok
+application	0002cea8	sub_02cea8	invalidate_commissioning_nv_item_7_8			0	ok
+application	0002ceb4	sub_02ceb4	select_network_nv_cleanup_on_leave			0	ok
+application	0002cedc	sub_02cedc	initialize_optional_startup_pin			0	ok
+application	0002cf38	FUN_0002cf38	list_head		listHead	0	ok
+application	0002cf3c	FUN_0002cf3c	list_append			0	ok
+application	0002cf58	FUN_0002cf58	list_remove	list_remove	listRemove	0	ok
+application	0002cf84	FUN_0002cf84	list_length		listLength	0	ok
+application	0002cf98	FUN_0002cf98	copy_nul_terminated_string	strcpy		0	ok
+application	0002cfa8	sub_02cfa8	compare_byte_ranges	memcmp	memcmp	0	ok
+application	0002cfd8	bbcopy	copy_overlapping_byte_ranges	bbcopy		0	ok
+application	0002d00c	sub_02d00c	guarded_memory_fill		memset	0	ok
+application	0002d05c	sub_02d05c	guarded_memory_copy		memcpy	0	ok
+application	0002d0b0	FUN_0002d0b0	strlen	strlen		0	ok
+application	0002d0c4	FUN_0002d0c4	strcmp	strcmp		0	ok
+application	0002d0f4	sub_02d0f4	strncpy	strncpy		0	ok
+application	0002d130	sub_02d130	find_first_nonempty_substring_in_profile_text			0	ok
+application	0002d1c0	sub_02d1c0	initialize_adc_clock_and_analog_registers			0	ok
+application	0002d264	sub_02d264	configure_gpio_for_external_adc_input			0	ok
+application	0002d2a0	sub_02d2a0	drive_gpio_high_for_supply_measurement			0	ok
+application	0002d2dc	sub_02d2dc	configure_adc_channel_reference_voltage			0	ok
+application	0002d37c	sub_02d37c	adc_set_resolution	adc_set_resolution		0	ok
+application	0002d3e4	sub_02d3e4	configure_adc_sampling_cycles			0	ok
+application	0002d448	sub_02d448	adc_set_input_mode	adc_set_input_mode		0	ok
+application	0002d4ec	sub_02d4ec	select_adc_differential_input_pair			0	ok
+application	0002d5d8	sub_02d5d8	configure_adc_input_prescaler			0	ok
+application	0002d62c	sub_02d62c	initialize_adc_vbat_on_gpio		adc_vbat_init	0	ok
+application	0002d720	sub_02d720	initialize_external_gpio_adc		adc_base_init	0	ok
+application	0002d814	sub_02d814	filter_adc_fifo_and_convert_to_millivolts			0	ok
+application	0002d994	sub_02d994	rc_32k_cal	rc_32k_cal		0	ok
+application	0002d9e8	candidate_0002d9e8	dispatch_application_data_confirmation			0	ok
+application	0002da44	FUN_0002da44	invoke_registered_endpoint_data_confirmation			0	ok
+application	0002da48	FUN_0002da48	set_node_descriptor_manufacturer_code			0	ok
+application	0002da58	FUN_0002da58	get_node_descriptor_stack_revision			0	ok
+application	0002da64	FUN_0002da64	get_node_descriptor_mac_capabilities			0	ok
+application	0002da70	FUN_0002da70	get_node_descriptor_logical_type			0	ok
+application	0002da80	sub_02da80	submit_endpoint_payload_to_aps			0	ok
+application	0002db84	timer_0002db84	finish_touchlink_with_delayed_status_byte			1	ok
+application	0002db94	sub_02db94	submit_touchlink_network_discovery_mask			0	ok
+application	0002dbdc	sub_02dbdc	dispatch_deferred_touchlink_result			1	ok
+application	0002dc28	FUN_0002dc28	return_after_successful_touchlink_join_response			0	ok
+application	0002dc2c	sub_02dc2c	persist_zcl_reporting_configuration			0	ok
+application	0002dc4c	sub_02dc4c	load_zcl_reporting_configuration			0	ok
+application	0002dcb4	sub_02dcb4	save_scene_table_nv			0	ok
+application	0002dcd4	sub_02dcd4	load_scene_table_nv			0	ok
+application	0002dcf4	sub_02dcf4	reload_group_table_and_count			0	ok
+application	0002dd08	sub_02dd08	invalidate_aps_groups_nv			0	ok
+application	0002dd14	sub_02dd14	invalidate_zcl_scenes_nv			0	ok
+application	0002dd20	sub_02dd20	invalidate_zcl_reporting_nv			0	ok
+application	0002dd2c	FUN_0002dd2c	scene_add_clear_existing_scenes_disabled			0	ok
+application	0002dd30	sub_02dd30	join_group_for_scene			0	ok
+application	0002dd50	candidate_0002dd50	tick_server_requested_block_wait			0	ok
+application	0002dd8c	candidate_0002dd8c	post_block_request_from_period_timer			0	ok
+application	0002dda0	candidate_0002dda0	send_ota_server_ieee_address_request			0	ok
+application	0002ddcc	candidate_0002ddcc	checkpoint_ota_download_progress			0	ok
+application	0002de20	sub_02de20	commit_staged_ota_and_request_reboot			0	ok
+application	0002de84	parse_ota_header	parse_ota_header			0	ok
+application	0002df20	sub_02df20	load_saved_ota_client_state			0	ok
+application	0002dfd8	sub_02dfd8	initialize_ota_role_and_attributes			0	ok
+application	0002e0c8	sub_02e0c8	arm_periodic_ota_server_query			0	ok
+application	0002e110	sub_02e110	complete_ota_session_with_status			0	ok
+application	0002e1d0	FUN_0002e1d0	notify_application_of_ota_completion			0	ok
+application	0002e1d4	candidate_0002e1d4	abort_ota_from_ieee_lookup_timeout			0	ok
+application	0002e1e4	candidate_0002e1e4	abort_ota_from_block_timeout_task			0	ok
+application	0002e1f0	sub_02e1f0	abort_ota_session			0	ok
+application	0002e1fc	sub_02e1fc	arm_ota_server_ieee_lookup_timeout			0	ok
+application	0002e21c	sub_02e21c	cancel_ota_client_timer			0	ok
+application	0002e22c	sub_02e22c	retry_upgrade_end_or_complete			0	ok
+application	0002e28c	candidate_0002e28c	tick_upgrade_end_countdown			0	ok
+application	0002e2b0	sub_02e2b0	arm_upgrade_end_countdown_or_finish_now		ota_upgradeWait	0	ok
+application	0002e2dc	sub_02e2dc	ota_fileIdCmp	ota_fileIdCmp		0	ok
+application	0002e338	sub_02e338	consume_ota_header_and_image_element			0	ok
+application	0002e84c	sub_02e84c	build_client_query_next_image			0	ok
+application	0002e8dc	candidate_0002e8dc	tick_periodic_ota_query_or_server_discovery			0	ok
+application	0002e9b8	candidate_0002e9b8	query_image_from_discovered_server_endpoint			0	ok
+application	0002ea18	sub_02ea18	build_client_image_block_request			0	ok
+application	0002eafc	sub_02eafc	send_image_block_request_and_arm_response_timeout			0	ok
+application	0002eb2c	sub_02eb2c	schedule_image_block_request_after_minimum_period			0	ok
+application	0002eb64	candidate_0002eb64	handle_ota_server_ieee_address			0	ok
+application	0002ebd4	FUN_0002ebd4	notify_application_of_ota_start			0	ok
+application	0002ebd8	sub_02ebd8	schedule_block_wait_in_one_second_ticks			0	ok
+application	0002ec04	candidate_0002ec04	handle_resolved_ota_server_network_address			0	ok
+application	0002ec8c	FUN_0002ec8c	notify_application_of_ota_resume			0	ok
+application	0002ec90	sub_02ec90	send_upgrade_end_to_current_ota_server		ota_upgradeEndReqSend	0	ok
+application	0002ecd8	candidate_0002ecd8	resend_upgrade_end_and_arm_wait	ota_upgradeWithWait		0	ok
+application	0002ed2c	candidate_0002ed2c	retry_image_block_or_abort_after_ten_timeouts			0	ok
+application	0002edac	candidate_0002edac	handle_client_ota_command			0	ok
+application	0002f4e0	FUN_0002f4e0	notify_application_of_ota_state			0	ok
+application	0002f4e4	sub_02f4e4	xcrc32	xcrc32		0	ok
+application	0002f510	FUN_0002f510	write_gpio_output_mask			0	ok
+application	0002f540	candidate_0002f540	sample_energy_scan_rssi			0	ok
+application	0002f580	sub_02f580	stage_mac_frame_for_radio_dma			0	ok
+application	0002f5a8	FUN_0002f5a8	install_radio_receive_dma_buffer			0	ok
+application	0002f5c4	FUN_0002f5c4	read_mac_phy_state			0	ok
+application	0002f5d0	sub_02f5d0	apply_ieee802154_channel			0	ok
+application	0002f600	FUN_0002f600	read_current_network_channel			0	ok
+application	0002f60c	sub_02f60c	apply_radio_power_index_or_override			0	ok
+application	0002f628	sub_02f628	rf_getLqi	rf_getLqi		0	ok
+application	0002f654	sub_02f654	rf_startEDScan	rf_startEDScan		0	ok
+application	0002f680	sub_02f680	finish_radio_energy_scan			0	ok
+application	0002f6e8	sub_02f6e8	set_radio_attribute			0	ok
+application	0002f71c	timer_0002f71c	tick_green_power_proxy_commissioning_window			1	ok
+application	0002f784	FUN_0002f784	notify_optional_green_power_observer_on_window_expiry			0	ok
+application	0002f788	sub_02f788	cancel_green_power_proxy_commissioning_timer			0	ok
+application	0002f7b8	sub_02f7b8	initialize_green_power_proxy_endpoint			0	ok
+application	0002f828	sub_02f828	apply_green_power_pairing_to_proxy_row			0	ok
+application	0002fb24	candidate_0002fb24	handle_decoded_green_power_proxy_command			0	ok
+application	00030064	FUN_00030064	notify_optional_green_power_observer_on_mode_change			0	ok
+application	00030068	candidate_00030068	persist_green_power_proxy_table			0	ok
+application	00030088	sub_030088	read_saved_green_power_proxy_table			0	ok
+application	000300a8	sub_0300a8	gp_proxyTabEntryClear	gp_proxyTabEntryClear		0	ok
+application	000300d0	FUN_000300d0	gp_getProxyTabEntryTotalNum			0	ok
+application	000300e0	sub_0300e0	gp_getProxyTabEntryLen	gp_getProxyTabEntryLen	gp_getProxyTabEntryLen	0	ok
+application	0003018c	sub_03018c	gp_buildProxyTabEntryFormat	gp_buildProxyTabEntryFormat	gp_buildProxyTabEntryFormat	0	ok
+application	0003031c	sub_03031c	gp_getProxyTabByGpdId	gp_getProxyTabByGpdId		0	ok
+application	000303bc	sub_0303bc	gp_proxyTabEntryFreeGet	gp_proxyTabEntryFreeGet		0	ok
+application	00030430	sub_030430	lwSinkAddrListAdd	lwSinkAddrListAdd		0	ok
+application	00030510	sub_030510	lwSinkAddrListRemove	lwSinkAddrListRemove		0	ok
+application	00030654	sub_030654	sinkGroupListAdd	sinkGroupListAdd		0	ok
+application	0003072c	sub_03072c	sinkGroupListRemove	sinkGroupListRemove		0	ok
+application	000307ec	sub_0307ec	zclGpProxyTabAttrUpdate	zclGpProxyTabAttrUpdate		0	ok
+application	000308b8	sub_0308b8	gpProxyTabInit			0	ok
+application	000308dc	sub_0308dc	update_proxy_table_attributes_and_defer_save			0	ok
+application	000308f0	FUN_000308f0	get_broadcast_transaction_slot		brcTransRecordEntryGet	0	ok
+application	00030904	FUN_00030904	get_binding_pair_list			0	ok
+application	0003090c	FUN_0003090c	get_stack_packet_arena_size		zbBufferSizeGet	0	ok
+application	00030914	FUN_00030914	get_binding_storage_size			0	ok
+application	0003091c	FUN_0003091c	get_neighbor_storage_size			0	ok
+application	00030924	FUN_00030924	get_address_map_storage_size			0	ok
+application	00030930	candidate_00030930	dispatch_bdb_commissioning_event			0	ok
+application	00030c20	FUN_00030c20	dispatch_bdb_application_event			0	ok
+application	00030c24	sub_030c24	expedite_active_trust_center_exchange_timeout			0	ok
+application	00030c68	FUN_00030c68	clear_commissioning_mode_bits_and_counter_before_join			0	ok
+application	00030ca8	candidate_00030ca8	handle_application_ota_event			0	ok
+application	00030ce0	candidate_00030ce0	handle_application_commissioning_result			0	ok
+application	00030d4c	candidate_00030d4c	receive_application_bdb_startup_result			0	ok
+application	00030d8c	sub_030d8c	start_steering_from_window_poll			0	ok
+application	00030d98	FUN_00030d98	register_application_commissioning_descriptor			0	ok
+application	00030db8	sub_030db8	derive_commissioning_descriptor_from_board_record			0	ok
+application	00030e4c	sub_030e4c	allocate_pointer_ring			0	ok
+application	00030e80	sub_030e80	push_pointer_ring			0	ok
+application	00030eb0	sub_030eb0	pop_pointer_ring			0	ok
+application	00030edc	FUN_00030edc	peek_pointer_ring			0	ok
+application	00030ef0	FUN_00030ef0	get_pointer_ring_count			0	ok
+application	00030ef4	FUN_00030ef4	age_diagnostic_duplicate_cache			0	ok
+application	00030f20	sub_030f20	admit_diagnostic_record_key			0	ok
+application	00030ff4	sub_030ff4	check_diagnostic_record_duplicate			0	ok
+application	00031000	sub_031000	reset_event_buffer_pools			0	ok
+application	000310b4	sub_0310b4	initialize_event_buffer_pools			0	ok
+application	000310bc	sub_0310bc	allocate_event_buffer		ev_buf_allocate	0	ok
+application	00031160	sub_031160	request_180_byte_event_buffer			0	ok
+application	0003116c	FUN_0003116c	test_event_buffer_address_range		is_ev_buf	0	ok
+application	000311b0	sub_0311b0	release_event_buffer		ev_buf_free	0	ok
+application	0003124c	FUN_0003124c	largest_available_event_payload			0	ok
+application	00031278	FUN_00031278	return_unhandled_for_gpio_irq			0	ok
+application	0003127c	FUN_0003127c	return_from_general_irq_hook			0	ok
+application	00031280	sub_031280	initialize_block_free_list			0	ok
+application	000312c0	FUN_000312c0	pop_pool_block			0	ok
+application	000312d4	FUN_000312d4	push_pool_block			0	ok
+application	000312e0	sub_0312e0	fill_byte_buffer_from_stack_random_words			0	ok
+application	0003132c	sub_03132c	build_touchlink_aes_input_block	ll_calculate_AES_input		0	ok
+application	00031378	sub_031378	decrypt_received_touchlink_network_key			0	ok
+application	0003142c	sub_03142c	prepare_encrypted_network_key_for_touchlink			0	ok
+application	000314ec	sub_0314ec	encrypt_one_aes_block_with_hardware_engine		drv_aes_encrypt	0	ok
+application	00031568	sub_031568	decrypt_one_aes_block_with_hardware_engine			0	ok
+application	000315e8	sub_0315e8	apply_register_command_table			0	ok
+application	00031668	sub_031668	select_application_system_clock			0	ok
+application	00031740	FUN_00031740	snapshot_stack_pointer_preserving_argument_registers			0	ok
+application	00031760	sub_031760	read_chip_configuration_and_apply_adc_reference_trim			0	ok
+application	00031818	sub_031818	gpio_setup_up_down_resistor	gpio_setup_up_down_resistor		0	ok
+application	00031884	sub_031884	set_gpio_input_enable			0	ok
+application	00031940	sub_031940	select_gpio_pad_function			0	ok
+application	00031f80	sub_031f80	collect_adc_fifo_batch_for_random_seed			0	ok
+application	000320a4	sub_0320a4	initialize_stack_random_state_from_four_adc_batches			0	ok
+application	0003211c	rand	generate_stack_random_word	rand	drv_u32Rand	0	ok
+application	00032164	sub_032164	initialize_radio_mode_and_dma			0	ok
+application	000321a0	rf_set_power_level	rf_set_power_level	rf_set_power_level		0	ok
+application	000321f8	sub_0321f8	apply_radio_power_index			0	ok
+application	00032214	rf_rx_cfg	rf_rx_cfg	rf_rx_cfg		0	ok
+application	0003223c	FUN_0003223c	read_radio_transceiver_mode			0	ok
+application	00032248	FUN_00032248	read_signed_radio_rssi			0	ok
+application	00032258	sub_032258	IsPrime	IsPrime		0	ok
+application	000322c4	sub_0322c4	configure_uart_baud_and_framing			0	ok
+application	000324a0	FUN_000324a0	uart_dma_enable	uart_dma_enable		0	ok
+application	000324ec	sub_0324ec	uart_irq_enable	uart_irq_enable		0	ok
+application	0003258c	FUN_0003258c	configure_uart_rx_dma_buffer			0	ok
+application	000325b0	FUN_000325b0	uart_is_parity_error	uart_is_parity_error		0	ok
+application	000325c0	FUN_000325c0	request_uart_rx_error_clear			0	ok
+application	000325d4	FUN_000325d4	program_application_watchdog_interval_ms			0	ok
+application	00032618	tl_zbBufferInit	initialize_stack_buffer_pool	tl_zbBufferInit		0	ok
+application	0003268c	FUN_0003268c	tl_phyRxBufTozbBuf			0	ok
+application	00032698	sub_032698	release_stack_buffer		zb_buf_free	0	ok
+application	000328c4	FUN_000328c4	locate_zigbee_buffer_payload		tl_bufInitalloc	0	ok
+application	000328dc	sub_0328dc	clear_packet_metadata_preserving_ownership			0	ok
+application	00032914	is_zb_buf	test_stack_buffer_address_range	is_zb_buf	is_zb_buf	0	ok
+application	0003293c	sub_03293c	restore_persisted_network_record			0	ok
+application	00032958	sub_032958	save_network_information_record		zb_info_save	0	ok
+application	00032974	zb_nwkKeySet	initialize_first_network_key_slot	zb_nwkKeySet		0	ok
+application	000329bc	sub_0329bc	reinitialize_zigbee_network_stack			0	ok
+application	000329dc	sub_0329dc	initialize_stack_from_saved_network_or_defaults			0	ok
+application	00032a1c	sub_032a1c	initialize_stack_work_storage			0	ok
+application	00032a3c	sub_032a3c	enter_stack_work_initializer			0	ok
+application	00032a48	sub_032a48	get_stack_random_u16			0	ok
+application	00032a54	buf_type_get	classify_stack_buffer	buf_type_get		0	ok
+application	00032a74	sub_032a74	dequeue_stack_work_record			0	ok
+application	00032ba8	sub_032ba8	clear_stack_work_queues			0	ok
+application	00032bcc	FUN_00032bcc	read_stack_callback_queue_depth			0	ok
+application	00032be8	sub_032be8	pump_stack_work_queues			0	ok
+application	00032c10	FUN_00032c10	dispatch_posted_stack_callback			0	ok
+application	00032c14	sub_032c14	enqueue_protocol_primitive		tl_zbPrimitivePost	0	ok
+application	00032c74	tl_zbMacPendingDataSearch	count_pending_frames_for_child	tl_zbMacPendingDataSearch		0	ok
+application	00032d00	sub_032d00	assess_and_start_mac_transmission			0	ok
+application	00032dc8	sub_032dc8	poll_mac_transmission_deadline			0	ok
+application	00032e08	FUN_00032e08	invoke_mac_transmission_timeout			0	ok
+application	00032e0c	sub_032e0c	release_current_mac_tx_slot			0	ok
+application	00032e48	sub_032e48	dispatch_mac_ring_completion			0	ok
+application	00032f08	sub_032f08	advance_mac_transmission_state			0	ok
+application	00033170	FUN_00033170	install_touchlink_commissioning_callback_pair			0	ok
+application	000331a4	FUN_000331a4	install_network_discovery_callback			0	ok
+application	000331b0	timer_000331b0	send_pending_short_address_conflict_report			1	ok
+application	000332a8	sub_0332a8	assign_replacement_short_address_to_child			0	ok
+application	00033428	sub_033428	send_short_address_conflict_status			0	ok
+application	00033520	sub_033520	queue_address_conflict_report_and_reassign_if_needed			0	ok
+application	000335b8	timer_000335b8	send_delayed_network_frame_once			1	ok
+application	000335c4	nwkEndDevTimeoutRspCmdSend	nwkEndDevTimeoutRspCmdSend	nwkEndDevTimeoutRspCmdSend		0	ok
+application	000335f4	sub_0335f4	negotiate_end_device_child_timeout_and_reply			0	ok
+application	0003376c	sub_03376c	enable_end_device_child_aging_after_mac_confirmation			0	ok
+application	00033780	candidate_00033780	age_confirmed_end_device_children			0	ok
+application	00033868	timer_00033868	expire_provisional_child_unless_confirmed			1	ok
+application	000338e8	nwkRouteReplySendDelay	unpack_deferred_route_reply	nwkRouteReplySendDelay		0	ok
+application	00033950	timer_00033950	repeat_aps_update_device_once			1	ok
+application	00033960	sub_033960	forward_aps_tunnel_to_eligible_child			0	ok
+application	00033a50	sub_033a50	generate_and_select_initial_network_key			0	ok
+application	00033a8c	sub_033a8c	install_touchlink_network_key_in_first_slot			0	ok
+application	00033ab8	sub_033ab8	find_binding_destination_slot			0	ok
+application	00033b98	sub_033b98	get_binding_destination_mask_for_address			0	ok
+application	00033c1c	sub_033c1c	initialize_device_object_and_defaults			0	ok
+application	00033c28	candidate_00033c28	forward_router_start_confirmation			0	ok
+application	00033c5c	sub_033c5c	filter_green_power_network_frame_control			0	ok
+application	00033c9c	candidate_00033c9c	convert_mac_indication_and_queue_green_power_input			0	ok
+application	00033d90	candidate_00033d90	dispatch_mac_completion_for_green_power_handle			0	ok
+application	00033d98	timer_00033d98	submit_delayed_green_power_request_to_mac			1	ok
+application	00033e58	candidate_00033e58	dispatch_green_power_lookup_request_or_release_buffer			0	ok
+application	00033e88	FUN_00033e88	invoke_registered_green_power_lookup_callback			0	ok
+application	00033e8c	gpTxQueueListClear	clear_green_power_pending_transmission	gpTxQueueListClear		0	ok
+application	00033ebc	gpTxQueueListReplace	replace_green_power_pending_transmission	gpTxQueueListReplace		0	ok
+application	00033ef8	sub_033ef8	initialize_green_power_transmit_queue			0	ok
+application	00033f08	sub_033f08	reset_green_power_transmit_queue			0	ok
+application	00033f10	sub_033f10	clear_green_power_pending_indication_entry			0	ok
+application	00033f4c	candidate_00033f4c	dispatch_pending_green_power_indication_or_release_slot			0	ok
+application	00033f7c	FUN_00033f7c	invoke_registered_green_power_indication_callback			0	ok
+application	00033f80	sub_033f80	allocate_green_power_indication_slot			0	ok
+application	00033fe8	FUN_00033fe8	find_active_green_power_indication_by_handle			0	ok
+application	00034020	sub_034020	initialize_green_power_pending_indications			0	ok
+application	0003403c	sub_03403c	register_green_power_stub_callbacks			0	ok
+application	00034054	sub_034054	build_green_power_frame_control_bytes			0	ok
+application	00034118	gpNwkHdrParse	parse_green_power_network_header	gpNwkHdrParse		0	ok
+application	000341b4	FUN_000341b4	allocate_green_power_response_handle			0	ok
+application	000341d0	sub_0341d0	prepend_green_power_header_and_command_to_payload			0	ok
+application	000342fc	sub_0342fc	prepare_pending_green_power_frame_and_schedule_mac_request			0	ok
+application	00034484	sub_034484	match_pending_green_power_request_by_device_and_endpoint			0	ok
+application	00034508	sub_034508	build_green_power_ccm_nonce			0	ok
+application	00034594	sub_034594	build_green_power_authenticated_data			0	ok
+application	000346b0	sub_0346b0	verify_received_green_power_frame			0	ok
+application	0003482c	candidate_0003482c	apply_green_power_lookup_result_to_pending_indication			0	ok
+application	00034ad4	sub_034ad4	prepare_green_power_indication_and_queue_lookup			0	ok
+application	00034d00	candidate_00034d00	parse_deferred_green_power_mac_indication			0	ok
+application	00034ec4	sub_034ec4	dispatch_green_power_data_confirmation			0	ok
+application	00034ef8	FUN_00034ef8	invoke_green_power_confirmation_callback			0	ok
+application	00034efc	sub_034efc	update_green_power_transmit_queue		gpTxQueueCheck	0	ok
+application	00035024	gpDataReq	submit_green_power_data_request	gpDataReq		0	ok
+application	00035058	sub_035058	complete_matching_green_power_transmit_queue_entry			0	ok
+application	00035090	timer_00035090	announce_pending_green_power_alias			1	ok
+application	000350c4	timer_000350c4	send_deferred_green_power_commissioning_notification			1	ok
+application	000350f4	timer_000350f4	expire_pending_green_power_indication_slot			1	ok
+application	0003510c	candidate_0003510c	evaluate_green_power_source_lookup_and_post_result			0	ok
+application	000354ac	sub_0354ac	install_factory_green_power_callbacks			0	ok
+application	000354bc	sub_0354bc	reset_green_power_commissioning_state_and_queue			0	ok
+application	000354dc	sub_0354dc	restore_green_power_operating_channel_and_cancel_timeout			0	ok
+application	000354f8	candidate_000354f8	handle_factory_green_power_confirmation			0	ok
+application	00035518	sub_035518	select_temporary_green_power_transmit_channel			0	ok
+application	00035564	gpAliasSrcAddrDerived	derive_green_power_alias_address	gpAliasSrcAddrDerived		0	ok
+application	000355d8	candidate_000355d8	update_green_power_sink_address_and_check_alias_conflict			0	ok
+application	0003577c	candidate_0003577c	handle_green_power_proxy_indication_and_arm_expiry			0	ok
+application	00035fb8	FUN_00035fb8	consult_optional_green_power_channel_request_callback			0	ok
+application	00035fbc	sub_035fbc	copy_and_post_green_power_data_request			0	ok
+application	00036020	timer_00036020	restore_green_power_channel_on_timeout_and_post_queue_removal			1	ok
+application	00036060	sub_036060	configure_enabled_touchlink_endpoint			0	ok
+application	000360b4	sub_0360b4	encode_and_submit_zdo_request			0	ok
+application	000361c8	read_network_factory_new_flag	read_network_factory_new_flag			0	ok
+application	000361dc	sub_0361dc	set_factory_new_flag			0	ok
+application	000361f8	FUN_000361f8	get_network_joined_bit			0	ok
+application	00036208	FUN_00036208	return_before_touchlink_initiator_scan			0	ok
+application	0003620c	sub_03620c	post_local_permit_join_duration			0	ok
+application	00036218	sub_036218	send_zdo_network_address_request		zb_zdoNwkAddrReq	0	ok
+application	00036248	sub_036248	send_zdo_ieee_address_request			0	ok
+application	0003627c	sub_03627c	send_zdo_match_descriptor_request			0	ok
+application	000362c0	sub_0362c0	send_zdo_simple_descriptor_request			0	ok
+application	000362f4	sub_0362f4	send_zdo_node_descriptor_request			0	ok
+application	00036328	sub_036328	dispatch_local_binding_change			0	ok
+application	00036340	sub_036340	dispatch_or_send_zdo_bind_unbind			0	ok
+application	000363d8	sub_0363d8	dispatch_permit_join_to_local_or_addressed_device			0	ok
+application	00036478	sub_036478	enqueue_network_leave_request		zb_nlmeLeaveReq	0	ok
+application	000364a0	sub_0364a0	queue_nwk_discovery_with_selector			0	ok
+application	000364fc	sub_0364fc	post_device_object_start_router_request			0	ok
+application	00036520	sub_036520	submit_direct_join_request_for_peer			0	ok
+application	00036550	sub_036550	enqueue_network_formation_request			0	ok
+application	000365b8	sub_0365b8	broadcast_local_device_announcement_and_return_zero			0	ok
+application	000365c4	sub_0365c4	schedule_parent_announcement_for_start			0	ok
+application	000365cc	sub_0365cc	forward_saved_network_rejoin_request			0	ok
+application	000365d8	FUN_000365d8	select_device_object_join_flags			0	ok
+application	00036604	sub_036604	install_zdo_callback_table_wrapper			0	ok
+application	0003660c	sub_03660c	has_reporting_source_binding			0	ok
+application	0003661c	candidate_0003661c	run_periodic_stack_callbacks			0	ok
+application	00036644	FUN_00036644	dispatch_periodic_stack_callback			0	ok
+application	00036648	sub_036648	schedule_periodic_stack_timer			0	ok
+application	00036664	sub_036664	cancel_periodic_stack_timer			0	ok
+application	00036674	sub_036674	ensure_periodic_stack_timer			0	ok
+application	0003668c	sub_03668c	register_device_object_endpoint			0	ok
+application	000366a8	FUN_000366a8	math_errno_call_veneer			0	ok
+application	000366b8	FUN_000366b8	next_aps_handle			0	ok
+application	000366dc	unreferenced_prologue_000366dc	zero_af_endpoint_registration_rows			0	ok
+application	000366f0	unreferenced_prologue_000366f0	replace_registered_power_descriptor			0	ok
+application	00036704	unreferenced_prologue_00036704	replace_registered_node_descriptor			0	ok
+application	00036718	unreferenced_prologue_00036718	remove_registered_endpoint			0	ok
+application	000367b4	sub_0367b4	register_af_endpoint			0	ok
+application	00036818	sub_036818	initialize_device_object_configuration			0	ok
+application	00036840	sub_036840	find_registered_endpoint_slot			0	ok
+application	0003687c	sub_03687c	check_binding_cluster_on_endpoint			0	ok
+application	0003695c	sub_03695c	check_registered_endpoint_profile			0	ok
+application	000369f4	sub_0369f4	encode_registered_simple_descriptor			0	ok
+application	00036a90	sub_036a90	copy_registered_node_descriptor			0	ok
+application	00036aa0	sub_036aa0	copy_registered_power_descriptor			0	ok
+application	00036ab0	FUN_00036ab0	get_endpoint_registration_table			0	ok
+application	00036ac0	FUN_00036ac0	count_registered_af_endpoints			0	ok
+application	00036acc	FUN_00036acc	get_registered_endpoint_id_at_slot			0	ok
+application	00036adc	sub_036adc	match_endpoint_cluster			0	ok
+application	00036b74	FUN_00036b74	match_endpoint_profile	af_profileIdMatched		0	ok
+application	00036b9c	unreferenced_prologue_00036b9c	copy_and_defer_application_data_confirmation			0	ok
+application	00036bf4	FUN_00036bf4	read_masked_join_policy_flags			0	ok
+application	00036c18	FUN_00036c18	read_parent_poll_interval_ms			0	ok
+application	00036c24	FUN_00036c24	store_parent_poll_interval_ms			0	ok
+application	00036c3c	FUN_00036c3c	read_rejoin_interval_seconds			0	ok
+application	00036c6c	FUN_00036c6c	read_rejoin_burst_count			0	ok
+application	00036c84	FUN_00036c84	read_rejoin_backoff_base			0	ok
+application	00036c9c	FUN_00036c9c	read_rejoin_backoff_cap			0	ok
+application	00036ca8	FUN_00036ca8	read_network_discovery_attempt_limit			0	ok
+application	00036cc0	FUN_00036cc0	zdo_af_get_nwk_time_btwn_scans			0	ok
+application	00036ccc	FUN_00036ccc	read_zdo_permit_join_duration			0	ok
+application	00036cd8	candidate_00036cd8	resume_aps_transmission_after_address_response			0	ok
+application	00036d78	candidate_00036d78	finish_device_object_join_result			0	ok
+application	00036e38	FUN_00036e38	dispatch_device_object_network_result			0	ok
+application	00036e3c	FUN_00036e3c	install_device_object_callback_table			0	ok
+application	00036e48	FUN_00036e48	install_touchlink_leave_callback_table			0	ok
+application	00036e54	timer_00036e54	expire_join_result_and_restore_neighbors			1	ok
+application	00036eb0	candidate_00036eb0	finish_device_object_reset_confirmation			0	ok
+application	00036ee4	FUN_00036ee4	call_optional_device_object_reset_subscriber			0	ok
+application	00036ee8	sub_036ee8	allocate_device_object_frame_and_payload			0	ok
+application	00036f0c	unreferenced_prologue_00036f0c	post_device_object_network_reset_request			0	ok
+application	00036f30	FUN_00036f30	set_zdo_status_bits			0	ok
+application	00036f58	FUN_00036f58	clear_device_object_router_start_flag			0	ok
+application	00036f74	zdo_channel_page2num	channel_number_from_channel_mask	zdo_channel_page2num		0	ok
+application	00036fc0	sub_036fc0	remove_departing_peer_from_network_tables			0	ok
+application	00037064	timer_00037064	apply_scheduled_network_channel_change			1	ok
+application	00037098	timer_00037098	queue_requested_energy_scan_at_timer_expiry			1	ok
+application	000370d0	zdo_nlmeChannelShift	shift_network_channel_and_queue_save	zdo_nlmeChannelShift		0	ok
+application	000370f4	candidate_000370f4	consume_pending_management_scan_and_post_notification			0	ok
+application	00037118	sub_037118	schedule_local_leave_cleanup			0	ok
+application	00037154	candidate_00037154	handle_device_object_peer_leave_indication			0	ok
+application	00037230	FUN_00037230	invoke_device_object_peer_leave_callback			0	ok
+application	00037234	candidate_00037234	dispatch_network_leave_confirmation			0	ok
+application	000372d4	sub_0372d4	queue_saved_network_rejoin			0	ok
+application	00037434	timer_00037434	advance_rejoin_retry_timer			1	ok
+application	000374e0	candidate_000374e0	finish_device_object_sync_confirmation			0	ok
+application	0003752c	FUN_0003752c	call_registered_sync_confirmation_handler			0	ok
+application	00037530	sub_037530	queue_parent_sync_request			0	ok
+application	00037550	timer_00037550	tick_parent_poll_timer			1	ok
+application	00037580	sub_037580	configure_parent_poll_timer_ms			0	ok
+application	00037630	unreferenced_prologue_00037630	select_thirty_second_parent_poll_interval			0	ok
+application	00037640	timer_00037640	finish_local_leave_or_start_rejoin			1	ok
+application	00037740	FUN_00037740	invoke_registered_local_leave_callback			0	ok
+application	00037744	unreferenced_prologue_00037744	cancel_parent_poll_timer_preserving_interval			0	ok
+application	0003775c	candidate_0003775c	forward_child_join_indication			0	ok
+application	000377a0	candidate_000377a0	release_direct_join_confirmation			0	ok
+application	000377a8	sub_0377a8	start_configured_rejoin_retries			0	ok
+application	000377fc	sub_0377fc	cancel_rejoin_retry_timer			0	ok
+application	00037820	candidate_00037820	handle_device_object_join_result			0	ok
+application	00037930	candidate_00037930	release_permit_join_confirmation			0	ok
+application	00037938	zdo_nlmePermitJoinReq	post_network_permit_join_request	zdo_nlmePermitJoinReq		0	ok
+application	00037958	unreferenced_prologue_00037958	handle_nwk_nlme_nwk_formation_cnf			0	ok
+application	0003798c	candidate_0003798c	consume_local_network_status_indication			0	ok
+application	000379e4	sub_0379e4	post_network_discovery_request			0	ok
+application	00037a20	timer_00037a20	tick_network_discovery_retry			1	ok
+application	00037a6c	sub_037a6c	begin_network_discovery_with_callback			0	ok
+application	00037af4	sub_037af4	stop_network_discovery_retry_timer			0	ok
+application	00037b0c	sub_037b0c	select_discovered_network_for_join			0	ok
+application	00037c14	unreferenced_prologue_00037c14	handle_nwk_nlme_nwk_discovery_cnf			0	ok
+application	00037c50	timer_00037c50	post_management_leave_on_timer			1	ok
+application	00037c64	sub_037c64	match_end_device_cluster_lists			0	ok
+application	00037d08	FUN_00037d08	take_next_zdo_transaction_sequence			0	ok
+application	00037d18	unreferenced_prologue_00037d18	register_zdo_response_callback			0	ok
+application	00037d44	sub_037d44	dispatch_zdo_response_by_sequence			0	ok
+application	00037d88	FUN_00037d88	invoke_zdo_response_callback			0	ok
+application	00037d8c	unreferenced_prologue_00037d8c	find_active_zdo_callback_by_sequence			0	ok
+application	00037dc4	sub_037dc4	submit_device_object_frame			0	ok
+application	00037e7c	sub_037e7c	send_end_device_bind_response		zdo_end_device_bind_resp_send	0	ok
+application	00037edc	zdo_end_device_bind_timeout_cb	expire_pending_end_device_bind	zdo_end_device_bind_timeout_cb		1	ok
+application	00037f3c	timer_00037f3c	respond_to_zdo_ieee_address_request			1	ok
+application	000381b0	timer_000381b0	respond_to_zdo_network_address_request			1	ok
+application	0003845c	timer_0003845c	answer_parent_announcement_after_delay			1	ok
+application	0003862c	sub_03862c	send_device_announcement			0	ok
+application	000386b4	sub_0386b4	announce_local_zigbee_device			0	ok
+application	000386d0	sub_0386d0	send_parent_announcement_batch			0	ok
+application	000387cc	candidate_000387cc	handle_received_device_announcement			0	ok
+application	000388b0	FUN_000388b0	invoke_device_announcement_hook			0	ok
+application	000388b4	candidate_000388b4	schedule_parent_announcement_response			0	ok
+application	000388e0	sub_0388e0	record_successful_zdo_address_response			0	ok
+application	00038934	sub_038934	reconcile_neighbors_from_parent_announcement_response			0	ok
+application	000389dc	candidate_000389dc	handle_zdo_network_address_request			0	ok
+application	000389f4	candidate_000389f4	handle_zdo_ieee_address_request			0	ok
+application	00038a0c	candidate_00038a0c	handle_zdo_descriptor_requests			0	ok
+application	00038bc8	candidate_00038bc8	handle_zdo_active_endpoint_request			0	ok
+application	00038cf0	candidate_00038cf0	handle_zdo_match_descriptor_request			0	ok
+application	0003910c	candidate_0003910c	handle_zdo_system_server_discovery_request			0	ok
+application	000391b0	sub_0391b0	send_unsupported_zdo_request_response			0	ok
+application	00039254	sub_039254	encode_zdo_bind_or_unbind			0	ok
+application	000392e0	candidate_000392e0	probe_end_device_binding_with_unbind			0	ok
+application	00039398	sub_039398	advance_matched_binding_requests		zdo_bind_unbind_after_toggle.clone.1	0	ok
+application	00039490	zdo_bind_toggle_cb	select_binding_action_from_unbind_response	zdo_bind_toggle_cb		0	ok
+application	000394c4	candidate_000394c4	continue_removing_matched_bindings			0	ok
+application	000394d4	candidate_000394d4	continue_creating_matched_bindings			0	ok
+application	000394e4	unreferenced_prologue_000394e4	encode_end_device_bind_request			0	ok
+application	000395c0	candidate_000395c0	handle_zdo_bind_or_unbind_request			0	ok
+application	0003967c	candidate_0003967c	handle_zdo_end_device_bind_request			0	ok
+application	00039844	candidate_00039844	handle_zdo_management_permit_join_request			0	ok
+application	0003990c	FUN_0003990c	dispatch_optional_permit_join_duration_observer			0	ok
+application	00039910	candidate_00039910	send_zdo_management_network_update_notification			0	ok
+application	00039a0c	candidate_00039a0c	handle_zdo_management_network_update_request			0	ok
+application	00039b70	candidate_00039b70	handle_zdo_management_binding_table_request			0	ok
+application	00039d34	candidate_00039d34	send_zdo_neighbor_table_page			0	ok
+application	00039f24	sub_039f24	send_zdo_management_leave_response			0	ok
+application	00039f8c	candidate_00039f8c	handle_zdo_management_leave_request			0	ok
+application	0003a044	sub_03a044	select_zdo_request_handler			0	ok
+application	0003a088	FUN_0003a088	dispatch_zdo_request_callback			0	ok
+application	0003a08c	sub_03a08c	dispatch_zdo_response_indication			0	ok
+application	0003a120	candidate_0003a120	dispatch_endpoint_zero_indication			0	ok
+application	0003a15c	candidate_0003a15c	request_touchlink_device_information_page			0	ok
+application	0003a1f0	timer_0003a1f0	advance_touchlink_channel_scan			1	ok
+application	0003a2f0	candidate_0003a2f0	complete_touchlink_discovery_sweep			0	ok
+application	0003a390	candidate_0003a390	send_touchlink_identify_and_continue_commissioning			0	ok
+application	0003a550	sub_03a550	respond_with_touchlink_device_information			0	ok
+application	0003a748	sub_03a748	advance_touchlink_device_information_exchange	zcl_zllTouchLinkDeviceInformationResponseHandler		0	ok
+application	0003a770	sub_03a770	select_and_record_touchlink_scan_response			0	ok
+application	0003a88c	sub_03a88c	arm_touchlink_discovery_timers			0	ok
+application	0003a914	sub_03a914	stop_touchlink_discovery_and_free_context	zcl_zllTouchLinkDiscoveryStop		0	ok
+application	0003a980	sub_03a980	send_touchlink_scan_response			0	ok
+application	0003ac80	FUN_0003ac80	dispatch_touchlink_scan_response_event			0	ok
+application	0003ac84	timer_0003ac84	expire_touchlink_start_or_join_wait	zcl_zllTouchLinkStartNetworkStartOrJoinTimeout		1	ok
+application	0003aca4	candidate_0003aca4	send_touchlink_network_start_response			0	ok
+application	0003adc8	candidate_0003adc8	choose_touchlink_network_start_or_join_for_selected_peer			0	ok
+application	0003b164	sub_03b164	apply_touchlink_start_parameters_and_request_router_start		zcl_zllTouchLinkStartRouteRequest	0	ok
+application	0003b21c	sub_03b21c	apply_touchlink_join_parameters_for_local_device_type		zcl_zllTouchLinkNetworkJoinRealjoin	0	ok
+application	0003b334	timer_0003b334	request_local_leave_before_touchlink_start_or_join	zcl_zllTouchLinkNetworkStartOrJoinNwkLeave		1	ok
+application	0003b3ac	candidate_0003b3ac	complete_touchlink_and_submit_pending_peer_direct_join			0	ok
+application	0003b464	candidate_0003b464	select_touchlink_start_channel_and_prepare_network_parameters			0	ok
+application	0003b634	sub_03b634	cancel_touchlink_start_and_transaction_timers	zcl_zllTouchLinkStartNetworkStartOrJoinTimerStop		0	ok
+application	0003b680	candidate_0003b680	resume_pending_touchlink_operation_after_leave	zcl_zllTouchLinkLeaveCnfCb		0	ok
+application	0003b6c0	sub_03b6c0	request_touchlink_channel_discovery_when_pending			0	ok
+application	0003b700	timer_0003b700	handle_delayed_touchlink_network_start_result			1	ok
+application	0003b750	sub_03b750	send_touchlink_join_response_and_schedule_network_transition			0	ok
+application	0003b82c	timer_0003b82c	finish_touchlink_success_after_startup_delay			1	ok
+application	0003b83c	sub_03b83c	send_touchlink_factory_reset_request_to_selected_peer			0	ok
+application	0003b8cc	sub_03b8cc	answer_touchlink_get_group_identifiers			0	ok
+application	0003b9a8	unreferenced_prologue_0003b9a8	send_touchlink_get_group_identifiers_request			0	ok
+application	0003b9e4	unreferenced_prologue_0003b9e4	send_touchlink_get_endpoint_list_request			0	ok
+application	0003ba24	unreferenced_prologue_0003ba24	send_touchlink_endpoint_information			0	ok
+application	0003bac0	sub_03bac0	finish_touchlink_transaction		zcl_zllTouchLinkFinish	0	ok
+application	0003bc08	FUN_0003bc08	dispatch_touchlink_finish_result			0	ok
+application	0003bc0c	candidate_0003bc0c	handle_touchlink_cluster_indication			0	ok
+application	0003bca4	FUN_0003bca4	touchlink_cluster_status_return_block			0	ok
+application	0003c4fc	FUN_0003c4fc	dispatch_touchlink_information_to_registered_callback			0	ok
+application	0003c500	timer_0003c500	expire_touchlink_transaction			1	ok
+application	0003c518	sub_03c518	initialize_touchlink_device_and_endpoint			0	ok
+application	0003c610	sub_03c610	begin_touchlink_initiator_discovery			0	ok
+application	0003c768	FUN_0003c768	dispatch_touchlink_start_error			0	ok
+application	0003c76c	FUN_0003c76c	store_zll_link_quality_threshold			0	ok
+application	0003c778	sub_03c778	store_touchlink_selector_and_configuration_word			0	ok
+application	0003c7ac	sub_03c7ac	register_touchlink_cluster_handler			0	ok
+application	0003c7e8	sub_03c7e8	clear_zcl_cluster_registry			0	ok
+application	0003c840	sub_03c840	zcl_init	zcl_init		0	ok
+application	0003c860	sub_03c860	register_cluster_table			0	ok
+application	0003c8ca	FUN_0003c8ca	invoke_cluster_registration_function			0	ok
+application	0003c8cc	sub_03c8cc	find_registered_cluster			0	ok
+application	0003c914	sub_03c914	register_zcl_cluster			0	ok
+application	0003c9bc	FUN_0003c9bc	get_fixed_zcl_type_width	zcl_getDataTypeLen		0	ok
+application	0003c9d8	FUN_0003c9d8	zcl_analogDataType	zcl_analogDataType		0	ok
+application	0003c9fc	sub_03c9fc	get_encoded_zcl_value_size		zcl_getAttrSize	0	ok
+application	0003ca80	sub_03ca80	zcl_analogDataBuild	zcl_analogDataBuild		0	ok
+application	0003cac8	sub_03cac8	find_registered_attribute		zcl_findAttribute	0	ok
+application	0003cb30	sub_03cb30	read_registered_attribute	zcl_getAttrVal		0	ok
+application	0003cb84	sub_03cb84	write_registered_attribute		zcl_setAttrVal	0	ok
+application	0003cbfc	sub_03cbfc	zcl_attrRead	zcl_attrRead		0	ok
+application	0003cc4c	sub_03cc4c	zcl_attrWrite	zcl_attrWrite		0	ok
+application	0003ccd4	sub_03ccd4	encode_zcl_frame_header			0	ok
+application	0003cd78	sub_03cd78	send_zcl_command		zcl_sendCmd	0	ok
+application	0003ce38	sub_03ce38	encode_and_submit_zcl_command_with_sequence			0	ok
+application	0003cf08	candidate_0003cf08	queue_zcl_receive_indication			0	ok
+application	0003cf18	unreferenced_prologue_0003cf18	send_read_attributes_request			0	ok
+application	0003cfc4	unreferenced_prologue_0003cfc4	send_read_attributes_request_with_manufacturer			0	ok
+application	0003d078	sub_03d078	encode_read_attributes_response			0	ok
+application	0003d1dc	sub_03d1dc	parse_read_attributes_response			0	ok
+application	0003d2e8	sub_03d2e8	handle_read_attributes_response			0	ok
+application	0003d30c	sub_03d30c	parse_read_attribute_ids			0	ok
+application	0003d374	sub_03d374	handle_read_attributes_request			0	ok
+application	0003d5f4	unreferenced_prologue_0003d5f4	send_typed_write_attributes_request			0	ok
+application	0003d72c	unreferenced_prologue_0003d72c	send_write_attributes_request_with_manufacturer			0	ok
+application	0003d864	sub_03d864	encode_write_attributes_response			0	ok
+application	0003d920	sub_03d920	parse_write_attributes_response			0	ok
+application	0003d9cc	sub_03d9cc	handle_write_attributes_response			0	ok
+application	0003d9f0	sub_03d9f0	parse_write_attributes_request			0	ok
+application	0003daf0	sub_03daf0	handle_write_attributes_request			0	ok
+application	0003dc9c	sub_03dc9c	handle_write_attributes_undivided			0	ok
+application	0003de08	unreferenced_prologue_0003de08	send_configure_reporting_request			0	ok
+application	0003dfdc	sub_03dfdc	send_configure_reporting_response			0	ok
+application	0003e088	unreferenced_prologue_0003e088	send_read_reporting_configuration_request			0	ok
+application	0003e134	sub_03e134	send_read_reporting_configuration_response			0	ok
+application	0003e334	sub_03e334	send_single_attribute_report			0	ok
+application	0003e3ec	sub_03e3ec	decode_configure_reporting_records			0	ok
+application	0003e5bc	sub_03e5bc	apply_attribute_reporting_configuration		zcl_configureReporting	0	ok
+application	0003e670	sub_03e670	handle_configure_reporting			0	ok
+application	0003e7d0	sub_03e7d0	parse_configure_reporting_response			0	ok
+application	0003e840	sub_03e840	handle_configure_reporting_response			0	ok
+application	0003e864	sub_03e864	decode_read_reporting_configuration_request			0	ok
+application	0003e8d4	sub_03e8d4	handle_read_reporting_configuration			0	ok
+application	0003eab8	sub_03eab8	parse_read_reporting_configuration_response			0	ok
+application	0003ec8c	sub_03ec8c	handle_read_reporting_configuration_response			0	ok
+application	0003ecb0	sub_03ecb0	parse_report_attributes_records			0	ok
+application	0003edb0	sub_03edb0	handle_report_attributes			0	ok
+application	0003edd4	sub_03edd4	send_zcl_default_response			0	ok
+application	0003ee74	sub_03ee74	parse_default_response_command_status			0	ok
+application	0003eea0	sub_03eea0	handle_default_response			0	ok
+application	0003eef4	unreferenced_prologue_0003eef4	send_discover_attributes_request			0	ok
+application	0003ef48	sub_03ef48	encode_discover_attributes_response			0	ok
+application	0003effc	unreferenced_prologue_0003effc	send_discover_attributes_extended_request			0	ok
+application	0003f050	sub_03f050	encode_extended_discovery_response			0	ok
+application	0003f108	sub_03f108	parse_attribute_discovery_request			0	ok
+application	0003f13c	sub_03f13c	handle_discover_attributes			0	ok
+application	0003f33c	sub_03f33c	handle_discover_attributes_extended			0	ok
+application	0003f544	sub_03f544	parse_discover_attributes_response			0	ok
+application	0003f5bc	sub_03f5bc	handle_discover_attributes_response			0	ok
+application	0003f5e0	unreferenced_prologue_0003f5e0	copy_two_byte_zcl_command_discovery_request			0	ok
+application	0003f610	sub_03f610	parse_extended_discovery_response			0	ok
+application	0003f698	sub_03f698	handle_discover_attributes_extended_response			0	ok
+application	0003f6bc	sub_03f6bc	dispatch_zcl_foundation_command			0	ok
+application	0003f754	candidate_0003f754	process_received_zcl_frame			0	ok
+application	0003f97c	FUN_0003f97c	dispatch_registered_zcl_callback			0	ok
+application	0003f980	sub_03f980	clear_reporting_configuration_slot			0	ok
+application	0003f990	sub_03f990	initialize_zcl_reporting_table			0	ok
+application	0003f9c0	sub_03f9c0	count_active_reporting_configurations			0	ok
+application	0003fa0c	sub_03fa0c	find_attribute_reporting_slot		zcl_reportCfgInfoEntryFind	0	ok
+application	0003fa88	FUN_0003fa88	find_free_attribute_reporting_slot			0	ok
+application	0003fabc	sub_03fabc	restore_initial_reporting_intervals			0	ok
+application	0003fb30	sub_03fb30	store_attribute_reporting_rule			0	ok
+application	0003fcc8	sub_03fcc8	compare_analog_reportable_change			0	ok
+application	0003fea8	sub_03fea8	emit_bound_attribute_report			0	ok
+application	0003ff98	timer_0003ff98	tick_attribute_reporting_intervals			1	ok
+application	000402ac	sub_0402ac	poll_zero_minimum_attribute_changes			0	ok
+application	00040450	sub_040450	arm_bound_attribute_reporting_timer			0	ok
+application	00040508	sub_040508	cancel_attribute_reporting_timer			0	ok
+application	0004051c	sub_04051c	register_groups_cluster			0	ok
+application	00040540	sub_040540	zcl_group_add	zcl_group_add		0	ok
+application	000405d0	unreferenced_prologue_000405d0	zcl_group_view	zcl_group_view		0	ok
+application	00040608	unreferenced_prologue_00040608	encode_group_membership_request			0	ok
+application	00040664	unreferenced_prologue_00040664	zcl_group_remove	zcl_group_remove		0	ok
+application	0004069c	unreferenced_prologue_0004069c	zcl_group_removeAll	zcl_group_removeAll		0	ok
+application	000406cc	unreferenced_prologue_000406cc	zcl_group_addIfIdentify	zcl_group_addIfIdentify		0	ok
+application	0004075c	sub_04075c	zcl_group_addGroupRsp	zcl_group_addGroupRsp		0	ok
+application	0004079c	sub_04079c	zcl_group_viewGroupRsp	zcl_group_viewGroupRsp		0	ok
+application	00040844	sub_040844	encode_group_membership_response			0	ok
+application	000408a4	sub_0408a4	zcl_group_removeGroupRsp	zcl_group_removeGroupRsp		0	ok
+application	000408e0	sub_0408e0	complete_outgoing_transaction_from_groups_response			0	ok
+application	0004090c	candidate_0004090c	dispatch_registered_groups_command			0	ok
+application	00040d74	candidate_00040d74	register_identify_cluster_handler			0	ok
+application	00040d98	sub_040d98	deliver_commissioning_identify_to_endpoint			0	ok
+application	00040e14	FUN_00040e14	invoke_commissioning_identify_callback			0	ok
+application	00040e18	unreferenced_prologue_00040e18	send_identify_command			0	ok
+application	00040e50	sub_040e50	zcl_identify_identifyQuery	zcl_identify_identifyQuery		0	ok
+application	00040e80	unreferenced_prologue_00040e80	zcl_identify_triggerEffect	zcl_identify_triggerEffect		0	ok
+application	00040ebc	sub_040ebc	zcl_identify_identifyQueryRsp	zcl_identify_identifyQueryRsp		0	ok
+application	00040ef4	candidate_00040ef4	dispatch_identify_cluster_command			0	ok
+application	000410d0	FUN_000410d0	invoke_identify_command_callback			0	ok
+application	000410d4	unreferenced_prologue_000410d4	reload_scene_table_wrapper			0	ok
+application	000410dc	sub_0410dc	clear_scene_record		zcl_scene_clearEntry	0	ok
+application	000410f8	sub_0410f8	clear_scene_table			0	ok
+application	00041118	unreferenced_prologue_00041118	find_free_scene_slot			0	ok
+application	00041144	sub_041144	find_scene_record		zcl_scene_findEntry	0	ok
+application	000411c0	sub_0411c0	refresh_scene_count			0	ok
+application	00041224	sub_041224	update_count_and_save_scenes		zcl_scenesSave	0	ok
+application	00041234	sub_041234	register_scenes_cluster			0	ok
+application	00041278	sub_041278	list_scene_ids_for_group			0	ok
+application	000412d0	sub_0412d0	add_or_replace_scene			0	ok
+application	00041354	sub_041354	remove_scene_record	zcl_scene_removeSceneEntry		0	ok
+application	00041380	sub_041380	clear_scenes_for_group			0	ok
+application	000413f8	sub_0413f8	clear_scenes_for_endpoint			0	ok
+application	0004145c	unreferenced_prologue_0004145c	clear_all_scenes_and_refresh_counts			0	ok
+application	000414b8	sub_0414b8	copy_scene_entries			0	ok
+application	0004163c	unreferenced_prologue_0004163c	encode_add_scene_request	zcl_scene_addScene		0	ok
+application	00041704	unreferenced_prologue_00041704	encode_view_scene_request	zcl_scene_viewScene		0	ok
+application	00041750	unreferenced_prologue_00041750	encode_remove_scene_request	zcl_scene_removeScene		0	ok
+application	00041798	unreferenced_prologue_00041798	encode_remove_all_scenes_request	zcl_scene_removeAllScene		0	ok
+application	000417dc	unreferenced_prologue_000417dc	encode_store_scene_request	zcl_scene_storeScene		0	ok
+application	00041824	unreferenced_prologue_00041824	encode_recall_scene_request	zcl_scene_recallScene		0	ok
+application	0004188c	unreferenced_prologue_0004188c	encode_scene_membership_request	zcl_scene_getSceneMemship		0	ok
+application	000418d0	unreferenced_prologue_000418d0	encode_copy_scene_request	zcl_scene_copyScene		0	ok
+application	00041954	sub_041954	encode_scene_status_response	zcl_scene_sceneRsp		0	ok
+application	000419b0	sub_0419b0	encode_view_scene_response	zcl_scene_viewSceneRsp		0	ok
+application	00041ac4	sub_041ac4	encode_scene_membership_response	zcl_scene_getSceneMembershipRsp		0	ok
+application	00041b80	candidate_00041b80	handle_registered_scene_command			0	ok
+application	00041bcc	FUN_00041bcc	scene_dispatch_common_return			0	ok
+application	00042270	caseD_0	add_scene_decode_and_store_block			0	ok
+application	000423ae	FUN_000423ae	scene_membership_validate_nonzero_group_block			0	ok
+application	000423da	FUN_000423da	recall_set_current_scene_block			0	ok
+application	000423ec	FUN_000423ec	recall_set_scene_valid_block			0	ok
+application	000423fe	FUN_000423fe	recall_set_current_group_block			0	ok
+application	00042436	FUN_00042436	add_copy_scene_name_block			0	ok
+application	00042450	FUN_00042450	store_scene_ensure_group_membership_block			0	ok
+application	0004246e	FUN_0004246e	enhanced_add_split_transition_block			0	ok
+application	0004249c	FUN_0004249c	view_scene_lookup_miss_block			0	ok
+application	000424b8	FUN_000424b8	store_find_available_slot_block			0	ok
+application	000424dc	FUN_000424dc	store_scene_missing_callback_failure_block			0	ok
+application	000424e0	FUN_000424e0	remove_missing_scene_check_group_block			0	ok
+application	000424f2	FUN_000424f2	store_set_current_scene_block			0	ok
+application	0004250c	FUN_0004250c	store_set_scene_valid_block			0	ok
+application	00042520	FUN_00042520	store_set_current_group_block			0	ok
+application	00042558	FUN_00042558	call_scene_app_callback			0	ok
+application	0004255c	candidate_0004255c	dispatch_registered_ota_command			0	ok
+application	00042576	FUN_00042576	ota_cluster_dispatch_return_block			0	ok
+application	00042f38	FUN_00042f38	invoke_registered_ota_command_via_r3			0	ok
+application	00042f3a	FUN_00042f3a	invoke_registered_ota_command_via_r7			0	ok
+application	00042f3c	FUN_00042f3c	invoke_registered_ota_command_via_r8			0	ok
+application	00042f3e	FUN_00042f3e	invoke_registered_ota_command_via_r9			0	ok
+application	00042f40	FUN_00042f40	invoke_registered_ota_command_via_r10			0	ok
+application	00042f44	candidate_00042f44	register_ota_cluster_handler			0	ok
+application	00042f68	unreferenced_prologue_00042f68	zcl_ota_imageNotifySend			0	ok
+application	00043018	sub_043018	encode_query_next_image_request	zcl_ota_queryNextImageReqSend		0	ok
+application	000430b8	unreferenced_prologue_000430b8	zcl_ota_queryNextImageRspSend	zcl_ota_queryNextImageRspSend		0	ok
+application	00043160	sub_043160	zcl_ota_imageBlockReqSend	zcl_ota_imageBlockReqSend		0	ok
+application	0004324c	unreferenced_prologue_0004324c	zcl_ota_imagePageReqSend			0	ok
+application	00043330	unreferenced_prologue_00043330	zcl_ota_imageBlockRspSend	zcl_ota_imageBlockRspSend		0	ok
+application	0004345c	sub_04345c	zcl_ota_upgradeEndReqSend	zcl_ota_upgradeEndReqSend		0	ok
+application	000434dc	unreferenced_prologue_000434dc	zcl_ota_upgradeEndRspSend	zcl_ota_upgradeEndRspSend		0	ok
+application	00043598	unreferenced_prologue_00043598	zcl_ota_queryDevSpecFileReqSend			0	ok
+application	00043640	unreferenced_prologue_00043640	zcl_ota_queryDevSpecFileRspSend			0	ok
+application	000436e8	candidate_000436e8	register_green_power_zcl_cluster			0	ok
+application	0004370c	sub_04370c	zcl_gp_notificationCmd	zcl_gp_notificationCmd		0	ok
+application	0004382c	sub_04382c	zcl_gp_commissioningNotificationCmd	zcl_gp_commissioningNotificationCmd		0	ok
+application	00043970	unreferenced_prologue_00043970	zcl_gp_sinkTabReqCmd	zcl_gp_sinkTabReqCmd		0	ok
+application	00043a48	sub_043a48	zcl_gp_proxyTableRspCmd	zcl_gp_proxyTableRspCmd		0	ok
+application	00043aec	unreferenced_prologue_00043aec	zcl_gp_pairingCmd	zcl_gp_pairingCmd		0	ok
+application	00043cf0	unreferenced_prologue_00043cf0	zcl_gp_proxyCommissioningModeCmd	zcl_gp_proxyCommissioningModeCmd		0	ok
+application	00043d90	unreferenced_prologue_00043d90	zcl_gp_responseCmd	zcl_gp_responseCmd		0	ok
+application	00043ea8	unreferenced_prologue_00043ea8	zcl_gp_sinkTableRspCmd	zcl_gp_sinkTableRspCmd		0	ok
+application	00043f4c	unreferenced_prologue_00043f4c	zcl_gp_proxyTableReqCmd	zcl_gp_proxyTableReqCmd		0	ok
+application	00044024	unreferenced_prologue_00044024	zcl_gp_sinkCommissioningModeCmd	zcl_gp_sinkCommissioningModeCmd		0	ok
+application	000440a0	sub_0440a0	decode_green_power_notification			0	ok
+application	000441e2	FUN_000441e2	invoke_green_power_notification_callback			0	ok
+application	000441e4	sub_0441e4	decode_green_power_commissioning_notification			0	ok
+application	00044344	FUN_00044344	invoke_green_power_commissioning_notification_callback			0	ok
+application	00044348	sub_044348	decode_green_power_sink_commissioning_mode			0	ok
+application	000443ee	FUN_000443ee	invoke_green_power_sink_commissioning_mode_callback			0	ok
+application	000443f0	sub_0443f0	decode_green_power_pairing_configuration			0	ok
+application	00044628	FUN_00044628	invoke_green_power_pairing_configuration_callback			0	ok
+application	0004462c	sub_04462c	decode_green_power_sink_table_request			0	ok
+application	0004474e	FUN_0004474e	invoke_green_power_sink_table_request_callback			0	ok
+application	00044750	sub_044750	decode_green_power_proxy_table_response			0	ok
+application	0004480e	FUN_0004480e	invoke_green_power_proxy_table_response_callback			0	ok
+application	00044810	candidate_00044810	dispatch_green_power_zcl_command			0	ok
+application	00044d3e	FUN_00044d3e	invoke_green_power_server_command_callback_r3			0	ok
+application	00044d40	FUN_00044d40	invoke_green_power_server_command_callback_r7			0	ok
+application	00044d44	FUN_00044d44	initialize_radio_ack_template			0	ok
+application	00044d64	candidate_00044d64	run_radio_ack_template_init_hook			0	ok
+application	00044d6c	FUN_00044d6c	install_radio_initialization_hooks			0	ok
+application	00044da4	unreferenced_prologue_00044da4	configure_external_radio_front_end_gpio_pair			0	ok
+application	00044e30	sub_044e30	reapply_phy_power_channel_and_tx_mode			0	ok
+application	00044e64	FUN_00044e64	invoke_phy_configuration_hook			0	ok
+application	00044e68	sub_044e68	configure_radio_interrupts_dma_and_energy_poll			0	ok
+application	00044f08	FUN_00044f08	invoke_phy_initialization_hook			0	ok
+application	00044f0c	unreferenced_prologue_00044f0c	set_mac_attribute_or_radio_power			0	ok
+application	00044f6c	sub_044f6c	read_mac_pib_attribute			0	ok
+application	00044fb8	sub_044fb8	load_or_generate_extended_address			0	ok
+application	00045090	sub_045090	dispatch_received_mac_frame			0	ok
+application	00045398	FUN_00045398	call_optional_mac_beacon_receive_filter			0	ok
+application	0004539c	sub_04539c	set_mac_channel_attribute		tl_zbMacChannelSet	0	ok
+application	000453bc	sub_0453bc	initialize_mac_pib_and_select_channel			0	ok
+application	00045468	sub_045468	restore_mac_pib_defaults_and_clear_association_permit			0	ok
+application	00045480	sub_045480	initialize_mac_with_reserved_command_buffer			0	ok
+application	000454a8	sub_0454a8	dispatch_mac_transmit_confirmation		tl_zbMacTxConfirmCb	0	ok
+application	00045528	sub_045528	pump_protocol_queue_two			0	ok
+application	00045584	FUN_00045584	dispatch_mac_request			0	ok
+application	00045594	timer_00045594	poll_parent_after_association_request			1	ok
+application	00045620	candidate_00045620	expire_pending_mac_association			0	ok
+application	00045668	sub_045668	finish_mac_association_wait			0	ok
+application	0004567c	sub_04567c	handle_association_request_tx_result			0	ok
+application	000456c4	unreferenced_prologue_000456c4	handle_mac_mlme_associate_req			0	ok
+application	000457c8	unreferenced_prologue_000457c8	handle_mac_mlme_associate_res			0	ok
+application	00045890	sub_045890	post_local_mac_disassociation_confirmation			0	ok
+application	000458a0	sub_0458a0	build_and_queue_mac_disassociation_notification			0	ok
+application	00045944	candidate_00045944	handle_mac_mlme_disassociate_req			0	ok
+application	000459a4	candidate_000459a4	handle_mac_disassociation_notification			0	ok
+application	000459d4	sub_0459d4	encode_mac_frame_header			0	ok
+application	00045a74	sub_045a74	parse_mac_address_header			0	ok
+application	00045b34	timer_00045b34	submit_delayed_mac_beacon			1	ok
+application	00045b80	sub_045b80	complete_mac_orphan_response			0	ok
+application	00045bd0	sub_045bd0	encode_and_schedule_mac_beacon			0	ok
+application	00045cfc	sub_045cfc	encode_and_queue_mac_coordinator_realignment			0	ok
+application	00045e3c	sub_045e3c	prepare_beacon_response_attempt		tl_zbMacBeaconRequestCb	0	ok
+application	00045e9c	tl_zbMacMlmeBeaconSendConfirm	confirm_mac_beacon_transmission	tl_zbMacMlmeBeaconSendConfirm		0	ok
+application	00045ebc	unreferenced_prologue_00045ebc	handle_mac_mlme_orphan_res			0	ok
+application	00045f1c	sub_045f1c	post_local_mac_transmit_result			0	ok
+application	00045fac	sub_045fac	build_and_submit_mac_data_frame			0	ok
+application	0004611c	sub_04611c	post_mac_data_indication			0	ok
+application	000461d0	candidate_000461d0	finish_pending_frame_or_allow_retry			0	ok
+application	00046214	sub_046214	return_mac_poll_error_or_release_internal_request			0	ok
+application	00046234	sub_046234	resume_mac_transmit_after_wait			0	ok
+application	00046258	candidate_00046258	end_mac_poll_receive_window			0	ok
+application	00046274	sub_046274	cancel_mac_response_timer			0	ok
+application	000462a0	sub_0462a0	arm_mac_response_timer			0	ok
+application	000462ec	sub_0462ec	handle_mac_poll_transmit_result			0	ok
+application	00046350	sub_046350	queue_mac_data_request_command			0	ok
+application	00046410	sub_046410	enqueue_mac_indirect_data			0	ok
+application	000464a8	sub_0464a8	defer_pending_frame_completion			0	ok
+application	000464d0	sub_0464d0	serve_mac_child_data_request			0	ok
+application	000465f0	macIndirPeriodic	service_mac_pending_data_queue	macIndirPeriodic		0	ok
+application	0004667c	unreferenced_prologue_0004667c	handle_mac_coordinator_realignment			0	ok
+application	00046728	tl_zbMlmeCmdOrphanNotifyRecvd	handle_mac_orphan_notification	tl_zbMlmeCmdOrphanNotifyRecvd		0	ok
+application	00046750	unreferenced_prologue_00046750	handle_mac_association_request			0	ok
+application	000467b8	FUN_000467b8	call_optional_mac_association_indication_filter			0	ok
+application	000467bc	unreferenced_prologue_000467bc	dispatch_mac_child_poll			0	ok
+application	000467c4	unreferenced_prologue_000467c4	handle_mac_association_response			0	ok
+application	00046870	unreferenced_prologue_00046870	handle_mac_beacon_request			0	ok
+application	000468a0	sub_0468a0	dispatch_received_mac_command			0	ok
+application	00046930	FUN_00046930	call_registered_mac_command_handler			0	ok
+application	00046934	candidate_00046934	handle_mac_mlme_poll_req			0	ok
+application	000469a8	unreferenced_prologue_000469a8	handle_mac_mlme_reset_req			0	ok
+application	000469bc	sub_0469bc	complete_mac_start_and_apply_network_parameters			0	ok
+application	00046a0c	unreferenced_prologue_00046a0c	handle_mac_mlme_start_req			0	ok
+application	00046a8c	sub_046a8c	report_mac_association_response_delivery			0	ok
+application	00046ae4	sub_046ae4	queue_mac_beacon_request			0	ok
+application	00046b68	sub_046b68	step_mac_channel_scan			1	ok
+application	00046d4c	FUN_00046d4c	count_received_scan_beacon			0	ok
+application	00046d5c	FUN_00046d5c	mark_orphan_scan_realigned			0	ok
+application	00046d68	unreferenced_prologue_00046d68	handle_mac_mlme_scan_req			0	ok
+application	00046e68	candidate_00046e68	handle_missing_radio_tx_completion			0	ok
+application	00046e90	candidate_00046e90	handle_mac_ack_timeout			0	ok
+application	00046ea4	candidate_00046ea4	dispatch_mac_receive_during_scan			0	ok
+application	00046fc4	FUN_00046fc4	peek_mac_transmit_ring			0	ok
+application	00047010	sub_047010	start_next_queued_mac_transmission			0	ok
+application	00047050	sub_047050	enqueue_radio_transmission			0	ok
+application	00047128	sub_047128	initialize_mac_tx_ring			0	ok
+application	00047148	sub_047148	initialize_mac_radio_and_transmit_ring			0	ok
+application	000471d0	candidate_000471d0	forward_touchlink_result_to_bdb			0	ok
+application	00047258	timer_00047258	finish_identify_query_window_for_binding			1	ok
+application	00047298	timer_00047298	advance_after_binding_descriptor_timeout	bdb_simpleDescReqTimeoutCb		1	ok
+application	000472b8	sub_0472b8	queue_bdb_commissioning_mode			0	ok
+application	000472f4	timer_000472f4	post_delayed_steering_completion_event			1	ok
+application	00047308	sub_047308	start_selected_finding_binding_role			0	ok
+application	000473d0	FUN_000473d0	invoke_finding_binding_identify_callback			0	ok
+application	000473d4	sub_0473d4	select_network_formation_or_finding_binding			0	ok
+application	00047418	candidate_00047418	select_next_identified_binding_candidate			0	ok
+application	00047490	sub_047490	cancel_trust_center_exchange_timer			0	ok
+application	000474a8	timer_000474a8	poll_finding_binding_target_identify_time			1	ok
+application	00047510	sub_047510	apply_matched_cluster_bindings			0	ok
+application	00047650	FUN_00047650	invoke_finding_binding_peer_callback			0	ok
+application	00047654	candidate_00047654	handle_binding_peer_ieee_address_response			0	ok
+application	000476a8	sub_0476a8	finish_commissioning_and_notify_application			0	ok
+application	0004772c	FUN_0004772c	invoke_application_commissioning_result			0	ok
+application	00047730	sub_047730	checkpoint_commissioned_network_and_update_bdb_flags			0	ok
+application	00047780	candidate_00047780	request_local_join_permit_then_continue_commissioning			0	ok
+application	000477d0	candidate_000477d0	match_binding_peer_simple_descriptor			0	ok
+application	000479d4	sub_0479d4	finish_steering_trust_center_exchange			0	ok
+application	00047a14	timer_00047a14	start_steering_trust_center_exchange			1	ok
+application	00047a8c	sub_047a8c	retry_steering_trust_center_exchange			1	ok
+application	00047b18	candidate_00047b18	handle_coordinator_descriptor_for_trust_center_exchange			0	ok
+application	00047b64	candidate_00047b64	dispatch_network_result_by_commissioning_phase			0	ok
+application	00047d08	FUN_00047d08	invoke_registered_formation_result_callback			0	ok
+application	00047d0c	unreferenced_prologue_00047d0c	request_bdb_network_formation			0	ok
+application	00047d64	sub_047d64	request_bdb_network_steering			0	ok
+application	00047d98	unreferenced_prologue_00047d98	request_combined_touchlink_and_network_steering			0	ok
+application	00047dcc	unreferenced_prologue_00047dcc	request_bdb_finding_binding			0	ok
+application	00047e00	sub_047e00	initialize_bdb_state_and_callbacks			0	ok
+application	00047efc	unreferenced_prologue_00047efc	enqueue_finding_binding_peer_when_initiator	bdb_addIdentifyActiveEpForFB		0	ok
+application	00047f70	sub_047f70	install_default_attribute_reporting_rule	bdb_defaultReportingCfg		0	ok
+application	00048018	unreferenced_prologue_00048018	set_bdb_attribute_by_id	bdb_attrSet		0	ok
+application	00048044	unreferenced_prologue_00048044	get_bdb_attribute_by_id	bdb_attrGet		0	ok
+application	0004807c	sub_04807c	restart_bdb_with_saved_configuration			0	ok
+application	000480d0	unreferenced_prologue_000480d0	reset_bdb_stack_to_factory_new	tl_bdbReset2FN		0	ok
+application	000480e0	sub_0480e0	initialize_bdb_network_defaults			0	ok
+application	0004816c	sub_04816c	calculate_crc16_x25	tl_bdbInstallCodeCRC16	tl_bdbInstallCodeCRC16	0	ok
+application	000481d4	sub_0481d4	append_crc16_to_16_byte_input_block	tl_bdbUseInstallCode		0	ok
+application	00048204	unreferenced_prologue_00048204	load_commissioning_install_code			0	ok
+application	0004824c	unreferenced_prologue_0004824c	register_install_code_for_new_peer			0	ok
+application	000482c4	sub_0482c4	apply_bdb_commissioning_link_key_settings			0	ok
+application	0004834c	sub_04834c	queue_saved_router_start_requests			0	ok
+application	0004836c	unreferenced_prologue_0004836c	finish_commissioning_or_rejoin_on_saved_channel			0	ok
+application	000483c4	bdb_outgoingFrameCountUpdate	restore_or_advance_outgoing_frame_counter_on_restart	bdb_outgoingFrameCountUpdate		0	ok
+application	00048418	sub_048418	configure_bdb_scan_channels_and_duration			0	ok
+application	00048490	sub_048490	initialize_factory_new_network_addresses_and_optional_rx_channel			0	ok
+application	000484e0	candidate_000484e0	save_aps_group_table			0	ok
+application	0004850c	sub_04850c	load_aps_group_table			0	ok
+application	00048538	sub_048538	find_aps_group_record	aps_group_search_by_addr	aps_group_search_by_addr	0	ok
+application	00048604	sub_048604	get_aps_group_endpoints	aps_group_ep_info_get		0	ok
+application	00048620	sub_048620	find_aps_group_endpoint	aps_group_ep_find	aps_group_ep_find	0	ok
+application	00048688	sub_048688	find_membership_for_endpoint	aps_group_search		0	ok
+application	000486b0	sub_0486b0	add_aps_group_endpoint			0	ok
+application	00048750	sub_048750	remove_aps_group_endpoint			0	ok
+application	000487b4	sub_0487b4	reset_aps_group_table	aps_groupTblReset		0	ok
+application	00048808	sub_048808	remove_endpoint_from_all_aps_groups			0	ok
+application	00048910	FUN_00048910	read_aps_group_count			0	ok
+application	0004891c	sub_04891c	list_aps_group_addresses	aps_group_list_get		0	ok
+application	0004897c	sub_04897c	count_preexisting_aps_groups	aps_init_group_num_set		0	ok
+application	000489c8	candidate_000489c8	fan_out_group_indication			0	ok
+application	00048af0	FUN_00048af0	allocate_aps_frame_counter			0	ok
+application	00048b10	sub_048b10	dispatch_received_aps_security_commands			0	ok
+application	00048ba0	candidate_00048ba0	enqueue_received_group_frame			0	ok
+application	00048bec	sub_048bec	parse_aps_frame_header			0	ok
+application	00048ca8	sub_048ca8	seed_aps_counter_and_initialize_tables			0	ok
+application	00048cbc	unreferenced_prologue_00048cbc	copy_and_queue_explicit_nwk_route_discovery			0	ok
+application	00048ce4	candidate_00048ce4	release_explicit_route_discovery_confirmation			0	ok
+application	00048cec	aps_txBufInit	allocate_aps_transmit_buffer	aps_txBufInit		0	ok
+application	00048d14	sub_048d14	convert_parsed_aps_frame_to_indication			0	ok
+application	00048e48	sub_048e48	notify_aps_data_confirmation			0	ok
+application	00048f8c	aps_txCacheAsNoShortAddr	start_aps_short_address_lookup	aps_txCacheAsNoShortAddr		0	ok
+application	00048fc0	apsDataFragmentRcvWinClear	clear_aps_fragment_receive_window	apsDataFragmentRcvWinClear		0	ok
+application	0004905c	candidate_0004905c	append_completed_aps_receive_window			0	ok
+application	000491f8	timer_000491f8	expire_partial_aps_reassembly			1	ok
+application	00049270	candidate_00049270	deliver_reassembled_aps_indication			0	ok
+application	00049390	FUN_00049390	dispatch_reassembled_endpoint_callback			0	ok
+application	00049394	candidate_00049394	deliver_aps_indication_to_endpoint			0	ok
+application	00049664	FUN_00049664	call_endpoint_indication_callback			0	ok
+application	00049668	sub_049668	enqueue_aps_ack_to_source			0	ok
+application	00049844	candidate_00049844	process_aps_payload_and_receive_window			0	ok
+application	00049ddc	FUN_00049ddc	invoke_aps_receive_indication_hook			0	ok
+application	00049de0	sub_049de0	finish_aps_transmission			0	ok
+application	0004a040	sub_04a040	queue_copy_of_aps_network_request			0	ok
+application	0004a0ac	FUN_0004a0ac	install_application_stack_hook_at_847a2c			0	ok
+application	0004a0b8	unreferenced_prologue_0004a0b8	cancel_periodic_stack_timer_if_aps_waits_idle			0	ok
+application	0004a108	candidate_0004a108	age_aps_duplicate_history			0	ok
+application	0004a1b0	candidate_0004a1b0	deliver_received_interpan_payload_to_matching_endpoint			0	ok
+application	0004a2ec	sub_04a2ec	advance_aps_transmit_state			0	ok
+application	0004a384	sub_04a384	resend_missing_aps_window_block		apsDataFragmentReSend	0	ok
+application	0004a3e4	aps_data_fragment_delay	resume_aps_fragment_transfer_after_delay	aps_data_fragment_delay		1	ok
+application	0004a414	candidate_0004a414	handle_network_result_for_aps_send			0	ok
+application	0004a4a8	candidate_0004a4a8	process_received_aps_frame			0	ok
+application	0004a67c	sub_04a67c	allocate_aps_transmit_record			0	ok
+application	0004a7ac	sub_04a7ac	prepare_aps_data_transmission			0	ok
+application	0004ac40	timer_0004ac40	send_next_bound_aps_destination			1	ok
+application	0004ad24	candidate_0004ad24	tick_aps_pending_transmissions			0	ok
+application	0004ad90	sub_04ad90	submit_aps_command_for_transmission			0	ok
+application	0004b090	sub_04b090	enqueue_aps_data_request			0	ok
+application	0004b134	candidate_0004b134	stage_next_aps_payload_block			0	ok
+application	0004b244	sub_04b244	open_aps_fragment_transmit_window			0	ok
+application	0004b2f8	sub_04b2f8	clear_aps_binding_storage			0	ok
+application	0004b310	candidate_0004b310	persist_aps_binding_change			0	ok
+application	0004b344	sub_04b344	restore_aps_bindings_and_remap_address_slots			0	ok
+application	0004b49c	unreferenced_prologue_0004b49c	clear_and_save_aps_bindings			0	ok
+application	0004b538	sub_04b538	validate_aps_binding_endpoints			0	ok
+application	0004b590	FUN_0004b590	get_aps_binding_table			0	ok
+application	0004b5a4	sub_04b5a4	find_source_binding_for_cluster_endpoint			0	ok
+application	0004b608	sub_04b608	binding_references_address_slot			0	ok
+application	0004b6ac	sub_04b6ac	find_binding_source_slot			0	ok
+application	0004b790	sub_04b790	collect_bound_destinations_for_transmission			0	ok
+application	0004b888	sub_04b888	remove_bindings_to_departed_address_slot			0	ok
+application	0004ba28	sub_04ba28	add_aps_binding			0	ok
+application	0004bdb8	sub_04bdb8	remove_aps_binding			0	ok
+application	0004bf80	sub_04bf80	initialize_aps_tables_and_defaults			0	ok
+application	0004bff8	tl_zbApsPibSet	tl_zbApsPibSet	tl_zbApsPibSet		0	ok
+application	0004c018	sub_04c018	arm_parent_announcement_countdown			0	ok
+application	0004c034	candidate_0004c034	tick_parent_announcement_countdown			0	ok
+application	0004c058	sub_04c058	save_stack_security_state_to_nv			0	ok
+application	0004c074	sub_04c074	load_stack_security_state_from_nv			0	ok
+application	0004c090	sub_04c090	read_active_material_index_from_saved_security_state			0	ok
+application	0004c0b4	sub_04c0b4	fill_aps_auxiliary_security_header			0	ok
+application	0004c154	sub_04c154	protect_outgoing_aps_frame			0	ok
+application	0004c314	sub_04c314	authenticate_and_decrypt_incoming_aps_frame			0	ok
+application	0004c6fc	sub_04c6fc	send_aps_update_device_request			0	ok
+application	0004c750	candidate_0004c750	service_pending_key_transport_on_neighbor_poll			0	ok
+application	0004c85c	sub_04c85c	release_pending_link_key_context_on_timeout			1	ok
+application	0004c898	sub_04c898	cancel_pending_link_key_timeout_and_release_context			0	ok
+application	0004c8b4	candidate_0004c8b4	process_aps_transport_key_request			0	ok
+application	0004ca7c	candidate_0004ca7c	schedule_and_send_aps_update_device			0	ok
+application	0004cadc	unreferenced_prologue_0004cadc	send_aps_switch_key_request			0	ok
+application	0004cb5c	unreferenced_prologue_0004cb5c	send_aps_remove_device_request			0	ok
+application	0004cbcc	sub_04cbcc	dispatch_received_aps_remove_device			0	ok
+application	0004cc20	sub_04cc20	install_indexed_neighbor_poll_callback			0	ok
+application	0004cc3c	sub_04cc3c	send_aps_request_key			0	ok
+application	0004ccd4	candidate_0004ccd4	send_aps_verify_key_request			0	ok
+application	0004cdb4	sub_04cdb4	handle_received_aps_transport_key			0	ok
+application	0004cf84	sub_04cf84	save_persistent_device_key_pair_record			0	ok
+application	0004cfb8	sub_04cfb8	find_saved_device_key_pair_record			0	ok
+application	0004d090	sub_04d090	handle_received_aps_update_device			0	ok
+application	0004d154	FUN_0004d154	invoke_optional_aps_update_device_observer			0	ok
+application	0004d158	sub_04d158	delete_saved_device_key_pair_by_address			0	ok
+application	0004d1f8	sub_04d1f8	finish_received_aps_confirm_key			0	ok
+application	0004d2c4	sub_04d2c4	recount_live_device_key_pair_records			0	ok
+application	0004d370	unreferenced_prologue_0004d370	enumerate_saved_peer_addresses_by_page			0	ok
+application	0004d434	sub_04d434	forward_network_key_switch_sequence			0	ok
+application	0004d440	sub_04d440	count_and_post_local_stack_status			0	ok
+application	0004d490	FUN_0004d490	invoke_local_stack_status_observer			0	ok
+application	0004d494	FUN_0004d494	install_stack_application_callback_table			0	ok
+application	0004d4a0	sub_04d4a0	protect_outgoing_network_frame			0	ok
+application	0004d5f8	sub_04d5f8	authenticate_and_decrypt_incoming_network_frame			0	ok
+application	0004d7dc	ss_tlChallengeGen	fill_challenge_buffer_with_random_bytes	ss_tlChallengeGen		0	ok
+application	0004d7fc	aes_cryptHashFunc	hash_bytes_with_aes_mmo	aes_cryptHashFunc		0	ok
+application	0004d8b4	sub_04d8b4	compute_hmac_using_aes_mmo			0	ok
+application	0004d94c	sub_04d94c	compute_hmac_mmo_for_one_byte			0	ok
+application	0004d964	sub_04d964	compute_mmo_digest_via_stack_api		ss_mmoHash	0	ok
+application	0004d970	sub_04d970	compute_ccm_authentication_tag			0	ok
+application	0004db38	sub_04db38	apply_ccm_counter_mode_to_payload_and_tag		aes_ccmBaseTran	0	ok
+application	0004dc38	aes_ccmEncTran	encrypt_ccm_payload_and_tag	aes_ccmEncTran		0	ok
+application	0004dc64	sub_04dc64	encrypt_stack_message_and_append_four_byte_tag			0	ok
+application	0004dcd4	aes_ccmDecTran	decrypt_ccm_payload_and_tag	aes_ccmDecTran	aes_ccmDecTran	0	ok
+application	0004dd00	sub_04dd00	verify_ccm_authentication_tag		aes_ccmDecAuthTran	0	ok
+application	0004dd68	ss_ccmDecryption	decrypt_and_verify_stack_message_with_four_byte_tag	ss_ccmDecryption		0	ok
+application	0004ddc4	candidate_0004ddc4	repost_saved_network_rejoin_until_start_is_accepted			0	ok
+application	0004de08	sub_04de08	test_join_indication_policy_bit			0	ok
+application	0004de14	sub_04de14	test_stored_peer_address_for_all_ones			0	ok
+application	0004de30	candidate_0004de30	handle_aps_transport_key_indication			0	ok
+application	0004e0cc	unreferenced_prologue_0004e0cc	set_local_identity_as_trust_center			0	ok
+application	0004e104	unreferenced_prologue_0004e104	stage_next_network_key_sequence_and_post_transport_request			0	ok
+application	0004e158	sub_04e158	convert_child_join_to_commissioning_request			0	ok
+application	0004e310	sub_04e310	switch_active_network_material_sequence			0	ok
+application	0004e3b0	candidate_0004e3b0	process_device_update_by_status			0	ok
+application	0004e484	FUN_0004e484	dispatch_application_leave_indication_before_peer_cleanup			0	ok
+application	0004e488	candidate_0004e488	handle_device_object_remove_device_indication			0	ok
+application	0004e4f0	sub_04e4f0	configure_indexed_network_key_slot		ss_zdoNwkKeyConfigure	0	ok
+application	0004e534	ss_zdoLinkKeyConfigure	build_and_save_device_link_key_record	ss_zdoLinkKeyConfigure		0	ok
+application	0004e56c	sub_04e56c	set_initial_active_network_key_slot_and_sequence			0	ok
+application	0004e5a4	ss_keyIsEmpty	test_if_all_sixteen_material_bytes_are_zero	ss_keyIsEmpty		0	ok
+application	0004e5c0	FUN_0004e5c0	test_whether_active_network_material_is_present			0	ok
+application	0004e5f4	sub_04e5f4	look_up_network_material_slot_by_sequence			0	ok
+application	0004e63c	sub_04e63c	checkpoint_outgoing_counter_at_idle_1024_boundary			0	ok
+application	0004e694	sub_04e694	initialize_stack_security_state_and_restore_counter			0	ok
+application	0004e744	sub_04e744	set_centralized_or_distributed_security_mode			0	ok
+application	0004e79c	unreferenced_prologue_0004e79c	handle_mac_mlme_scan_cnf			0	ok
+application	0004e840	FUN_0004e840	invoke_registered_touchlink_scan_result_callback			0	ok
+application	0004e844	candidate_0004e844	handle_mac_mlme_start_cnf			0	ok
+application	0004e930	sub_04e930	initialize_nwk_configuration_state			0	ok
+application	0004e9b0	sub_04e9b0	initialize_network_forwarding_and_discovery			0	ok
+application	0004ea20	nwkHdrParse	nwkHdrParse	nwkHdrParse		0	ok
+application	0004ead0	getNwkHdrSize	getNwkHdrSize	getNwkHdrSize		0	ok
+application	0004eb0c	sub_04eb0c	serialize_zigbee_network_header			0	ok
+application	0004ebac	tl_zbNwkLinkStatusStop	stop_periodic_link_status	tl_zbNwkLinkStatusStop		0	ok
+application	0004ebd0	sub_04ebd0	age_neighbor_link_costs			0	ok
+application	0004ec64	sub_04ec64	encode_advertised_neighbor_costs			0	ok
+application	0004ee34	nwkLinkStatusCmdSend	nwkLinkStatusCmdSend	nwkLinkStatusCmdSend		0	ok
+application	0004eeac	sub_04eeac	send_network_link_status			0	ok
+application	0004f0ac	sub_04f0ac	start_periodic_link_status			0	ok
+application	0004f0cc	timer_0004f0cc	service_link_status_deadline			1	ok
+application	0004f108	candidate_0004f108	tick_link_status_countdown			0	ok
+application	0004f154	sub_04f154	receive_network_link_status			0	ok
+application	0004f258	sub_04f258	dispatch_or_relay_network_report			0	ok
+application	0004f28c	sub_04f28c	forward_network_status_command			0	ok
+application	0004f38c	unreferenced_prologue_0004f38c	build_and_submit_network_command_from_request			0	ok
+application	0004f4ac	sub_04f4ac	receive_network_status_command			0	ok
+application	0004f5e8	sub_04f5e8	pump_protocol_queues_three_one_four			0	ok
+application	0004f6f0	FUN_0004f6f0	dispatch_network_primitive			0	ok
+application	0004f6f4	FUN_0004f6f4	is_device_factory_new		is_device_factory_new	0	ok
+application	0004f708	sub_04f708	check_announced_short_address_for_identity_conflict			0	ok
+application	0004f7ac	sub_04f7ac	handle_received_short_address_conflict_status			0	ok
+application	0004f850	tl_addrMapListAdd	tl_addrMapListAdd	tl_addrMapListAdd		0	ok
+application	0004f8c4	tl_addrMapListDelete	tl_addrMapListDelete	tl_addrMapListDelete		0	ok
+application	0004f9d0	sub_04f9d0	initialize_network_address_map			0	ok
+application	0004fa6c	sub_04fa6c	reset_address_map_before_neighbor_restore			0	ok
+application	0004fa74	sub_04fa74	release_network_address_map_slot			0	ok
+application	0004fb08	sub_04fb08	find_short_address_and_slot_by_ieee			0	ok
+application	0004fb78	sub_04fb78	find_ieee_address_and_slot_by_short			0	ok
+application	0004fc04	tl_zbExtAddrPtrByShortAddr	tl_zbExtAddrPtrByShortAddr	tl_zbExtAddrPtrByShortAddr		0	ok
+application	0004fc70	sub_04fc70	read_address_map_extended_address			0	ok
+application	0004fc94	FUN_0004fc94	read_address_map_short_address			0	ok
+application	0004fcb0	sub_04fcb0	find_address_map_index_by_short_address			0	ok
+application	0004fd2c	sub_04fd2c	find_address_map_index_by_extended_address			0	ok
+application	0004fda0	sub_04fda0	upsert_network_address_mapping			0	ok
+application	0004ff40	sub_04ff40	find_or_reserve_short_address_slot			0	ok
+application	0004ff88	FUN_0004ff88	set_address_map_binding_flag			0	ok
+application	0004ffc4	sub_04ffc4	find_ieee_address_by_short			0	ok
+application	0004ffd8	unreferenced_prologue_0004ffd8	get_active_address_map_row_by_ordinal			0	ok
+application	00050030	candidate_00050030	store_child_neighbor_record			0	ok
+application	000500f8	sub_0500f8	replace_persisted_parent_record			0	ok
+application	00050200	sub_050200	delete_persisted_neighbor_by_ieee_and_relationship			0	ok
+application	000502a4	nwk_bindAddrInfoUpdate	update_persisted_binding_address	nwk_bindAddrInfoUpdate		0	ok
+application	00050370	nwk_bindAddrInfoDelete	nwk_bindAddrInfoDelete	nwk_bindAddrInfoDelete		0	ok
+application	000503fc	sub_0503fc	choose_unused_unicast_short_address			0	ok
+application	00050440	timer_00050440	send_next_sleepy_child_broadcast_copy			1	ok
+application	00050528	nwkMsgSendCb	nwkMsgSendCb	nwkMsgSendCb		0	ok
+application	00050554	sub_050554	reset_broadcast_transaction_slot		nwkBrcTransTabEntryRst	0	ok
+application	0005058c	sub_05058c	release_unowned_broadcast_transaction			0	ok
+application	000505c4	nwkBrcTransTabInit	initialize_broadcast_transaction_table	nwkBrcTransTabInit		0	ok
+application	000505ec	sub_0505ec	find_broadcast_by_source_and_sequence			0	ok
+application	00050634	sub_050634	allocate_broadcast_transaction			0	ok
+application	0005070c	sub_05070c	remember_broadcast_relay_neighbor			0	ok
+application	0005077c	unreferenced_prologue_0005077c	broadcast_relay_list_contains_address			0	ok
+application	000507c8	sub_0507c8	check_broadcast_relay_coverage			0	ok
+application	000508a4	timer_000508a4	handle_broadcast_passive_ack_timeout			1	ok
+application	00050994	sub_050994	arm_broadcast_passive_ack_timeout			0	ok
+application	000509dc	sub_0509dc	start_broadcast_child_delivery_timer			0	ok
+application	00050a10	sub_050a10	schedule_jittered_network_send			0	ok
+application	00050a90	candidate_00050a90	age_broadcast_transaction_records			0	ok
+application	00050aec	nwkBrcCheckDevMatch	nwkBrcCheckDevMatch	nwkBrcCheckDevMatch		0	ok
+application	00050b28	FUN_00050b28	install_application_stack_hook_at_8479a0			0	ok
+application	00050b34	sub_050b34	post_network_data_confirmation	nwkNldeDataCnf	nwkNldeDataCnf	0	ok
+application	00050b4c	sub_050b4c	deliver_local_nwk_payload_to_aps			0	ok
+application	00050c00	FUN_00050c00	invoke_local_nwk_data_indication_hook			0	ok
+application	00050c04	sub_050c04	build_interpan_mac_request_from_aps_copy			0	ok
+application	00050ce8	sub_050ce8	post_received_interpan_frame_to_aps			0	ok
+application	00050cf8	unreferenced_prologue_00050cf8	handle_mac_mcps_data_cnf			0	ok
+application	00050f3c	sub_050f3c	submit_network_payload_to_selected_mac_hop		nwk_tx	0	ok
+application	0005103c	sub_05103c	select_forwarding_path_for_network_frame		nwk_fwdPacket	0	ok
+application	0005142c	unreferenced_prologue_0005142c	handle_mac_mcps_data_ind			0	ok
+application	00051a18	unreferenced_prologue_00051a18	handle_nwk_nlde_data_req			0	ok
+application	00051bb8	unreferenced_prologue_00051bb8	handle_nwk_nlme_nwk_discovery_req			0	ok
+application	00051bf0	sub_051bf0	handle_network_discovery_scan_result			0	ok
+application	00051cb8	FUN_00051cb8	call_registered_network_discovery_callback			0	ok
+application	00051cbc	unreferenced_prologue_00051cbc	handle_mac_mlme_beacon_notify_ind			0	ok
+application	00052040	candidate_00052040	handle_nwk_nlme_nwk_formation_req			0	ok
+application	000520ec	sub_0520ec	filter_formation_channels_after_energy_scan			0	ok
+application	00052180	sub_052180	queue_mac_start_for_selected_network			0	ok
+application	000521f8	sub_0521f8	choose_formation_channel_and_pan			0	ok
+application	0005235c	sub_05235c	build_zigbee_beacon_payload			0	ok
+application	0005241c	sub_05241c	queue_network_join_confirmation			0	ok
+application	0005245c	sub_05245c	select_discovered_parent			0	ok
+application	00052570	timer_00052570	wait_for_rejoin_response_or_try_next_parent			1	ok
+application	00052620	sub_052620	admit_rejoining_neighbor			0	ok
+application	000527b4	tl_zbNwkSendRejoinReqCmd	tl_zbNwkSendRejoinReqCmd	tl_zbNwkSendRejoinReqCmd		0	ok
+application	000527f0	sub_0527f0	continue_rejoin_after_scan			0	ok
+application	000529a4	tl_zbNwkSendRejoinRespCmd	tl_zbNwkSendRejoinRespCmd	tl_zbNwkSendRejoinRespCmd		0	ok
+application	00052a10	unreferenced_prologue_00052a10	handle_nwk_nlme_join_req			0	ok
+application	00052bf0	unreferenced_prologue_00052bf0	handle_mac_mlme_associate_cnf			0	ok
+application	00052d7c	FUN_00052d7c	invoke_allocation_range_reset_on_mac_association			0	ok
+application	00052d80	candidate_00052d80	handle_mac_mlme_associate_ind			0	ok
+application	00052de4	sub_052de4	answer_network_rejoin_request			0	ok
+application	00052f40	sub_052f40	confirm_rejoin_response_transmission			0	ok
+application	00052fe4	sub_052fe4	arm_rejoin_response_timer_once			0	ok
+application	00053014	sub_053014	cancel_rejoin_response_wait			0	ok
+application	00053034	sub_053034	process_network_rejoin_response			0	ok
+application	0005328c	sub_05328c	finish_orphan_rejoin_from_scan			0	ok
+application	00053364	unreferenced_prologue_00053364	handle_mac_mlme_orphan_ind			0	ok
+application	000533c0	candidate_000533c0	handle_nwk_nlme_direct_join_req			0	ok
+application	000534a0	sub_0534a0	populate_network_join_confirmation_fields			0	ok
+application	000534e8	sub_0534e8	restore_former_parent_eligibility_after_scan			0	ok
+application	00053544	unreferenced_prologue_00053544	handle_mac_mlme_comm_status_ind			0	ok
+application	00053604	sub_053604	submit_network_command_payload			0	ok
+application	0005366c	sub_05366c	queue_network_leave_confirmation			0	ok
+application	00053688	sub_053688	build_network_command_header			0	ok
+application	00053730	sub_053730	encode_network_leave_broadcast_or_unicast			0	ok
+application	00053808	candidate_00053808	handle_nwk_nlme_leave_req			0	ok
+application	000538e8	unreferenced_prologue_000538e8	submit_saved_network_command_with_leave_handle			0	ok
+application	00053930	sub_053930	dispatch_received_network_leave_command			0	ok
+application	00053a40	unreferenced_prologue_00053a40	prepend_neighbor_to_active_or_free_list			0	ok
+application	00053a84	sub_053a84	unlink_neighbor_list_row			0	ok
+application	00053b58	sub_053b58	initialize_neighbor_storage_and_free_list			0	ok
+application	00053c2c	unreferenced_prologue_00053c2c	peek_free_neighbor_row			0	ok
+application	00053c5c	sub_053c5c	find_active_neighbor_by_address_slot			0	ok
+application	00053cbc	FUN_00053cbc	read_child_neighbor_count			0	ok
+application	00053cc8	FUN_00053cc8	read_active_neighbor_count			0	ok
+application	00053cd4	sub_053cd4	count_neighbors_for_link_status			0	ok
+application	00053d30	sub_053d30	count_announcement_eligible_children			0	ok
+application	00053d94	sub_053d94	has_free_or_replaceable_neighbor_row			0	ok
+application	00053e38	unreferenced_prologue_00053e38	has_child_neighbor_relationship			0	ok
+application	00053e9c	sub_053e9c	find_active_parent_neighbor			0	ok
+application	00053ef0	sub_053ef0	next_announcement_eligible_child			0	ok
+application	00053f6c	sub_053f6c	next_router_neighbor			0	ok
+application	00053fdc	sub_053fdc	get_parent_short_or_unknown			0	ok
+application	00053ffc	sub_053ffc	resolve_neighbor_from_ieee_with_short_and_slot			0	ok
+application	00054068	sub_054068	resolve_neighbor_from_short_with_ieee_and_slot			0	ok
+application	000540d8	sub_0540d8	find_active_neighbor_by_short_address			0	ok
+application	00054154	sub_054154	find_active_neighbor_by_ieee_address			0	ok
+application	000541cc	sub_0541cc	find_eligible_neighbor_for_forwarding			0	ok
+application	00054204	sub_054204	get_active_neighbor_by_list_index			0	ok
+application	00054258	sub_054258	recycle_neighbor_and_release_unbound_address			0	ok
+application	00054310	sub_054310	remove_active_neighbor_by_address_slot			0	ok
+application	00054374	unreferenced_prologue_00054374	remove_end_device_children_from_live_neighbor_and_address_tables			0	ok
+application	000543fc	sub_0543fc	evict_neighbor_for_new_candidate			0	ok
+application	000545a4	sub_0545a4	insert_or_refresh_neighbor			0	ok
+application	00054744	sub_054744	reset_discovery_neighbor_table			0	ok
+application	0005477c	sub_05477c	find_discovered_sender_by_ieee_and_pan			0	ok
+application	000547dc	sub_0547dc	find_discovered_sender_by_short_and_pan			0	ok
+application	00054834	sub_054834	store_discovered_neighbor			0	ok
+application	0005489c	FUN_0005489c	read_discovery_neighbor_count			0	ok
+application	000548a8	FUN_000548a8	get_discovery_neighbor_slot			0	ok
+application	000548bc	unreferenced_prologue_000548bc	find_first_open_eligible_discovery_in_pan			0	ok
+application	00054918	FUN_00054918	clear_neighbor_word_at_offset_1c_across_table			0	ok
+application	00054950	sub_054950	restore_neighbors_from_flash			0	ok
+application	00054a98	unreferenced_prologue_00054a98	handle_nwk_nlme_start_router_req			0	ok
+application	00054b14	unreferenced_prologue_00054b14	handle_nwk_nlme_ed_scan_req			0	ok
+application	00054b60	unreferenced_prologue_00054b60	handle_nwk_nlme_reset_req			0	ok
+application	00054bd0	unreferenced_prologue_00054bd0	handle_mac_mlme_reset_cnf			0	ok
+application	00054c0c	candidate_00054c0c	handle_nwk_nlme_sync_req			0	ok
+application	00054c60	candidate_00054c60	handle_mac_mlme_sync_loss_ind			0	ok
+application	00054c6c	unreferenced_prologue_00054c6c	apply_concentrator_flag_from_nib_setting			0	ok
+application	00054ca8	sub_054ca8	queue_local_network_status_indication			0	ok
+application	00054cc4	unreferenced_prologue_00054cc4	handle_mac_mlme_poll_cnf			0	ok
+application	00054d44	FUN_00054d44	set_mac_poll_indication_callback			0	ok
+application	00054d50	FUN_00054d50	tl_zbBeaconSurveyResultReset			0	ok
+application	00054d5c	sub_054d5c	prepare_leave_with_rejoin_for_unrecognized_polling_child			0	ok
+application	00054df4	unreferenced_prologue_00054df4	handle_mac_mlme_poll_ind			0	ok
+application	00054eac	FUN_00054eac	invoke_registered_mac_poll_callback			0	ok
+application	00054eb0	timer_00054eb0	queue_mac_start_for_pending_pan			1	ok
+application	00054f24	nwkReportCmdSend	nwkReportCmdSend	nwkReportCmdSend		0	ok
+application	00054f9c	nwkUpdateCmdSend	nwkUpdateCmdSend	nwkUpdateCmdSend		0	ok
+application	00054ff8	sub_054ff8	offer_pan_update_to_application_or_send			0	ok
+application	00055144	FUN_00055144	invoke_registered_network_update_callback			0	ok
+application	00055148	sub_055148	detect_short_pan_conflict_by_extended_pan			0	ok
+application	0005518c	sub_05518c	send_observed_pan_ids_to_network_manager			0	ok
+application	000552a0	sub_0552a0	select_pan_locally_or_report_to_manager			0	ok
+application	00055308	sub_055308	select_unused_pan_from_local_and_reported_ids			0	ok
+application	000553d8	sub_0553d8	arm_delayed_pan_restart_once			0	ok
+application	0005540c	sub_05540c	accept_pending_pan_id_update			0	ok
+application	0005549c	sub_05549c	schedule_broadcast_pan_update_relay_before_local_handling			0	ok
+application	00055514	FUN_00055514	reset_pending_network_record_fields			0	ok
+application	00055554	sub_055554	clear_pending_network_data_entry		nwkTxDataPendTabEntryClear	0	ok
+application	00055594	sub_055594	initialize_pending_network_records			0	ok
+application	000555b4	sub_0555b4	find_pending_transmission_by_frame			0	ok
+application	00055620	sub_055620	find_packet_waiting_for_route_reply		nwkTxDataPendTabEntryRtDiscFind	0	ok
+application	00055660	sub_055660	allocate_pending_network_data_entry			0	ok
+application	000556ec	sub_0556ec	copy_pending_network_buffer			0	ok
+application	00055798	sub_055798	retain_network_frame_for_transmission			0	ok
+application	00055830	unreferenced_prologue_00055830	age_retained_network_packets			0	ok
+application	000558a8	timer_000558a8	expire_network_permit_join_window			1	ok
+application	000558fc	unreferenced_prologue_000558fc	handle_nwk_nlme_permit_joining_req			0	ok
+application	000559a8	sub_0559a8	resume_data_waiting_for_discovery			0	ok
+application	00055a38	nwkDiscDataPendClear	clear_pending_data_for_route_discovery	nwkDiscDataPendClear		0	ok
+application	00055aa8	nwkRouteDiscTabEntryRst	nwkRouteDiscTabEntryRst	nwkRouteDiscTabEntryRst	nwkRouteDiscTabEntryRst	0	ok
+application	00055acc	sub_055acc	release_route_discovery_entry			0	ok
+application	00055b28	nwkRouteDiscTabInit	nwkRouteDiscTabInit	nwkRouteDiscTabInit		0	ok
+application	00055b48	nwkRouteDiscEntryFind	nwkRouteDiscEntryFind	nwkRouteDiscEntryFind		0	ok
+application	00055b84	nwkRouteDiscEntryDstFind	nwkRouteDiscEntryDstFind	nwkRouteDiscEntryDstFind		0	ok
+application	00055bb8	sub_055bb8	find_local_many_to_one_discovery			0	ok
+application	00055bf0	nwkRouteDiscEntryCreate	allocate_route_discovery_entry	nwkRouteDiscEntryCreate		0	ok
+application	00055c94	nwkRouteReqCmdSend	nwkRouteReqCmdSend	nwkRouteReqCmdSend		0	ok
+application	00055d20	timer_00055d20	retry_forwarded_route_request			1	ok
+application	00055df8	timer_00055df8	retry_cached_route_request			1	ok
+application	00055ed0	nwkRouteReplyCmdSend	nwkRouteReplyCmdSend	nwkRouteReplyCmdSend		0	ok
+application	00055f90	nwkRouteRecordCmdSend	nwkRouteRecordCmdSend	nwkRouteRecordCmdSend		0	ok
+application	00055ff4	nwkRouteDiscCachePacketCopy	cache_route_request_for_retry	nwkRouteDiscCachePacketCopy		0	ok
+application	00056030	sub_056030	build_route_request_from_discovery_record			0	ok
+application	000561a8	timer_000561a8	renew_periodic_many_to_one_discovery			1	ok
+application	00056278	sub_056278	build_network_route_reply		nwkRouteReplySend	0	ok
+application	0005636c	sub_05636c	start_network_route_discovery		nwkRouteDiscStart	0	ok
+application	00056754	unreferenced_prologue_00056754	handle_nwk_nlme_route_discovery_req			0	ok
+application	000567dc	sub_0567dc	check_local_route_discovery_destination			0	ok
+application	00056810	sub_056810	process_incoming_network_route_request			0	ok
+application	00056ba0	sub_056ba0	process_received_route_reply			0	ok
+application	00056dc0	sub_056dc0	originate_network_route_record			0	ok
+application	00056ec8	sub_056ec8	append_or_consume_network_route_record			0	ok
+application	00056f34	nwkTxDataRouteDiscStart	start_discovery_for_pending_data	nwkTxDataRouteDiscStart		0	ok
+application	00056f64	sub_056f64	build_discovery_network_status			0	ok
+application	00057050	candidate_00057050	expire_pending_route_discoveries			0	ok
+application	00057144	nwkRoutingTabEntryClear	nwkRoutingTabEntryClear	nwkRoutingTabEntryClear	nwkRoutingTabEntryClear	0	ok
+application	0005716c	nwkRoutingTabInit	nwkRoutingTabInit	nwkRoutingTabInit		0	ok
+application	00057198	unreferenced_prologue_00057198	nwkRoutingTabRst			0	ok
+application	000571a0	nwkRoutingTabActiveNumGet	nwkRoutingTabActiveNumGet	nwkRoutingTabActiveNumGet		0	ok
+application	000571d8	nwkRoutingTabEntryDstActiveGet	nwkRoutingTabEntryDstActiveGet	nwkRoutingTabEntryDstActiveGet		0	ok
+application	00057228	nwkRoutingTabEntryNextHopActiveGet	nwkRoutingTabEntryNextHopActiveGet	nwkRoutingTabEntryNextHopActiveGet		0	ok
+application	00057278	nwkRoutingTabEntryFind	nwkRoutingTabEntryFind	nwkRoutingTabEntryFind		0	ok
+application	000572e0	nwkRoutingTabEntryDstFind	nwkRoutingTabEntryDstFind	nwkRoutingTabEntryDstFind		0	ok
+application	00057334	sub_057334	allocate_factory_route_entry			0	ok
+application	00057448	nwkRoutingTabGetNextHop	nwkRoutingTabGetNextHop	nwkRoutingTabGetNextHop		0	ok
+application	000574c8	nwkRoutingTabEntryDstDel	nwkRoutingTabEntryDstDel	nwkRoutingTabEntryDstDel		0	ok
+application	00057520	sub_057520	build_network_route_error_status			0	ok
+application	000575fc	sub_0575fc	handle_repeated_unacknowledged_route			0	ok
+application	000576cc	nwkSrcRouteRequiredClear	nwkSrcRouteRequiredClear	nwkSrcRouteRequiredClear		0	ok
+application	0005772c	sub_05772c	select_next_source_route_hop			0	ok
+application	000577d0	FUN_000577d0	validate_local_source_route_relay			0	ok
+application	00057834	nwkRoutingTabPeriodic	nwkRoutingTabPeriodic	nwkRoutingTabPeriodic		0	ok

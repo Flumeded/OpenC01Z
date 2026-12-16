@@ -1,0 +1,879 @@
+diff --git a/tl_zigbee_sdk/apps/common/comm_cfg.h b/tl_zigbee_sdk/apps/common/comm_cfg.h
+index 91150a8..2402b65 100644
+--- a/tl_zigbee_sdk/apps/common/comm_cfg.h
++++ b/tl_zigbee_sdk/apps/common/comm_cfg.h
+@@ -54,7 +54,7 @@
+ 
+ /* APP image address. */
+ #if BOOT_LOADER_MODE
+-#define APP_IMAGE_ADDR                  0x10000
++#define APP_IMAGE_ADDR                  0x08000
+ #else
+ #define APP_IMAGE_ADDR                  0x0000
+ #endif
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h b/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h
+index 659fb63..6423b2b 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h
+@@ -54,7 +54,7 @@ extern "C" {
+ #endif
+ 
+ /* BDB */
+-#define TOUCHLINK_SUPPORT                       1
++#define TOUCHLINK_SUPPORT                       0
+ #define FIND_AND_BIND_SUPPORT                   0
+ 
+ /* Voltage detect module */
+@@ -155,7 +155,7 @@ extern "C" {
+  * Board configuration
+  */
+ #if (BOARD == BOARD_8258_DONGLE)
+-    #include "board_8258_dongle.h"
++    #include "board_c01z.h"
+ #elif (BOARD == BOARD_8258_EVK)
+     #include "board_8258_evk.h"//DEPRECATED
+ #elif (BOARD == BOARD_8258_EVK_V1P2)
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
+index eee3b0e..637496e 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
+@@ -34,6 +34,7 @@
+ #include "ota.h"
+ #include "gp.h"
+ #include "sampleLight.h"
++#include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
+ #include "app_ui.h"
+ //#include "factory_reset.h"
+@@ -167,7 +168,7 @@ void user_app_init(void)
+     zcl_init(sampleLight_zclProcessIncomingMsg);
+ 
+     /* Register endPoint */
+-    af_endpointRegister(SAMPLE_LIGHT_ENDPOINT, (af_simple_descriptor_t *)&sampleLight_simpleDesc, zcl_rx_handler, NULL);
++    af_endpointRegister(SAMPLE_LIGHT_ENDPOINT, (af_simple_descriptor_t *)&sampleLight_simpleDesc, zcl_rx_handler, c01z_diag_confirm);
+ #if AF_TEST_ENABLE
+     /* A sample of AF data handler. */
+     af_endpointRegister(SAMPLE_TEST_ENDPOINT, (af_simple_descriptor_t *)&sampleTestDesc, afTest_rx_handler, afTest_dataSendConfirm);
+@@ -226,9 +227,6 @@ void sampleLightAttrsChk(void)
+ 
+ void app_task(void)
+ {
+-    app_key_handler();
+-    localPermitJoinState();
+-
+     if (BDB_STATE_GET() == BDB_STATE_IDLE) {
+         //factoryRst_handler();
+ 
+@@ -245,7 +243,6 @@ static void sampleLightSysException(void)
+ #if 1
+     SYSTEM_RESET();
+ #else
+-    led_on(LED_POWER);
+     while(1);
+ #endif
+ }
+@@ -266,9 +263,6 @@ void user_init(bool isRetention)
+     /* Register except handler for test */
+     sys_exceptHandlerRegister(sampleLightSysException);
+ 
+-    /* Initialize LEDs*/
+-    led_init();
+-
+     light_init();
+ 
+     //factoryRst_init(zb_factoryReset);
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c
+index efec6e3..9d54a27 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c
+@@ -30,14 +30,14 @@
+ #include "tl_common.h"
+ #include "zcl_include.h"
+ #include "sampleLight.h"
++#include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
+ #include <math.h>
+ 
+ /**********************************************************************
+  * LOCAL CONSTANTS
+  */
+-#define PWM_FREQUENCY           1000//1KHz
+-#define PMW_MAX_TICK            (PWM_CLOCK_SOURCE / PWM_FREQUENCY)
++#define PMW_MAX_TICK            C01Z_PWM_PERIOD
+ 
+ #define clamp(a, min, max)      ((a) < (min) ? (min) : ((a) > (max) ? (max) : (a)))
+ 
+@@ -101,6 +101,7 @@ void pwmSet(u8 chn, u8 level)
+ {
+     u32 cmp_tick = ((u32)level * PMW_MAX_TICK) / ZCL_LEVEL_ATTR_MAX_LEVEL;
+     drv_pwm_cfg(chn, (u16)cmp_tick, PMW_MAX_TICK);
++    c01z_diag_pwm();
+ }
+ #endif
+ 
+@@ -132,8 +133,10 @@ void light_init(void)
+     pwmSet(WARM_LIGHT_PWM_CHANNEL, 0);
+     pwmSet(COOL_LIGHT_PWM_CHANNEL, 0);
+ #elif ZCL_LEVEL_CTRL_SUPPORT
+-    COOL_LIGHT_PWM_SET();
++    pwm_set_clk(CLOCK_SYS_CLOCK_HZ, C01Z_PWM_CLOCK_HZ);
++    drv_pwm_stop(COOL_LIGHT_PWM_CHANNEL);
+     pwmSet(COOL_LIGHT_PWM_CHANNEL, 0);
++    COOL_LIGHT_PWM_SET();
+ #else
+     drv_gpio_write(COOL_LIGHT_GPIO, 0);
+ #endif
+@@ -506,6 +509,7 @@ static void hwLight_onOffUpdate(bool onOff)
+         drv_pwm_start(COOL_LIGHT_PWM_CHANNEL);
+ #elif ZCL_LEVEL_CTRL_SUPPORT
+         drv_pwm_start(COOL_LIGHT_PWM_CHANNEL);
++        c01z_diag_pwm();
+ #else
+         drv_gpio_write(COOL_LIGHT_GPIO, 1);
+ #endif
+@@ -519,6 +523,7 @@ static void hwLight_onOffUpdate(bool onOff)
+         drv_pwm_stop(COOL_LIGHT_PWM_CHANNEL);
+ #elif ZCL_LEVEL_CTRL_SUPPORT
+         drv_pwm_stop(COOL_LIGHT_PWM_CHANNEL);
++        c01z_diag_pwm();
+ #else
+         drv_gpio_write(COOL_LIGHT_GPIO, 0);
+ #endif
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightEpCfg.c b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightEpCfg.c
+index 5e1581b..4c43a34 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightEpCfg.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightEpCfg.c
+@@ -30,6 +30,7 @@
+ #include "tl_common.h"
+ #include "zcl_include.h"
+ #include "sampleLight.h"
++#include "c01z_diag.h"
+ 
+ /**********************************************************************
+  * LOCAL CONSTANTS
+@@ -92,6 +93,7 @@
+  *  @brief Definition for Incoming cluster / Sever Cluster
+  */
+ const u16 sampleLight_inClusterList[] = {
++    C01Z_DIAG_CLUSTER,
+     ZCL_CLUSTER_GEN_BASIC,
+     ZCL_CLUSTER_GEN_IDENTIFY,
+ #ifdef ZCL_GROUP
+@@ -206,7 +208,7 @@ zcl_basicAttr_t g_zcl_basicAttrs = {
+     .zclVersion   = 0x03,
+     .appVersion   = 0x00,
+     .stackVersion = 0x02,
+-    .hwVersion    = 0x00,
++    .hwVersion    = C01Z_HARDWARE_VERSION,
+     .manuName     = ZCL_BASIC_MFG_NAME,
+     .modelId      = ZCL_BASIC_MODEL_ID,
+     .powerSource  = POWER_SOURCE_MAINS_1_PHASE,
+@@ -289,7 +291,7 @@ zcl_onOffAttr_t g_zcl_onOffAttrs = {
+     .globalSceneControl = 1,
+     .onTime             = 0x0000,
+     .offWaitTime        = 0x0000,
+-    .startUpOnOff       = ZCL_START_UP_ONOFF_SET_ONOFF_TO_ON,
++    .startUpOnOff       = ZCL_START_UP_ONOFF_SET_ONOFF_TO_OFF,
+ };
+ 
+ const zclAttrInfo_t onOff_attrTbl[] = {
+@@ -411,6 +413,7 @@ const zclAttrInfo_t zbd_attrTbl[] = {
+  *  @brief Definition for simple light ZCL specific cluster
+  */
+ const zcl_specClusterInfo_t g_sampleLightClusterList[] = {
++    {C01Z_DIAG_CLUSTER, MANUFACTURER_CODE_NONE, C01Z_DIAG_ATTR_COUNT, c01z_diag_attrs, c01z_diag_register, NULL},
+     {ZCL_CLUSTER_GEN_BASIC,              MANUFACTURER_CODE_NONE, ZCL_BASIC_ATTR_NUM,    basic_attrTbl,          zcl_basic_register, sampleLight_basicCb},
+     {ZCL_CLUSTER_GEN_IDENTIFY,           MANUFACTURER_CODE_NONE, ZCL_IDENTIFY_ATTR_NUM, identify_attrTbl,       zcl_identify_register, sampleLight_identifyCb},
+ #ifdef ZCL_GROUP
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h b/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
+index 5244b3a..4b30d13 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
+@@ -59,12 +59,8 @@
+  * Refer to ZCL OTA specification for details.
+  */
+ #define MANUFACTURER_CODE               MANUFACTURER_CODE_TELINK//Telink ID
+-#if BLE_CONCURRENT_MODE
+-#define IMAGE_TYPE                      ((CHIP_TYPE << 8) | IMAGE_TYPE_LIGHT_EXT)
+-#else
+-#define	IMAGE_TYPE                      ((CHIP_TYPE << 8) | IMAGE_TYPE_LIGHT)
+-#endif
+-#define	FILE_VERSION                    ((APP_RELEASE << 24) | (APP_BUILD << 16) | (STACK_RELEASE << 8) | STACK_BUILD)
++#define IMAGE_TYPE                      0xD3A3
++#define FILE_VERSION                    0x00000068
+ 
+ /* Pre-compiled link configuration. */
+ #define IS_BOOT_LOADER_IMAGE            0
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c b/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
+index 09b3ce3..9beca2a 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
+@@ -33,6 +33,7 @@
+ #include "bdb.h"
+ #include "ota.h"
+ #include "sampleLight.h"
++#include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
+ 
+ /**********************************************************************
+@@ -219,8 +220,6 @@ void zbdemo_bdbCommissioningCb(u8 status, void *arg)
+     case BDB_COMMISSION_STA_SUCCESS:
+         heartInterval = 1000;
+ 
+-        light_blink_start(2, 200, 200);
+-
+ #ifdef ZCL_OTA
+         ota_queryStart(OTA_PERIODIC_QUERY_INTERVAL);
+ #endif
+@@ -308,9 +307,6 @@ s32 sampleLight_softReset(void *arg)
+ void sampleLight_leaveCnfHandler(nlme_leave_cnf_t *pLeaveCnf)
+ {
+     if (pLeaveCnf->status == SUCCESS) {
+-        light_blink_start(3, 200, 200);
+-
+-        //waiting blink over
+         TL_ZB_TIMER_SCHEDULE(sampleLight_softReset, NULL, 2 * 1000);
+     }
+ }
+@@ -345,26 +341,8 @@ bool sampleLight_panidConflictIndicateHandler(u16 newPanId)
+  */
+ void sampleLight_nwkStatusIndHandler(zdo_nwk_status_ind_t *pNwkStatusInd)
+ {
+-    printf("nwkStatusIndHandler: addr = %x, status = %x\n", pNwkStatusInd->shortAddr, pNwkStatusInd->status);
+-
+-    if (pNwkStatusInd->status == NWK_COMMAND_STATUS_BAD_FRAME_COUNTER) {
+-        tl_zb_normal_neighbor_entry_t *nbe = nwk_neTblGetByShortAddr(pNwkStatusInd->shortAddr);
+-        if (nbe) {
+-            printf("curFC = %d, rcvFC = %d, failCnt = %d\n", nbe->incomingFrameCnt, nbe->receivedFrameCnt, nbe->frameCounterFailCnt);
+-
+-            /*
+-             * When the network does not support the network key update feature,
+-             * this is a barbaric method to solve the decryption failure problem
+-             * caused by Frame Counter overflow, but it may also brings
+-             * the hidden danger of being attacked.
+-             */
+-#if 1
+-            if ((nbe->frameCounterFailCnt >= 10) && (nbe->receivedFrameCnt < nbe->incomingFrameCnt)) {
+-                nbe->incomingFrameCnt = 0;
+-            }
+-#endif
+-        }
+-    } else if (pNwkStatusInd->status == NWK_COMMAND_STATUS_BAD_KEY_SEQUENCE_NUMBER) {
++    c01z_diag_network(pNwkStatusInd->status);
++    if (pNwkStatusInd->status == NWK_COMMAND_STATUS_BAD_KEY_SEQUENCE_NUMBER) {
+         if (!ss_securityModeIsDistributed()) {
+             zb_rejoinSecModeSet(REJOIN_INSECURITY);
+         } else {
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c
+index 198fe32..a6c71a8 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c
+@@ -31,6 +31,7 @@
+ #include "zb_api.h"
+ #include "zcl_include.h"
+ #include "sampleLight.h"
++#include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
+ 
+ #ifdef ZCL_LEVEL_CTRL
+@@ -349,6 +350,7 @@ static void sampleLight_stopProcess(u8 cmdId, stop_t *cmd)
+ status_t sampleLight_levelCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload)
+ {
+     if (pAddrInfo->dstEp == SAMPLE_LIGHT_ENDPOINT) {
++        c01z_diag_command(ZCL_CLUSTER_GEN_LEVEL_CONTROL, cmdId, pAddrInfo->seqNum);
+         switch (cmdId) {
+         case ZCL_CMD_LEVEL_MOVE_TO_LEVEL:
+         case ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF:
+diff --git a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
+index 2550f7a..14b0d0b 100644
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
+@@ -31,6 +31,7 @@
+ #include "zb_api.h"
+ #include "zcl_include.h"
+ #include "sampleLight.h"
++#include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
+ 
+ /**********************************************************************
+@@ -244,6 +245,7 @@ static void sampleLight_onoff_onWithRecallGlobalSceneProcess(void)
+ status_t sampleLight_onOffCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload)
+ {
+     if (pAddrInfo->dstEp == SAMPLE_LIGHT_ENDPOINT) {
++        c01z_diag_command(ZCL_CLUSTER_GEN_ON_OFF, cmdId, pAddrInfo->seqNum);
+         switch (cmdId) {
+         case ZCL_CMD_ONOFF_ON:
+         case ZCL_CMD_ONOFF_OFF:
+diff --git a/tl_zigbee_sdk/proj/drivers/drv_flash.c b/tl_zigbee_sdk/proj/drivers/drv_flash.c
+index 96cf92c..f816616 100644
+--- a/tl_zigbee_sdk/proj/drivers/drv_flash.c
++++ b/tl_zigbee_sdk/proj/drivers/drv_flash.c
+@@ -50,8 +50,8 @@ const drv_flash_opt_t c_flashOptList[] = {
+     {0x0113325E, flash_unlock_mid0113325e, flash_lock_mid0113325e, FLASH_LOCK_LOW_256K_MID0113325E},
+     //1M
+     {0x14325e, flash_unlock_mid14325e, flash_lock_mid14325e, FLASH_LOCK_LOW_896K_MID14325E},
+-    {0x1460c8, flash_unlock_mid1460c8, flash_lock_mid1460c8, FLASH_LOCK_LOW_896K_MID1460C8},
+-    {0x11460c8, flash_unlock_mid011460c8, flash_lock_mid011460c8, FLASH_LOCK_LOW_896K_MID011460C8},
++    {0x1460c8, flash_unlock_mid1460c8, flash_lock_mid1460c8, FLASH_LOCK_LOW_768K_MID1460C8},
++    {0x11460c8, flash_unlock_mid011460c8, flash_lock_mid011460c8, FLASH_LOCK_LOW_768K_MID011460C8},
+     {0x0114325E, flash_unlock_mid0114325e, flash_lock_mid0114325e, FLASH_LOCK_LOW_896K_CMP1_MID0114325E}
+ #elif defined(MCU_CORE_8278)
+     //128K
+diff --git a/tl_zigbee_sdk/proj/drivers/drv_nv_cfg.h b/tl_zigbee_sdk/proj/drivers/drv_nv_cfg.h
+index 21cb238..d30cac7 100644
+--- a/tl_zigbee_sdk/proj/drivers/drv_nv_cfg.h
++++ b/tl_zigbee_sdk/proj/drivers/drv_nv_cfg.h
+@@ -200,7 +200,7 @@ extern u32 g_u32CfgFlashAddr;
+ //1M Flash: 0xFE000  - 0x2000 = 0xFC000
+ //2M Flash: 0x1FE000 - 0x2000 = 0x1FC000
+ //4M Flash: 0x3FE000 - 0x2000 = 0x3FC000
+-#define CFG_FACTORY_RST_CNT             (FACTORY_CFG_BASE_ADD - 0x2000)
++#define CFG_FACTORY_RST_CNT             0xD6000 /* C01Z development NV reset marker */
+ 
+ /************************************************************************
+  * Flash address of NV module.
+@@ -208,7 +208,7 @@ extern u32 g_u32CfgFlashAddr;
+ //1M Flash: 0xFE000  - 0x18000 = 0xE6000
+ //2M Flash: 0x1FE000 - 0x18000 = 0x1E6000
+ //4M Flash: 0x3FE000 - 0x18000 = 0x3E6000
+-#define NV_BASE_ADDRESS_ZB              (FACTORY_CFG_BASE_ADD - 0x18000)
++#define NV_BASE_ADDRESS_ZB              0xC0000 /* C01Z development NV, separate from OEM NV */
+ //1M Flash: 0xFE000  - 0x1A000 = 0xE4000
+ //2M Flash: 0x1FE000 - 0x1A000 = 0x1E4000
+ //4M Flash: 0x3FE000 - 0x1A000 = 0x3E4000
+@@ -233,12 +233,7 @@ extern u32 g_u32CfgFlashAddr;
+ //4M Flash: max size = 0x100000 - 0x80000 = 512K
+ #define FLASH_OTA_IMAGE_MAX_SIZE        (FLASH_ADDR_OTA_IMAGE_END - FLASH_ADDR_OF_OTA_IMAGE)
+ #else
+-//1M Flash: max size = (0xE4000  - 0x10000) / 2 = 424k
+-//2M Flash: max size = (0x100000 - 0x10000) / 2 = 480k
+-//4M Flash: max size = (0x100000 - 0x10000) / 2 = 480k
+-#define FLASH_OTA_IMAGE_MAX_SIZE        ((FLASH_ADDR_OTA_IMAGE_END - FLASH_ADDR_OF_APP_FW) / 2)
+-//1M Flash: ota addr = 0x10000 + 424k = 0x7A000
+-//2M Flash: ota addr = 0x10000 + 480k = 0x88000
+-//4M Flash: ota addr = 0x10000 + 480k = 0x88000
+-#define FLASH_ADDR_OF_OTA_IMAGE         (FLASH_ADDR_OF_APP_FW + FLASH_OTA_IMAGE_MAX_SIZE)
++// C01Z uses the source-address record consumed by its original bootloader.
++#define FLASH_ADDR_OF_OTA_IMAGE         0x60000u
++#define FLASH_OTA_IMAGE_MAX_SIZE        0x54000u
+ #endif
+diff --git a/tl_zigbee_sdk/stack/zigbee/ota/ota.c b/tl_zigbee_sdk/stack/zigbee/ota/ota.c
+index 4a2f5d3..2100758 100644
+--- a/tl_zigbee_sdk/stack/zigbee/ota/ota.c
++++ b/tl_zigbee_sdk/stack/zigbee/ota/ota.c
+@@ -25,6 +25,10 @@
+ #include "../common/includes/zb_common.h"
+ #include "../zcl/zcl_include.h"
+ #include "ota.h"
++#include "c01z_ota.h"
++#if FLASH_ADDR_OF_OTA_IMAGE != C01Z_OTA_STAGE || FLASH_OTA_IMAGE_MAX_SIZE != C01Z_APP_CAPACITY
++#error C01Z OTA layout mismatch
++#endif
+ 
+ #ifdef ZCL_OTA
+ /**********************************************************************
+@@ -166,7 +170,7 @@ bool ota_newImageValid(u32 new_image_addr)
+     flash_read(new_image_addr, 256, (u8 *)buf);
+     u32 fw_size = *(u32 *)(buf + 0x18);
+ 
+-    if (fw_size <= FLASH_OTA_IMAGE_MAX_SIZE) {
++    if (fw_size >= 36 && fw_size <= FLASH_OTA_IMAGE_MAX_SIZE) {
+         s32 totalLen = fw_size - 4;
+         u32 wLen = 0;
+         u32 sAddr = new_image_addr;
+@@ -205,51 +209,12 @@ bool ota_newImageValid(u32 new_image_addr)
+ 
+ void ota_mcuReboot(void)
+ {
+-    u8 flashInfo = TL_IMAGE_START_FLAG;
+-    u32 newAddr = FLASH_ADDR_OF_OTA_IMAGE;
+-    bool reboot = 0;
+-
+-#if (BOOT_LOADER_MODE)
+-    if (!ota_newImageValid(newAddr)) {
+-        return;
+-    }
+-
+-#if FLASH_PROTECT_ENABLE
+-    flash_unlock();
+-#endif
+-
+-    if (flash_writeWithCheck((newAddr + FLASH_TLNK_FLAG_OFFSET), 1, &flashInfo) == TRUE) {
+-        reboot = 1;
+-    }
+-#else
+-    u32 baseAddr = 0;
+-
+-    if (mcuBootAddr) {
+-        baseAddr = FLASH_ADDR_OF_OTA_IMAGE;
+-        newAddr = 0;
+-    }
+-    if (!ota_newImageValid(newAddr)) {
+-        return;
+-    }
+-
+-#if FLASH_PROTECT_ENABLE
+-    flash_unlock();
+-#endif
+-
+-    if (flash_writeWithCheck((newAddr + FLASH_TLNK_FLAG_OFFSET), 1, &flashInfo) == TRUE) {
+-        flashInfo = 0;
+-        flash_write((baseAddr + FLASH_TLNK_FLAG_OFFSET), 1, &flashInfo);//disable boot-up flag
+-
+-        reboot = 1;
+-    }
+-#endif
+-
+-#if FLASH_PROTECT_ENABLE
+-    flash_lock();
+-#endif
+-
+-    if (reboot) {
++    if (g_otaCtx.downloadImageSize >= C01Z_OTA_OVERHEAD &&
++        c01z_ota_prepare(zcl_attr_downloadFileVer, g_otaCtx.downloadImageSize - C01Z_OTA_OVERHEAD)) {
+         SYSTEM_RESET();
++    } else {
++        otaClientInfo.clientOtaFlg = OTA_FLAG_INIT_DONE;
++        ota_queryStart(OTA_PERIODIC_QUERY_INTERVAL);
+     }
+ }
+ 
+@@ -353,7 +318,7 @@ void ota_init(ota_type_e type, af_simple_descriptor_t *simpleDesc, ota_preamble_
+ 
+         otaClientInfo.clientOtaFlg = OTA_FLAG_INIT_DONE;
+         otaClientInfo.crcValue = 0xffffffff;
+-        ota_clientInfoRecover();
++        /* Restart incomplete transfers from the header after power loss. */
+     }
+ }
+ 
+@@ -619,33 +584,17 @@ void ota_upgradeComplete(u8 status)
+     flash_lock();
+ #endif
+ 
+-    if (status == ZCL_STA_SUCCESS) {
+-        nv_resetModule(NV_MODULE_OTA);
+-        if (otaCb) {
+-            otaCb->processMsgCbFunc(OTA_EVT_COMPLETE, status);
+-        }
+-    } else {
+-        /*
+-         * if the image is invalid, all the information shall be reset,
+-         * so that the OTA will restart from address of 0
+-         *
+-         */
+-        if (status == ZCL_STA_INVALID_IMAGE) {
+-            nv_resetModule(NV_MODULE_OTA);
+-
+-            memset((u8 *)&otaClientInfo, 0, sizeof(otaClientInfo));
+-            otaClientInfo.clientOtaFlg = OTA_FLAG_INIT_DONE;
+-            otaClientInfo.crcValue = 0xffffffff;
+-
+-            zcl_attr_imageTypeID = 0xffff;
+-            zcl_attr_fileOffset = 0xffffffff;
+-            zcl_attr_downloadFileVer = 0xffffffff;
+-        }
+-
+-        if (otaCb) {
+-            otaCb->processMsgCbFunc(OTA_EVT_COMPLETE, status);
+-        }
++    if (status != ZCL_STA_SUCCESS) {
++        memset(&otaClientInfo, 0, sizeof(otaClientInfo));
++        otaClientInfo.clientOtaFlg = OTA_FLAG_INIT_DONE;
++        otaClientInfo.crcValue = 0xffffffff;
++        zcl_attr_imageTypeID = 0xffff;
++        zcl_attr_fileOffset = 0xffffffff;
++        zcl_attr_downloadFileVer = 0xffffffff;
+     }
++
++    if (otaCb)
++        otaCb->processMsgCbFunc(OTA_EVT_COMPLETE, status);
+ }
+ 
+ static void ota_imageBlockRspTimeout(void *arg)
+@@ -827,7 +776,7 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+     for (u8 i = 0; i < len; i++) {
+         switch (otaClientInfo.clientOtaFlg) {
+         case OTA_FLAG_IMAGE_MAGIC_0:
+-            if (pData[i] != otaHdrMagic[i] || !pOtaUpdateInfo) {
++            if (pData[i] != otaHdrMagic[zcl_attr_fileOffset] || !pOtaUpdateInfo) {
+                 return ZCL_STA_INVALID_IMAGE;
+             } else {
+                 pOtaUpdateInfo->hdrInfo.otaUpgradeFileID = pData[i];
+@@ -835,7 +784,7 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+             otaClientInfo.clientOtaFlg = OTA_FLAG_IMAGE_MAGIC_1;
+             break;
+         case OTA_FLAG_IMAGE_MAGIC_1:
+-            if (pData[i] != otaHdrMagic[i]|| !pOtaUpdateInfo) {
++            if (pData[i] != otaHdrMagic[zcl_attr_fileOffset]|| !pOtaUpdateInfo) {
+                 return ZCL_STA_INVALID_IMAGE;
+             } else {
+                 pOtaUpdateInfo->hdrInfo.otaUpgradeFileID |= ((u32)pData[i] << 8) & 0xff00;
+@@ -843,7 +792,7 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+             otaClientInfo.clientOtaFlg = OTA_FLAG_IMAGE_MAGIC_2;
+             break;
+         case OTA_FLAG_IMAGE_MAGIC_2:
+-            if (pData[i] != otaHdrMagic[i]|| !pOtaUpdateInfo) {
++            if (pData[i] != otaHdrMagic[zcl_attr_fileOffset]|| !pOtaUpdateInfo) {
+                 return ZCL_STA_INVALID_IMAGE;
+             } else {
+                 pOtaUpdateInfo->hdrInfo.otaUpgradeFileID |= ((u32)pData[i] << 16) & 0xff0000;
+@@ -851,7 +800,7 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+             otaClientInfo.clientOtaFlg = OTA_FLAG_IMAGE_MAGIC_3;
+             break;
+         case OTA_FLAG_IMAGE_MAGIC_3:
+-            if (pData[i] != otaHdrMagic[i]) {
++            if (pData[i] != otaHdrMagic[zcl_attr_fileOffset]) {
+                 return ZCL_STA_INVALID_IMAGE;
+             } else {
+                 if (!pOtaUpdateInfo) {
+@@ -991,16 +940,12 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+             }
+             memcpy((u8 *)&(pOtaUpdateInfo->hdrInfo) + zcl_attr_fileOffset, &pData[i], 1);
+             if (zcl_attr_fileOffset == pOtaUpdateInfo->hdrInfo.otaHdrLen - 1) {
+-                //TODO: save ota header to flash
+-
+-                ZB_IEEE_ADDR_COPY(pOtaUpdateInfo->otaServerAddrInfo.extAddr, zcl_attr_upgradeServerID);
+-                pOtaUpdateInfo->otaServerAddrInfo.profileId = g_otaCtx.otaServerEpInfo.profileId;
+-                pOtaUpdateInfo->otaServerAddrInfo.endpoint = g_otaCtx.otaServerEpInfo.dstEp;
+-                pOtaUpdateInfo->otaServerAddrInfo.txOptions = g_otaCtx.otaServerEpInfo.txOptions;
+-
+-                if (nv_flashWriteNew(1, NV_MODULE_OTA, NV_ITEM_OTA_HDR_SERVERINFO, sizeof(ota_updateInfo_t), (u8 *)pOtaUpdateInfo) != NV_SUCC) {
++                addrExt_t ieee;
++                zb_getLocalExtAddr(ieee);
++                if (!c01z_ota_header_ok((u8 *)&pOtaUpdateInfo->hdrInfo, ieee,
++                                        zcl_attr_downloadFileVer, g_otaCtx.downloadImageSize))
+                     return ZCL_STA_INVALID_IMAGE;
+-                }
++
+                 ev_buf_free((u8 *)pOtaUpdateInfo);
+                 pOtaUpdateInfo = NULL;
+ 
+@@ -1030,21 +975,16 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+             break;
+         case OTA_FLAG_IMAGE_ELEM_LEN4:
+             otaClientInfo.otaElementLen |= ((u32)pData[i] << 24) & 0xff000000;
+-            otaClientInfo.clientOtaFlg = (otaClientInfo.otaElementTag == OTA_UPGRADE_IMAGE_AES_TAG_ID) ? OTA_FLAG_IMAGE_ELEM_INFO1
+-                                                                                                       : OTA_FLAG_IMAGE_ELEMENT;
+-
+-            //make sure the length of element is not bigger than the image
+-            if ((otaClientInfo.otaElementLen > (g_otaCtx.downloadImageSize - zcl_attr_fileOffset)) ||
+-                (otaClientInfo.otaElementLen == 0)) {
++            if (otaClientInfo.otaElementTag != OTA_UPGRADE_IMAGE_TAG_ID || g_otaEncryptionNeeded ||
++                zcl_attr_fileOffset + 1 != C01Z_OTA_OVERHEAD ||
++                otaClientInfo.otaElementLen != g_otaCtx.downloadImageSize - C01Z_OTA_OVERHEAD ||
++                otaClientInfo.otaElementLen < 36 || otaClientInfo.otaElementLen > C01Z_APP_CAPACITY)
+                 return ZCL_STA_INVALID_IMAGE;
+-            }
+-            break;
+-        case OTA_FLAG_IMAGE_ELEM_INFO1:
+-            otaClientInfo.otaElementInfo1 = pData[i];
+-            otaClientInfo.clientOtaFlg = OTA_FLAG_IMAGE_ELEM_INFO2;
+-            break;
+-        case OTA_FLAG_IMAGE_ELEM_INFO2:
+-            otaClientInfo.otaElementInfo2 = pData[i];
++
++            // Only erase the disposable slot after checking the complete targeted header.
++            flash_unlock();
++            for (u32 pos = 0; pos < otaClientInfo.otaElementLen; pos += FLASH_SECTOR_SIZE)
++                flash_erase(C01Z_OTA_STAGE + pos);
+             otaClientInfo.clientOtaFlg = OTA_FLAG_IMAGE_ELEMENT;
+             break;
+         case OTA_FLAG_IMAGE_ELEMENT:
+@@ -1053,67 +993,15 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+                 return ZCL_STA_INVALID_IMAGE;
+             }
+ 
+-            if ((otaClientInfo.otaElementTag == OTA_UPGRADE_IMAGE_TAG_ID) ||
+-                (otaClientInfo.otaElementTag == OTA_UPGRADE_IMAGE_AES_TAG_ID)) {
+-                //if g_otaEncryptionNeeded is set, it will reject the un-encrypted ota image data.
+-                if ((otaClientInfo.otaElementTag == OTA_UPGRADE_IMAGE_TAG_ID) &&
+-                    g_otaEncryptionNeeded) {
++            {
++                u8 copyLen = len - i;
++                if (copyLen > OTA_BACKUP_DATA_SIZE ||
++                    copyLen > otaClientInfo.otaElementLen - otaClientInfo.otaElementPos)
+                     return ZCL_STA_INVALID_IMAGE;
+-                }
+-
+-                u8 dataSize = len - i;
+-                u8 copyLen = dataSize;
+-                u8 pldLen = dataSize;
+-
+-                u8 recvd_len = 0;
+-                u8 des_oft = 0;
+-                bool last_pkt = FALSE;
+-
+-                if (otaClientInfo.otaElementLen - (otaClientInfo.otaElementPos + g_ota_backup_data.len) <= dataSize) {
+-                    //the last packet
+-                    copyLen = otaClientInfo.otaElementLen - (otaClientInfo.otaElementPos  + g_ota_backup_data.len);
+-                    pldLen = copyLen;
+-                    last_pkt = TRUE;
+-                }
+-
+-                if (g_ota_backup_data.len) {
+-                    memcpy(g_ota_backup_data.des, g_ota_backup_data.pld, g_ota_backup_data.len);
+-                    des_oft += g_ota_backup_data.len;
+-                }
+-
+-                recvd_len = pldLen + g_ota_backup_data.len;
+-                if (recvd_len > OTA_BACKUP_DATA_SIZE) {
+-                	return ZCL_STA_INVALID_IMAGE;
+-                }
+-
+-                if (last_pkt) {
+-                    // the last packet
+-                    g_ota_backup_data.len = 0;
+-                    memcpy(&g_ota_backup_data.des[des_oft], &pData[i], copyLen);
+-                    copyLen = recvd_len;
+-                } else {
+-                    g_ota_backup_data.len = (recvd_len & 0x0f);
+-                    //copy the left data to backup buffer
+-                    memcpy(g_ota_backup_data.pld, &pData[i + pldLen - g_ota_backup_data.len], g_ota_backup_data.len);
+-
+-                    copyLen = recvd_len - g_ota_backup_data.len;
+-                    memcpy(&g_ota_backup_data.des[des_oft], &pData[i], copyLen - des_oft);
+-                }
+-
+-                if (otaClientInfo.otaElementTag == OTA_UPGRADE_IMAGE_AES_TAG_ID) {
+-                    u8 tmpBuf[16];
+-
+-                    for (u8 j = 0; j < copyLen; j += 16) {
+-                        memset(tmpBuf, 0xff, 16);
+-                        //memcpy(tmpBuf, &pData[i + j], 16);
+-                        //drv_aes_decrypt((u8 *)otaAesKey, tmpBuf, &pData[i + j]);
+-                        memcpy(tmpBuf, &g_ota_backup_data.des[j], 16);
+-                        drv_aes_decrypt((u8 *)otaAesKey, tmpBuf, &g_ota_backup_data.des[j]);
+-                    }
+-                }
++                memcpy(g_ota_backup_data.des, pData + i, copyLen);
+ 
+                 //Calculate CRC value
+-                u32 dataEndPos = otaClientInfo.otaElementLen - otaClientInfo.otaElementInfo2;
++                u32 dataEndPos = otaClientInfo.otaElementLen;
+                 u8 crcLen = 0;
+                 if (dataEndPos - otaClientInfo.otaElementPos <= 4) {
+                     crcLen = 0;
+@@ -1132,13 +1020,13 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+                     }
+                     g_ota_backup_data.des[(FLASH_TLNK_FLAG_OFFSET - otaClientInfo.otaElementPos)] = 0xff;
+                 }
+-                u32 baseAddr = (mcuBootAddr) ? 0 : FLASH_ADDR_OF_OTA_IMAGE;
++                u32 baseAddr = C01Z_OTA_STAGE;
+                 if (flash_writeWithCheck(baseAddr + otaClientInfo.otaElementPos, copyLen, &g_ota_backup_data.des[0]) != TRUE) {
+                     return ZCL_STA_INVALID_IMAGE;
+                 }
+ 
+                 otaClientInfo.otaElementPos += copyLen;
+-                zcl_attr_fileOffset += pldLen;//copyLen;
++                zcl_attr_fileOffset += copyLen;
+ 
+                 otaClientInfo.offset = zcl_attr_fileOffset;
+ 
+@@ -1160,16 +1048,9 @@ u8 ota_imageDataProcess(u8 len, u8 *pData)
+                     otaClientInfo.clientOtaFlg = OTA_FLAG_IMAGE_ELEM_TAG1;
+                 }
+ 
+-                if (pldLen == dataSize) {
+-                    i = len - 1;
+-                } else {
+-                    i += pldLen - 1;
+-                }
++                i = len - 1;
+                 zcl_attr_fileOffset--;
+-            } else {
+-                return ZCL_STA_INVALID_IMAGE;
+             }
+-
+             break;
+         default:
+             break;
+@@ -1195,7 +1076,8 @@ void ota_queryNextImageReq(u8 dstEp, u16 dstAddr, u16 profileId)
+ {
+     ota_queryNextImageReq_t req;
+     memset((u8 *)&req, 0, sizeof(req));
+-    req.fc = 0;
++    req.fc = IMAGE_FC_BITMASK_HARDWARE_VERSION_PRESENT;
++    req.hdrwareVer = C01Z_HARDWARE_VERSION;
+     req.manuCode = g_otaCtx.pOtaPreamble->manufacturerCode;
+     req.imageType = g_otaCtx.pOtaPreamble->imageType;
+     req.curFileVer = zcl_attr_currFileVer;
+@@ -1466,7 +1348,8 @@ static status_t ota_queryNextImageRspHandler(zclIncomingAddrInfo_t *pAddrInfo, o
+             return ZCL_STA_SUCCESS;
+         }
+ 
+-        if (pQueryNextImageRsp->imageSize > FLASH_OTA_IMAGE_MAX_SIZE) {
++        if (pQueryNextImageRsp->imageSize < C01Z_OTA_OVERHEAD + 36 ||
++            pQueryNextImageRsp->imageSize > C01Z_OTA_OVERHEAD + C01Z_APP_CAPACITY) {
+             return ZCL_STA_INSUFFICIENT_SPACE;
+         }
+ 
+@@ -1475,45 +1358,12 @@ static status_t ota_queryNextImageRspHandler(zclIncomingAddrInfo_t *pAddrInfo, o
+         //stop server query start timer
+         ev_unon_timer(&otaTimer);
+ 
+-#if FLASH_PROTECT_ENABLE
+-        flash_unlock();
+-#endif
+-
+-        if (g_otaCtx.downloadImageSize == pQueryNextImageRsp->imageSize &&
+-            zcl_attr_imageTypeID == pQueryNextImageRsp->imageType &&
+-            zcl_attr_downloadFileVer == pQueryNextImageRsp->fileVer &&
+-            zcl_attr_fileOffset > 4096) {
+-            /* OTA from offset xxxx */
+-
+-            if (otaClientInfo.offset == g_otaCtx.downloadImageSize) {
+-                /* the whole image already has been received, shall validate the image */
+-                if (otaClientInfo.otaElementPos == otaClientInfo.otaElementLen) {
+-                    /* validate the CRC */
+-                    u32 baseAddr = (mcuBootAddr) ? 0 : FLASH_ADDR_OF_OTA_IMAGE;
+-                    u16 crcFirmware = 0;
+-                    flash_read(baseAddr + 6, 2, (u8 *)&crcFirmware);
+-                    if (((crcFirmware & 0xff) == 0x5D) && ((crcFirmware >> 8) & 0xff) == 0x02) {
+-                        u32 crcReceived;
+-                        flash_read(baseAddr + otaClientInfo.otaElementLen - otaClientInfo.otaElementInfo2 - 4, 4, (u8 *)&crcReceived);
+-
+-                        /* if CRC is correct, exit and reboot directly, or restart OTA from 0 */
+-                        if (crcReceived == otaClientInfo.crcValue) {
+-                            ota_upgradeComplete(ZCL_STA_SUCCESS);
+-
+-                            return ZCL_STA_SUCCESS;
+-                        }
+-                    }
+-                }
+-            } else {
+-                /* start OTA from the offset of zcl_attr_file Offset */
+-                ota_sendImageBlockReq(NULL);
+-                if (otaCb) {
+-                    otaCb->processMsgCbFunc(OTA_EVT_START, pQueryNextImageRsp->st);
+-                }
+-                return ZCL_STA_SUCCESS;
+-            }
++        memset(&otaClientInfo, 0, sizeof(otaClientInfo));
++        otaClientInfo.clientOtaFlg = OTA_FLAG_INIT_DONE;
++        if (pOtaUpdateInfo) {
++            ev_buf_free((u8 *)pOtaUpdateInfo);
++            pOtaUpdateInfo = NULL;
+         }
+-
+         /* OTA from offset 0*/
+         zcl_attr_fileOffset = 0;
+ 
+@@ -1532,18 +1382,12 @@ static status_t ota_queryNextImageRspHandler(zclIncomingAddrInfo_t *pAddrInfo, o
+             return ZCL_STA_ABORT;
+         }
+ 
+-        u16 sectorNumUsed = g_otaCtx.downloadImageSize / FLASH_SECTOR_SIZE + 1;
+-        u32 baseAddr = (mcuBootAddr) ? 0 : FLASH_ADDR_OF_OTA_IMAGE;
+-
+-        for (u16 i = 0; i < sectorNumUsed; i++) {
+-            flash_erase(baseAddr + i * FLASH_SECTOR_SIZE);
+-        }
+-
+         pOtaUpdateInfo = (ota_updateInfo_t *)ev_buf_allocate(sizeof(ota_updateInfo_t));
+         if (!pOtaUpdateInfo) {
+ #if FLASH_PROTECT_ENABLE
+             flash_lock();
+ #endif
++            ota_upgradeComplete(ZCL_STA_INSUFFICIENT_SPACE);
+             return ZCL_STA_INSUFFICIENT_SPACE;
+         }
+ 
+@@ -1592,8 +1436,7 @@ static status_t ota_imageBlockRspHandler(zclIncomingAddrInfo_t *pAddrInfo, ota_i
+                                           pImageBlockRsp->rsp.success.data);
+ 
+             if (status == ZCL_STA_SUCCESS) {
+-                //save download code info
+-                TL_SCHEDULE_TASK(ota_saveUpdateInfo2NV, NULL);
++                /* The staging slot is disposable until the boot record is committed. */
+ 
+                 if (zcl_attr_imageUpgradeStatus == IMAGE_UPGRADE_STATUS_DOWNLOAD_COMPLETE) {
+                     req.st = ZCL_STA_SUCCESS;
+@@ -1608,8 +1451,6 @@ static status_t ota_imageBlockRspHandler(zclIncomingAddrInfo_t *pAddrInfo, ota_i
+                 } else {
+                     ota_sendImageBlockReq(NULL);
+                 }
+-            } else {
+-                ota_upgradeComplete(status);
+             }
+         }
+     } else if (pImageBlockRsp->st == ZCL_STA_WAIT_FOR_DATA) {
+@@ -1659,6 +1500,7 @@ static status_t ota_imageBlockRspHandler(zclIncomingAddrInfo_t *pAddrInfo, ota_i
+         req.manuCode = pImageBlockRsp->rsp.success.manuCode;
+ 
+         ota_upgradeEndReqSend(&req);
++        ota_upgradeComplete(status);
+     }
+ 
+     return ZCL_STA_SUCCESS;
+diff --git a/tl_zigbee_sdk/stack/zigbee/zcl/zcl_reporting.c b/tl_zigbee_sdk/stack/zigbee/zcl/zcl_reporting.c
+index ddfc2f3..444f5a5 100644
+--- a/tl_zigbee_sdk/stack/zigbee/zcl/zcl_reporting.c
++++ b/tl_zigbee_sdk/stack/zigbee/zcl/zcl_reporting.c
+@@ -27,6 +27,7 @@
+  * INCLUDES
+  */
+ #include "zcl_include.h"
++#include "c01z_diag.h"
+ 
+ #define REPORT_DEBUG_ENABLE     0
+ 
+@@ -492,7 +493,8 @@ _CODE_ZCL_ static void reportAttrs(void)
+             dstEpInfo.dstAddrMode = APS_DSTADDR_EP_NOTPRESETNT;
+             dstEpInfo.profileId = profileID;
+ 
+-            zcl_sendReportAttrsCmd(endpoint, &dstEpInfo, TRUE, ZCL_FRAME_SERVER_CLIENT_DIR, clusterID, (zclReportCmd_t *)&report);
++            u8 status = zcl_sendReportAttrsCmd(endpoint, &dstEpInfo, TRUE, ZCL_FRAME_SERVER_CLIENT_DIR, clusterID, (zclReportCmd_t *)&report);
++            c01z_diag_report(clusterID, status);
+         }
+     } while (again);
+ }
+diff --git a/tl_zigbee_sdk/stack/zigbee/bdb/bdb.c b/tl_zigbee_sdk/stack/zigbee/bdb/bdb.c
+--- a/tl_zigbee_sdk/stack/zigbee/bdb/bdb.c
++++ b/tl_zigbee_sdk/stack/zigbee/bdb/bdb.c
+@@ -29,6 +29,7 @@
+  * INCLUDES
+  */
+ #include "../common/includes/zb_common.h"
++#include "c01z_counter.h"
+ #include "../zcl/zcl_include.h"
+ #include "../zcl/zll_commissioning/zcl_zll_commissioning_internal.h"
+ #include "includes/bdb.h"
+@@ -1587,12 +1588,20 @@
+ 
+     BDB_STATE_SET(BDB_STATE_INIT);
+ 
+-    /* security config, must be first. */
++    /* Reserve a checkpoint before the security stack restores its live counter. */
++    u32 reserved = c01z_reserve_counter();
++    if (reserved) {
+ #if SECURITY_ENABLE
+-    ss_zdoInit(g_bdbCtx.securityDisable ? FALSE : TRUE);
++        ss_zdoInit(g_bdbCtx.securityDisable ? FALSE : TRUE);
+ #else
+-    ss_zdoInit(FALSE);
+-#endif
++        ss_zdoInit(FALSE);
++#endif
++    }
++    if (!reserved || ss_ib.outgoingFrameCounter != reserved) {
++        g_bdbCtx.initResult = BDB_INIT_STATUS_FAILURE;
++        TL_SCHEDULE_TASK(bdb_initDone, NULL);
++        return 1;
++    }
+ 
+     /* set supported key negotiation methods */
+     bdb_keyNegotiationMethods(ZB_KEY_NEGOTIAION_METHODS);
+diff --git a/tl_zigbee_sdk/proj/drivers/drv_nv.c b/tl_zigbee_sdk/proj/drivers/drv_nv.c
+--- a/tl_zigbee_sdk/proj/drivers/drv_nv.c
++++ b/tl_zigbee_sdk/proj/drivers/drv_nv.c
+@@ -1005,7 +1005,8 @@
+         }
+     }
+ 
+-    return ret;
++    /* All flash writes succeeded, including creation of a previously absent journal. */
++    return NV_SUCC;
+ }
+ 
+ nv_sts_t nv_nwkFrameCountSaveToFlash(u32 frameCount)

@@ -1,0 +1,48 @@
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightEpCfg.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightEpCfg.c
+@@ -125,4 +125,5 @@
+  */
+ const u16 sampleLight_outClusterList[] = {
++    ZCL_CLUSTER_GEN_TIME,
+ #ifdef ZCL_OTA
+     ZCL_CLUSTER_OTA,
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_sampleLightCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_sampleLightCb.c
+@@ -49,4 +49,5 @@
+  */
+ #ifdef ZCL_READ
++#include "c01z_service.h"
+ static void sampleLight_zclReadRspCmd(zclIncoming_t *pInMsg);
+ #endif
+@@ -143,4 +144,5 @@
+     u16 clusterId = pApsdeInd->indInfo.cluster_id;
+ 
++    if (clusterId == ZCL_CLUSTER_GEN_TIME) c01z_time_response(pInMsg);
+     (void)pReadRspCmd;
+     (void)clusterId;
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
+@@ -42,4 +42,5 @@
+  * LOCAL VARIABLES
+  */
++#include "c01z_service.h"
+ static ev_timer_event_t *onWithTimedOffTimerEvt = NULL;
+ 
+@@ -247,6 +248,16 @@
+         switch (cmdId) {
+         case ZCL_CMD_ONOFF_ON:
++        case ZCL_CMD_ONOFF_TOGGLE:
++            if (!g_zcl_onOffAttrs.onOff) {
++                u8 preset = c01z_plain_on_level();
++                if (preset) {
++                    c01z_fade_stop();
++                    g_zcl_levelAttrs.curLevel = preset;
++                    c01z_refresh_level();
++                }
++            }
++            sampleLight_onOffUpdate(cmdId);
++            break;
+         case ZCL_CMD_ONOFF_OFF:
+-        case ZCL_CMD_ONOFF_TOGGLE:
+             sampleLight_onOffUpdate(cmdId);
+             break;

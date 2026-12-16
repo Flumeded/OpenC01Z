@@ -1,0 +1,16 @@
+0	boot_reset_vector
+10	boot_irq_vector
+86	boot_reset
+60a8	sub_0060a8
+60d4	sub_0060d4
+6118	sub_006118
+614c	sub_00614c
+61a8	sub_0061a8
+64fc	sub_0064fc
+6524	cpu_set_gpio_wakeup
+658c	sub_00658c
+65cc	sub_0065cc
+6614	sub_006614
+6638	sub_006638
+68b8	sub_0068b8
+6938	sub_006938

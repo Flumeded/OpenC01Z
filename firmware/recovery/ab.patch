@@ -1,0 +1,161 @@
+--- a/tl_zigbee_sdk/apps/common/comm_cfg.h
++++ b/tl_zigbee_sdk/apps/common/comm_cfg.h
+@@ -54,7 +54,7 @@
+ 
+ /* APP image address. */
+ #if BOOT_LOADER_MODE
+-#define APP_IMAGE_ADDR                  0x08000
++#define APP_IMAGE_ADDR                  C01Z_SLOT
+ #else
+ #define APP_IMAGE_ADDR                  0x0000
+ #endif
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
+@@ -173,6 +173,8 @@
+  */
+ void zbdemo_bdbInitCb(u8 status, u8 joinedNetwork)
+ {
++    extern void trial_network_ready(int fresh);
++    if (status == BDB_INIT_STATUS_SUCCESS) trial_network_ready(!joinedNetwork && zb_isDeviceFactoryNew());
+     printf("bdbInitCb: sta = %x, joined = %x\n", status, joinedNetwork);
+ 
+     if (status == BDB_INIT_STATUS_SUCCESS) {
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h
+@@ -76,7 +76,7 @@
+ #define FLASH_PROTECT_ENABLE                    1
+ 
+ /* Watch dog module */
+-#define MODULE_WATCHDOG_ENABLE                  0
++#define MODULE_WATCHDOG_ENABLE                  1
+ 
+ /* UART module */
+ #if (ZBHCI_UART)
+--- a/tl_zigbee_sdk/apps/common/main.c
++++ b/tl_zigbee_sdk/apps/common/main.c
+@@ -47,7 +47,7 @@
+     drv_enable_irq();
+ 
+ #if MODULE_WATCHDOG_ENABLE
+-    drv_wd_setInterval(600);
++    drv_wd_setInterval(4000);
+     drv_wd_start();
+ #endif
+ 
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
+@@ -35,6 +35,8 @@
+ #include "gp.h"
+ #include "sampleLight.h"
+ #include "c01z_diag.h"
++#include "trial.h"
++#include "rapid_boot.h"
+ #include "sampleLightCtrl.h"
+ #include "app_ui.h"
+ //#include "factory_reset.h"
+@@ -67,7 +68,7 @@
+ //running code firmware information
+ ota_preamble_t sampleLight_otaInfo = {
+     .fileVer          = FILE_VERSION,
+-    .imageType        = IMAGE_TYPE,
++    .imageType        = REC_IMAGE_TYPE(REC_PEER),
+     .manufacturerCode = MANUFACTURER_CODE,
+ };
+ #endif
+@@ -227,6 +229,9 @@
+ 
+ void app_task(void)
+ {
++    rapid_boot_poll();
++    trial_poll();
++    c01z_diag_gpio_poll();
+     if (BDB_STATE_GET() == BDB_STATE_IDLE) {
+         //factoryRst_handler();
+ 
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
+@@ -59,8 +59,12 @@
+  * Refer to ZCL OTA specification for details.
+  */
+ #define MANUFACTURER_CODE               MANUFACTURER_CODE_TELINK//Telink ID
+-#define IMAGE_TYPE                      0xD3A3
+-#define FILE_VERSION                    0x00000068
++#if C01Z_SLOT == 0x10000
++#define IMAGE_TYPE 0xca01
++#else
++#define IMAGE_TYPE 0xca02
++#endif
++#define FILE_VERSION                    0x0000006b
+ 
+ /* Pre-compiled link configuration. */
+ #define IS_BOOT_LOADER_IMAGE            0
+--- a/tl_zigbee_sdk/platform/boot/8258/cstartup_8258.S
++++ b/tl_zigbee_sdk/platform/boot/8258/cstartup_8258.S
+@@ -127,6 +127,8 @@
+ 
+ 	.org 0x18
+ 	.word	(_bin_size_)
++    .org 0x1c
++    .word C01Z_SLOT
+ 	.extern  main
+ 
+ 	.org 0x20
+--- a/tl_zigbee_sdk/proj/drivers/drv_nv_cfg.h
++++ b/tl_zigbee_sdk/proj/drivers/drv_nv_cfg.h
+@@ -234,6 +234,6 @@
+ #define FLASH_OTA_IMAGE_MAX_SIZE        (FLASH_ADDR_OTA_IMAGE_END - FLASH_ADDR_OF_OTA_IMAGE)
+ #else
+ // C01Z uses the source-address record consumed by its original bootloader.
+-#define FLASH_ADDR_OF_OTA_IMAGE         0x60000u
+-#define FLASH_OTA_IMAGE_MAX_SIZE        0x54000u
+-#endif
++#define FLASH_ADDR_OF_OTA_IMAGE         ((C01Z_SLOT == 0x10000) ? 0x68000u : 0x10000u)
++#define FLASH_OTA_IMAGE_MAX_SIZE        0x57000u
++#endif
+--- a/tl_zigbee_sdk/stack/zigbee/ota/ota.c
++++ b/tl_zigbee_sdk/stack/zigbee/ota/ota.c
+@@ -981,6 +981,7 @@
+                 otaClientInfo.otaElementLen < 36 || otaClientInfo.otaElementLen > C01Z_APP_CAPACITY)
+                 return ZCL_STA_INVALID_IMAGE;
+ 
++            if (!trial_is_confirmed()) return ZCL_STA_ABORT;
+             // Only erase the disposable slot after checking the complete targeted header.
+             flash_unlock();
+             for (u32 pos = 0; pos < otaClientInfo.otaElementLen; pos += FLASH_SECTOR_SIZE)
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
+@@ -274,6 +274,7 @@
+     light_init();
+ 
+-    //factoryRst_init(zb_factoryReset);
++    if (!isRetention)
++        rapid_boot_init();
+ 
+     /* Initialize Stack */
+     stack_init();
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c
+@@ -31,3 +31,4 @@
+ #include "sampleLight.h"
+ #include "c01z_diag.h"
++#include "rapid_boot.h"
+ #include "sampleLightCtrl.h"
+@@ -498,4 +499,9 @@
++static bool requested_output;
++
+ static void hwLight_onOffUpdate(bool onOff)
+ {
++    requested_output = onOff;
++    if (rapid_boot_light_held())
++        onOff = FALSE;
+     if (onOff) {
+ #if COLOR_RGB_SUPPORT
+@@ -534,3 +540,8 @@
++void light_restore_after_boot(void)
++{
++    hwLight_onOffUpdate(requested_output);
++}
++
+ static void light_onOffUpdate(void)
+ {
+     zcl_onOffAttr_t *pOnOff = zcl_onoffAttrGet();

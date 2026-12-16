@@ -1,0 +1,3 @@
+kind	address	symbol	source	section	bytes
+functions	0000658c	analog_read,analog_write	platform/chip_8258/analog.c	.ram_code	128
+function	00006938	sub_wr_ana	platform/chip_8258/bsp.c	.text.sub_wr_ana	64

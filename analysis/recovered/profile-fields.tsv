@@ -1,0 +1,77 @@
+flash_descriptor	field	ram	field_bytes	type_byte	device_value
+0005ad98	Jsonver	00843f50	6	1	1.0.0
+0005ada4	category	00843f56	5	1	0501
+0005adb0	cmod	00843f5b	6	1	c
+0005adbc	module	00843f61	16	1	ZT3L
+0005adc8	wfcfg	00843f71	10	1	spcl_auto
+0005add4	rstnum	00843f7b	1	0	4
+0005ade0	rstaddnum	00843f7c	1	0	
+0005adec	rstmode	00843f7d	1	0	
+0005adf8	wfct	00843f7e	1	0	10
+0005ae04	remdmode	00843f7f	1	0	1
+0005ae10	pairt	00843f80	2	0	15
+0005ae1c	rstcor	00843f82	1	1	c
+0005ae28	rstbr	00843f83	1	0	76
+0005ae34	rsttemp	00843f84	1	0	100
+0005ae40	defcolor	00843f85	1	1	c
+0005ae4c	defbright	00843f86	1	0	100
+0005ae58	deftemp	00843f87	1	0	100
+0005ae64	zllvalue	00843f88	4	1	-50
+0005ae70	onoffmode	00843f8c	1	0	0
+0005ae7c	onofftime	00843f8e	2	0	800
+0005ae88	pmemory	00843f90	1	0	1
+0005ae94	cwtype	00843f91	1	0	0
+0005aea0	cwmaxp	00843f92	1	0	100
+0005aeac	brightmin	00843f93	1	0	1
+0005aeb8	brightmax	00843f94	1	0	100
+0005aec4	colormin	00843f96	1	0	10
+0005aed0	colormax	00843f95	1	0	100
+0005aedc	dmod	00843f97	1	0	0
+0005aee8	ctrl_pin	00843f98	1	0	
+0005aef4	ctrl_lv	00843f99	1	0	
+0005af00	pwmhz	00843f9c	4	0	500
+0005af0c	r_pin	00843fa0	1	0	
+0005af18	r_lv	00843fa1	1	0	
+0005af24	g_pin	00843fa2	1	0	
+0005af30	g_lv	00843fa3	1	0	
+0005af3c	b_pin	00843fa4	1	0	
+0005af48	b_lv	00843fa5	1	0	
+0005af54	c_pin	00843fa6	1	0	4
+0005af60	c_lv	00843fa7	1	0	1
+0005af6c	w_pin	00843fa8	1	0	
+0005af78	w_lv	00843fa9	1	0	
+0005af84	iicr	00843faa	1	0	
+0005af90	iicg	00843fab	1	0	
+0005af9c	iicb	00843fac	1	0	
+0005afa8	iicc	00843fad	1	0	
+0005afb4	iicw	00843fae	1	0	
+0005afc0	iicscl	00843faf	1	0	
+0005afcc	iicsda	00843fb0	1	0	
+0005afd8	wampere	00843fb1	1	0	
+0005afe4	campere	00843fb2	1	0	
+0005aff0	iicwcur	00843fb3	1	0	
+0005affc	iicccur	00843fb4	1	0	
+0005b008	ehwcur	00843fb5	1	0	
+0005b014	ehccur	00843fb6	1	0	
+0005b020	2235wcur	00843fb7	1	0	
+0005b02c	2235ccur	00843fb8	1	0	
+0005b038	2335wcur	00843fb9	1	0	
+0005b044	2335ccur	00843fba	1	0	
+0005b050	cjwcur	00843fbb	1	0	
+0005b05c	cjccur	00843fbc	1	0	
+0005b068	dwcur	00843fbd	1	0	
+0005b074	dccur	00843fbe	1	0	
+0005b080	drgbcur	00843fbf	1	0	
+0005b08c	gmkr	00843fc0	1	0	
+0005b098	gmkg	00843fc1	1	0	
+0005b0a4	gmkb	00843fc2	1	0	
+0005b0b0	gmwr	00843fc3	1	0	
+0005b0bc	gmwg	00843fc4	1	0	
+0005b0c8	gmwb	00843fc5	1	0	
+0005b0d4	prodagain	00843fc6	1	0	0
+0005b0e0	cagt	00843fc7	1	0	1
+0005b0ec	wt	00843fc8	1	0	0
+0005b0f8	rgbt	00843fc9	1	0	0
+0005b104	notdisturb	00843fca	1	0	0
+0005b110	colorpfun	00843fcb	1	0	
+0005b11c	colormaxp	00843fcc	1	0	

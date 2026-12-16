@@ -1,0 +1,340 @@
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
+@@ -60,7 +60,7 @@
+  */
+ #define MANUFACTURER_CODE               MANUFACTURER_CODE_TELINK//Telink ID
+ #define IMAGE_TYPE                      0xD3A3
+-#define FILE_VERSION                    0x00000068
++#define FILE_VERSION                    0x0000006d
+ 
+ /* Pre-compiled link configuration. */
+ #define IS_BOOT_LOADER_IMAGE            0
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/app_cfg.h
+@@ -76,7 +76,7 @@
+ #define FLASH_PROTECT_ENABLE                    1
+ 
+ /* Watch dog module */
+-#define MODULE_WATCHDOG_ENABLE                  0
++#define MODULE_WATCHDOG_ENABLE                  1
+ 
+ /* UART module */
+ #if (ZBHCI_UART)
+@@ -202,7 +202,7 @@
+ #define ZCL_GROUP_SUPPORT                       1
+ #define ZCL_SCENE_SUPPORT                       1
+ #define ZCL_OTA_SUPPORT                         1
+-#define ZCL_GP_SUPPORT                          1
++#define ZCL_GP_SUPPORT                          0
+ #define ZCL_WWAH_SUPPORT                        0
+ #if TOUCHLINK_SUPPORT
+ #define ZCL_ZLL_COMMISSIONING_SUPPORT           1
+--- a/tl_zigbee_sdk/apps/common/main.c
++++ b/tl_zigbee_sdk/apps/common/main.c
+@@ -47,7 +47,7 @@
+     drv_enable_irq();
+ 
+ #if MODULE_WATCHDOG_ENABLE
+-    drv_wd_setInterval(600);
++    drv_wd_setInterval(4000);
+     drv_wd_start();
+ #endif
+ 
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.c
+@@ -35,6 +35,8 @@
+ #include "gp.h"
+ #include "sampleLight.h"
+ #include "c01z_diag.h"
++#include "rapid_boot.h"
++#include "c01z_public.h"
+ #include "sampleLightCtrl.h"
+ #include "app_ui.h"
+ //#include "factory_reset.h"
+@@ -227,6 +229,10 @@
+ 
+ void app_task(void)
+ {
++    rapid_boot_poll();
++    c01z_fade_poll();
++    c01z_diag_poll();
++    c01z_diag_gpio_poll();
+     if (BDB_STATE_GET() == BDB_STATE_IDLE) {
+         //factoryRst_handler();
+ 
+@@ -265,7 +271,8 @@
+ 
+     light_init();
+ 
+-    //factoryRst_init(zb_factoryReset);
++    if (!isRetention) rapid_boot_init();
++    c01z_light_settings_load();
+ 
+     /* Initialize Stack */
+     stack_init();
+@@ -299,6 +306,7 @@
+                             ZCL_CLUSTER_GEN_ON_OFF, ZCL_ATTRID_ONOFF,
+                             1, 120, (u8 *)&reportableChange);//min = 1s, max = 120s
+ #if ZCL_LEVEL_CTRL_SUPPORT
++    reportableChange[0] = 1;
+     bdb_defaultReportingCfg(SAMPLE_LIGHT_ENDPOINT, HA_PROFILE_ID,
+                             ZCL_CLUSTER_GEN_LEVEL_CONTROL, ZCL_ATTRID_LEVEL_CURRENT_LEVEL,
+                             1, 120, (u8 *)&reportableChange);
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLightCtrl.c
+@@ -31,6 +31,8 @@
+ #include "zcl_include.h"
+ #include "sampleLight.h"
+ #include "c01z_diag.h"
++#include "c01z_public.h"
++#include "rapid_boot.h"
+ #include "sampleLightCtrl.h"
+ #include <math.h>
+ 
+@@ -99,8 +101,8 @@
+  */
+ void pwmSet(u8 chn, u8 level)
+ {
+-    u32 cmp_tick = ((u32)level * PMW_MAX_TICK) / ZCL_LEVEL_ATTR_MAX_LEVEL;
+-    drv_pwm_cfg(chn, (u16)cmp_tick, PMW_MAX_TICK);
++    u16 period = C01Z_PWM_CLOCK_HZ / c01z_pwm_hz;
++    drv_pwm_cfg(chn, c01z_light_compare(level, period), period);
+     c01z_diag_pwm();
+ }
+ #endif
+@@ -497,8 +499,12 @@
+  *
+  * @return  None
+  */
++static bool requested_output;
++
+ static void hwLight_onOffUpdate(bool onOff)
+ {
++    requested_output = onOff;
++    if (rapid_boot_light_held()) onOff = FALSE;
+     if (onOff) {
+ #if COLOR_RGB_SUPPORT
+         drv_pwm_start(R_LIGHT_PWM_CHANNEL);
+@@ -539,6 +545,16 @@
+  *
+  * @return  None
+  */
++void light_restore_after_boot(void)
++{
++    hwLight_onOffUpdate(requested_output);
++}
++
++void c01z_refresh_level(void)
++{
++    light_levelUpdate();
++}
++
+ static void light_onOffUpdate(void)
+ {
+     zcl_onOffAttr_t *pOnOff = zcl_onoffAttrGet();
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
+@@ -130,25 +130,28 @@
+     }
+ }
+ 
++static u8 rejoinDelaySeconds = 3;
++static bool parentLost;
++
+ static s32 sampleLight_rejoinBackoff(void *arg)
+ {
+-    static bool rejoinMode = REJOIN_SECURITY;
+-
+-    if (zb_isDeviceFactoryNew() || zb_isDeviceJoinedNwk()) {
++    (void)arg;
++
++    if (zb_isDeviceFactoryNew() || (!parentLost && zb_isDeviceJoinedNwk())) {
+         rejoinBackoffTimerEvt = NULL;
+         return -1;
+     }
+ 
+-    printf("rejoin mode = %d\n", rejoinMode);
+-
+-    zb_rejoinSecModeSet(rejoinMode);
++    if (BDB_STATE_GET() != BDB_STATE_IDLE) return 1000;
++
++    zb_rejoinSecModeSet(REJOIN_SECURITY);
+     zb_rejoinReq(zb_apsChannelMaskGet(), g_bdbAttrs.scanDuration);
+ 
+-    if (!ss_securityModeIsDistributed()) {
+-        rejoinMode = !rejoinMode;
+-    }
+-
+-    return 0;
++    if (rejoinDelaySeconds < 60) {
++        rejoinDelaySeconds *= 2;
++        if (rejoinDelaySeconds > 60) rejoinDelaySeconds = 60;
++    }
++    return rejoinDelaySeconds * 1000 + (zb_random() & 511);
+ }
+ 
+ void sampleLight_rejoinTimerStart(void)
+@@ -156,7 +159,8 @@
+     printf("start rejoin timer\n");
+ 
+     if (!rejoinBackoffTimerEvt) {
+-        rejoinBackoffTimerEvt = TL_ZB_TIMER_SCHEDULE(sampleLight_rejoinBackoff, NULL, 60 * 1000);
++        rejoinDelaySeconds = 3;
++        rejoinBackoffTimerEvt = TL_ZB_TIMER_SCHEDULE(sampleLight_rejoinBackoff, NULL, 3000 + (zb_random() & 511));
+     }
+ }
+ 
+@@ -191,6 +195,7 @@
+         }
+     } else {
+         heartInterval = 200;
++        if (joinedNetwork || !zb_isDeviceFactoryNew()) sampleLight_rejoinTimerStart();
+     }
+ 
+ #if DEBUG_HEART
+@@ -216,8 +221,11 @@
+ {
+     printf("bdbCommCb: sta = %x\n", status);
+ 
++    c01z_diag_commissioning(status);
+     switch (status) {
+     case BDB_COMMISSION_STA_SUCCESS:
++        parentLost = FALSE;
++        if (rejoinBackoffTimerEvt) TL_ZB_TIMER_CANCEL(&rejoinBackoffTimerEvt);
+         heartInterval = 1000;
+ 
+ #ifdef ZCL_OTA
+@@ -249,6 +257,10 @@
+     case BDB_COMMISSION_STA_NO_SCAN_RESPONSE:
+         break;
+     case BDB_COMMISSION_STA_NOT_PERMITTED:
++        break;
++    case BDB_COMMISSION_STA_PARENT_LOST:
++        parentLost = TRUE;
++        sampleLight_rejoinTimerStart();
+         break;
+     case BDB_COMMISSION_STA_REJOIN_FAILURE:
+     case BDB_LOSS_CONNECTIVITY:
+--- a/tl_zigbee_sdk/proj/drivers/drv_nv.c
++++ b/tl_zigbee_sdk/proj/drivers/drv_nv.c
+@@ -720,21 +720,11 @@
+                         }
+ 
+                         ret = nv_write_item(sgl, id, idxInfo[i].itemId, opSect, wItemIdx, idxInfo[i].size - sizeof(itemHdr_t), (u8 *)idxInfo[i].offset, TRUE);
+-						
++                        /* Keep the old sector authoritative until every live item is copied. */
++                        if (ret != NV_SUCC) return ret;
+                         sizeusedAddr += idxInfo[i].size;
+                         sizeusedAddr = ((sizeusedAddr + 0x03) & (~0x03));
+-                        wItemIdx += 1;
+-							
+-                        if (ret != NV_SUCC) {
+-                            if (ret == NV_ITEM_CHECK_ERROR) {
+-                                search = 0;
+-                                break;
+-                            } else if (ret == NV_NOT_ENOUGH_SAPCE || ret == NV_CHECK_SUM_ERROR) {
+-                                return ret;
+-                            } else {
+-                                continue;
+-                            }
+-                        }
++                        ++wItemIdx;
+                     }
+                 }
+                 idxTotalNum -= readIdxNum;
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c
+@@ -33,6 +33,7 @@
+ #include "sampleLight.h"
+ #include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
++#include "c01z_public.h"
+ 
+ #ifdef ZCL_LEVEL_CTRL
+ 
+@@ -181,41 +182,8 @@ static void sampleLight_LevelTimerStop(void)
+  */
+ void sampleLight_moveToLevelProcess(u8 cmdId, moveToLvl_t *cmd)
+ {
+-    zcl_levelAttr_t *pLevel = zcl_levelAttrGet();
+-
+-    pLevel->remainingTime = ((cmd->transitionTime == 0) || (cmd->transitionTime == 0xFFFF)) ? 1 : cmd->transitionTime;
+-
+-    levelInfo.withOnOff = (cmdId == ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF) ? TRUE : FALSE;
+-    levelInfo.currentLevel256 = (u16)(pLevel->curLevel) << 8;
+-
+-    s32 step256 = ((s32)(cmd->level - pLevel->curLevel)) << 8;
+-    levelInfo.stepLevel256 = step256 / (s32)pLevel->remainingTime;
+-
+-    step256 = (step256 > 0) ? (step256) : (-step256);
+-    levelInfo.compensation = (u16)(step256 % (s32)pLevel->remainingTime);
+-
+-    light_applyUpdate(&pLevel->curLevel, &levelInfo.currentLevel256,
+-                      &levelInfo.stepLevel256, &pLevel->remainingTime,
+-                      ZCL_LEVEL_ATTR_MIN_LEVEL, ZCL_LEVEL_ATTR_MAX_LEVEL, FALSE);
+-#if COLOR_CCT_SUPPORT
+-    sampleLight_coupleColorTemp();
+-#endif
+-    light_refresh(LIGHT_STA_LEVEL);
+-
+-    if (levelInfo.withOnOff) {
+-        if (levelInfo.stepLevel256 > 0) {
+-            sampleLight_onOffUpdate(ZCL_CMD_ONOFF_ON);
+-        } else if (pLevel->curLevel <= ZCL_LEVEL_ATTR_MIN_LEVEL) {
+-            sampleLight_onOffUpdate(ZCL_CMD_ONOFF_OFF);
+-        }
+-    }
+-
+-    if (pLevel->remainingTime) {
+-        sampleLight_LevelTimerStop();
+-        levelTimerEvt = TL_ZB_TIMER_SCHEDULE(sampleLight_levelTimerEvtCb, NULL, ZCL_LEVEL_CHANGE_INTERVAL);
+-    } else {
+-        sampleLight_LevelTimerStop();
+-    }
++    sampleLight_LevelTimerStop();
++    c01z_fade_to(cmd->level, cmd->transitionTime, cmdId == ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF);
+ }
+ 
+ /*********************************************************************
+@@ -230,6 +198,7 @@ void sampleLight_moveToLevelProcess(u8 cmdId, moveToLvl_t *cmd)
+  */
+ static void sampleLight_moveProcess(u8 cmdId, move_t *cmd)
+ {
++    c01z_fade_stop();
+     zcl_levelAttr_t *pLevel = zcl_levelAttrGet();
+ 
+     levelInfo.withOnOff = (cmdId == ZCL_CMD_LEVEL_MOVE_WITH_ON_OFF) ? TRUE : FALSE;
+@@ -280,6 +249,7 @@ static void sampleLight_moveProcess(u8 cmdId, move_t *cmd)
+  */
+ static void sampleLight_stepProcess(u8 cmdId, step_t *cmd)
+ {
++    c01z_fade_stop();
+     zcl_levelAttr_t *pLevel = zcl_levelAttrGet();
+ 
+     pLevel->remainingTime = ((cmd->transitionTime == 0) || (cmd->transitionTime == 0xFFFF)) ? 1 : cmd->transitionTime;
+@@ -330,6 +300,7 @@ static void sampleLight_stepProcess(u8 cmdId, step_t *cmd)
+  */
+ static void sampleLight_stopProcess(u8 cmdId, stop_t *cmd)
+ {
++    c01z_fade_stop();
+     zcl_levelAttr_t *pLevel = zcl_levelAttrGet();
+     pLevel->remainingTime = 0;
+ 
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
+@@ -33,6 +33,7 @@
+ #include "sampleLight.h"
+ #include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
++#include "c01z_public.h"
+ 
+ /**********************************************************************
+  * LOCAL CONSTANTS
+@@ -89,6 +90,7 @@ void sampleLight_onOffUpdate(u8 cmd)
+         return;
+     }
+ 
++    c01z_fade_stop();
+     //update attributes
+     if (onOff == ZCL_ONOFF_STATUS_ON) {
+         pOnOff->globalSceneControl = TRUE;

@@ -1,0 +1,39 @@
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
+@@ -152,7 +152,7 @@
+     if (BDB_STATE_GET() != BDB_STATE_IDLE) return 1000;
+ 
+     zb_rejoinSecModeSet(REJOIN_SECURITY);
+-    zb_rejoinReq(zb_apsChannelMaskGet(), g_bdbAttrs.scanDuration);
++    c01z_trace_rejoin_request(zb_rejoinReq(zb_apsChannelMaskGet(), g_bdbAttrs.scanDuration));
+ 
+     if (rejoinDelaySeconds < 60) {
+         rejoinDelaySeconds *= 2;
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
+@@ -64,7 +64,11 @@
+ 
+ #undef FILE_VERSION
+ #ifdef C01Z_PARENT_POLICY
+-#define FILE_VERSION                    0x00000070
++#ifdef C01Z_DIRECT_LQI
++#define FILE_VERSION                    0x00000074
++#else
++#define FILE_VERSION                    0x00000071
++#endif
+ #else
+ #define FILE_VERSION                    0x0000006f
+ #endif
+--- a/tl_zigbee_sdk/stack/zigbee/bdb/bdb.c
++++ b/tl_zigbee_sdk/stack/zigbee/bdb/bdb.c
+@@ -1677,8 +1677,10 @@
+     //bdb_updateTCLK(FALSE);
+ }
+ 
++#include "c01z_public.h"
+ _CODE_BDB_ static void bdb_rejoinConfirm(zdo_start_device_confirm_t *startDevCnf)
+ {
++    c01z_trace_rejoin_confirm(startDevCnf->status);
+     if (startDevCnf->status == SUCCESS) {
+         //g_bdbAttrs.commissioningStatus = BDB_COMMISSION_STA_SUCCESS;
+         g_bdbAttrs.nodeIsOnANetwork = 1;

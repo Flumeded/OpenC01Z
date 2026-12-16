@@ -1,0 +1,172 @@
+kind	address	symbol	source	section	bytes
+call	00000ac4	rf_setTrxState			0
+functions	0000113c	analog_read,analog_write	platform/chip_8258/analog.c	.ram_code	128
+call	00001618	tl_zbTaskPost			0
+call	00009970	__modsi3			0
+call	00009974	__divsi3			0
+call	00009978	__umodsi3			0
+function	00024bb8	drv_wd_clear	proj/drivers/drv_hw.c	.text.drv_wd_clear	12
+function	00026ddc	tl_printf_putChar	proj/common/tlPrintf.c	.text.tl_printf_putChar	28
+call	0002b16c	ev_enable_poll			0
+call	0002b4bc	ev_timer_taskCancel			0
+function	0002b504	sys_exceptionPost	proj/os/ev.c	.text.sys_exceptionPost	44
+function	0002b6fc	timer_set_mode	platform/chip_8258/timer.c	.text.timer_set_mode	104
+function	0002b764	timer_stop	platform/chip_8258/timer.c	.text.timer_stop	56
+function	0002b79c	timer_start	platform/chip_8258/timer.c	.text.timer_start	56
+function	0002bb7c	drv_adc_mode_pin_set	proj/drivers/drv_adc.c	.text.drv_adc_mode_pin_set	32
+function	0002bb9c	drv_adc_enable	proj/drivers/drv_adc.c	.text.drv_adc_enable	36
+function	0002c038	drv_uart_tx_irq_handler	proj/drivers/drv_uart.c	.text.drv_uart_tx_irq_handler	36
+function	0002c05c	drv_uart_tx_start	proj/drivers/drv_uart.c	.text.drv_uart_tx_start	144
+call	0002ceb4	nv_resetToFactoryNew			0
+function	0002cf98	strcpy	proj/common/string.c	.text.strcpy	16
+function	0002cfa8	memcmp	proj/common/string.c	.text.memcmp	48
+call	0002d00c	memset			0
+call	0002d05c	memcpy			0
+function	0002d0b0	strlen	proj/common/string.c	.text.strlen	20
+function	0002d0c4	strcmp	proj/common/string.c	.text.strcmp	48
+function	0002d0f4	strncpy	proj/common/string.c	.text.strncpy	60
+function	0002d37c	adc_set_resolution	platform/chip_8258/adc.c	.text.adc_set_resolution	104
+function	0002d448	adc_set_input_mode	platform/chip_8258/adc.c	.text.adc_set_input_mode	164
+call	0002d62c	adc_vbat_init			0
+call	0002d720	adc_base_init			0
+function	0002d994	rc_32k_cal	platform/chip_8258/clock.c	.text.rc_32k_cal	84
+function	0002dd8c	ota_sendImageBlockReqDelay	stack/zigbee/ota/ota.c	.text.ota_sendImageBlockReqDelay	20
+call	0002e2b0	ota_upgradeWait			0
+function	0002e2dc	ota_fileIdCmp	stack/zigbee/ota/ota.c	.text.ota_fileIdCmp	92
+call	0002eafc	sendImageBlockReq			0
+call	0002ec90	ota_upgradeEndReqSend			0
+function	0002ecd8	ota_upgradeWithWait	stack/zigbee/ota/ota.c	.text.ota_upgradeWithWait	84
+function	0002f4e4	xcrc32	proj/common/utility.c	.text.xcrc32	44
+function	0002f60c	rf_setTxPower	stack/ieee802154/phy/phy.c	.text.rf_setTxPower	28
+function	0002f628	rf_getLqi	stack/ieee802154/phy/phy.c	.text.rf_getLqi	44
+function	0002f654	rf_startEDScan	stack/ieee802154/phy/phy.c	.text.rf_startEDScan	44
+call	00030088	gp_proxyTabRestoreFromFlash			0
+function	000300a8	gp_proxyTabEntryClear	stack/zigbee/gp/gp_proxyTab.c	.text.gp_proxyTabEntryClear	40
+function	000300d0	gp_getProxyTabEntryTotalNum	stack/zigbee/gp/gp_proxyTab.c	.text.gp_getProxyTabEntryTotalNum	16
+function	000300e0	gp_getProxyTabEntryLen	stack/zigbee/gp/gp_proxyTab.c	.text.gp_getProxyTabEntryLen	172
+function	0003018c	gp_buildProxyTabEntryFormat	stack/zigbee/gp/gp_proxyTab.c	.text.gp_buildProxyTabEntryFormat	400
+function	0003031c	gp_getProxyTabByGpdId	stack/zigbee/gp/gp_proxyTab.c	.text.gp_getProxyTabByGpdId	160
+function	000303bc	gp_proxyTabEntryFreeGet	stack/zigbee/gp/gp_proxyTab.c	.text.gp_proxyTabEntryFreeGet	116
+function	00030430	lwSinkAddrListAdd	stack/zigbee/gp/gp_proxyTab.c	.text.lwSinkAddrListAdd	224
+function	00030510	lwSinkAddrListRemove	stack/zigbee/gp/gp_proxyTab.c	.text.lwSinkAddrListRemove	324
+function	00030654	sinkGroupListAdd	stack/zigbee/gp/gp_proxyTab.c	.text.sinkGroupListAdd	216
+function	0003072c	sinkGroupListRemove	stack/zigbee/gp/gp_proxyTab.c	.text.sinkGroupListRemove	192
+function	000307ec	zclGpProxyTabAttrUpdate	stack/zigbee/gp/gp_proxyTab.c	.text.zclGpProxyTabAttrUpdate	204
+function	000308b8	gpProxyTabInit	stack/zigbee/gp/gp_proxyTab.c	.text.gpProxyTabInit	36
+call	000310bc	ev_buf_allocate			0
+call	000311b0	ev_buf_free			0
+function	0003132c	ll_calculate_AES_input	stack/zigbee/zcl/zll_commissioning/zcl_toucklink_security.c	.text.ll_calculate_AES_input	76
+function	00031818	gpio_setup_up_down_resistor	platform/chip_8258/gpio.c	.text.gpio_setup_up_down_resistor	108
+call	000321f8	rf_set_power_level_index			0
+function	00032258	IsPrime	platform/chip_8258/uart.c	.text.IsPrime	108
+function	000324a0	uart_dma_enable	platform/chip_8258/uart.c	.text.uart_dma_enable	76
+function	000324ec	uart_irq_enable	platform/chip_8258/uart.c	.text.uart_irq_enable	112
+call	0003255c	uart_dma_send			0
+function	000325b0	uart_is_parity_error	platform/chip_8258/uart.c	.text.uart_is_parity_error	16
+call	000329bc	zb_reset			0
+call	00032a48	drv_u32Rand			0
+call	00036478	zb_nlmeLeaveReq			0
+call	0003a15c	zcl_zllTouchLinkDeviceInformationRequest			0
+local_call	0003a390	zcl_zllTouchLinkIdentifyRequest		stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkDiscovery.c	0
+function	0003a748	zcl_zllTouchLinkDeviceInformationResponseHandler	stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkDiscovery.c	.text.zcl_zllTouchLinkDeviceInformationResponseHandler	40
+function	0003a914	zcl_zllTouchLinkDiscoveryStop	stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkDiscovery.c	.text.zcl_zllTouchLinkDiscoveryStop	108
+function	0003ac84	zcl_zllTouchLinkStartNetworkStartOrJoinTimeout	stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkJoinOrStart.c	.text.zcl_zllTouchLinkStartNetworkStartOrJoinTimeout	32
+local_call	0003b164	zcl_zllTouchLinkStartRouteRequest		stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkJoinOrStart.c	0
+local_call	0003b21c	zcl_zllTouchLinkNetworkJoinRealjoin		stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkJoinOrStart.c	0
+function	0003b334	zcl_zllTouchLinkNetworkStartOrJoinNwkLeave	stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkJoinOrStart.c	.text.zcl_zllTouchLinkNetworkStartOrJoinNwkLeave	120
+function	0003b634	zcl_zllTouchLinkStartNetworkStartOrJoinTimerStop	stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkJoinOrStart.c	.text.zcl_zllTouchLinkStartNetworkStartOrJoinTimerStop	76
+function	0003b680	zcl_zllTouchLinkLeaveCnfCb	stack/zigbee/zcl/zll_commissioning/zcl_zllTouchLinkJoinOrStart.c	.text.zcl_zllTouchLinkLeaveCnfCb	64
+call	0003bac0	zcl_zllTouchLinkFinish			0
+call	0003c7e8	zcl_reset			0
+function	0003c840	zcl_init	stack/zigbee/zcl/zcl.c	.text.zcl_init	32
+function	0003c9bc	zcl_getDataTypeLen	stack/zigbee/zcl/zcl.c	.text.zcl_getDataTypeLen	28
+function	0003c9d8	zcl_analogDataType	stack/zigbee/zcl/zcl.c	.text.zcl_analogDataType	36
+call	0003c9fc	zcl_getAttrSize			0
+function	0003ca80	zcl_analogDataBuild	stack/zigbee/zcl/zcl.c	.text.zcl_analogDataBuild	72
+call	0003cac8	zcl_findAttribute			0
+function	0003cb30	zcl_getAttrVal	stack/zigbee/zcl/zcl.c	.text.zcl_getAttrVal	84
+call	0003cb84	zcl_setAttrVal			0
+function	0003cbfc	zcl_attrRead	stack/zigbee/zcl/zcl.c	.text.zcl_attrRead	80
+function	0003cc4c	zcl_attrWrite	stack/zigbee/zcl/zcl.c	.text.zcl_attrWrite	136
+call	0003cd78	zcl_sendCmd			0
+call	0003e5bc	zcl_configureReporting			0
+call	0003fa0c	zcl_reportCfgInfoEntryFind			0
+function	00040540	zcl_group_add	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_add	144
+function	000405d0	zcl_group_view	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_view	56
+function	00040664	zcl_group_remove	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_remove	56
+function	0004069c	zcl_group_removeAll	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_removeAll	48
+function	000406cc	zcl_group_addIfIdentify	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_addIfIdentify	144
+function	0004075c	zcl_group_addGroupRsp	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_addGroupRsp	64
+function	0004079c	zcl_group_viewGroupRsp	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_viewGroupRsp	168
+function	000408a4	zcl_group_removeGroupRsp	stack/zigbee/zcl/general/zcl_group.c	.text.zcl_group_removeGroupRsp	60
+function	00040e50	zcl_identify_identifyQuery	stack/zigbee/zcl/general/zcl_identify.c	.text.zcl_identify_identifyQuery	48
+function	00040e80	zcl_identify_triggerEffect	stack/zigbee/zcl/general/zcl_identify.c	.text.zcl_identify_triggerEffect	60
+function	00040ebc	zcl_identify_identifyQueryRsp	stack/zigbee/zcl/general/zcl_identify.c	.text.zcl_identify_identifyQueryRsp	56
+call	000410dc	zcl_scene_clearEntry			0
+call	00041144	zcl_scene_findEntry			0
+call	00041224	zcl_scenesSave			0
+function	00041354	zcl_scene_removeSceneEntry	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_removeSceneEntry	44
+function	0004163c	zcl_scene_addScene	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_addScene	200
+function	00041704	zcl_scene_viewScene	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_viewScene	76
+function	00041750	zcl_scene_removeScene	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_removeScene	72
+function	00041798	zcl_scene_removeAllScene	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_removeAllScene	68
+function	000417dc	zcl_scene_storeScene	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_storeScene	72
+function	00041824	zcl_scene_recallScene	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_recallScene	104
+function	0004188c	zcl_scene_getSceneMemship	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_getSceneMemship	68
+function	000418d0	zcl_scene_copyScene	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_copyScene	132
+function	00041954	zcl_scene_sceneRsp	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_sceneRsp	92
+function	000419b0	zcl_scene_viewSceneRsp	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_viewSceneRsp	276
+function	00041ac4	zcl_scene_getSceneMembershipRsp	stack/zigbee/zcl/general/zcl_scene.c	.text.zcl_scene_getSceneMembershipRsp	188
+function	00042f68	zcl_ota_imageNotifySend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_imageNotifySend	176
+function	00043018	zcl_ota_queryNextImageReqSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_queryNextImageReqSend	160
+function	000430b8	zcl_ota_queryNextImageRspSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_queryNextImageRspSend	168
+function	00043160	zcl_ota_imageBlockReqSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_imageBlockReqSend	236
+function	0004324c	zcl_ota_imagePageReqSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_imagePageReqSend	228
+function	00043330	zcl_ota_imageBlockRspSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_imageBlockRspSend	300
+function	0004345c	zcl_ota_upgradeEndReqSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_upgradeEndReqSend	128
+function	000434dc	zcl_ota_upgradeEndRspSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_upgradeEndRspSend	188
+function	00043598	zcl_ota_queryDevSpecFileReqSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_queryDevSpecFileReqSend	168
+function	00043640	zcl_ota_queryDevSpecFileRspSend	stack/zigbee/zcl/ota_upgrading/zcl_ota.c	.text.zcl_ota_queryDevSpecFileRspSend	168
+function	0004370c	zcl_gp_notificationCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_notificationCmd	288
+function	0004382c	zcl_gp_commissioningNotificationCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_commissioningNotificationCmd	324
+function	00043970	zcl_gp_sinkTabReqCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_sinkTabReqCmd	216
+function	00043a48	zcl_gp_proxyTableRspCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_proxyTableRspCmd	164
+function	00043aec	zcl_gp_pairingCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_pairingCmd	516
+function	00043cf0	zcl_gp_proxyCommissioningModeCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_proxyCommissioningModeCmd	160
+function	00043d90	zcl_gp_responseCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_responseCmd	280
+function	00043ea8	zcl_gp_sinkTableRspCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_sinkTableRspCmd	164
+function	00043f4c	zcl_gp_proxyTableReqCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_proxyTableReqCmd	216
+function	00044024	zcl_gp_sinkCommissioningModeCmd	stack/zigbee/zcl/general/zcl_greenPower.c	.text.zcl_gp_sinkCommissioningModeCmd	124
+function	00047298	bdb_simpleDescReqTimeoutCb	stack/zigbee/bdb/bdb.c	.text.bdb_simpleDescReqTimeoutCb	32
+local_call	00047418	bdb_simpleDescReqSend		stack/zigbee/bdb/bdb.c	0
+function	00047efc	bdb_addIdentifyActiveEpForFB	stack/zigbee/bdb/bdb.c	.text.bdb_addIdentifyActiveEpForFB	116
+function	00047f70	bdb_defaultReportingCfg	stack/zigbee/bdb/bdb.c	.text.bdb_defaultReportingCfg	168
+function	00048018	bdb_attrSet	stack/zigbee/bdb/bdb.c	.text.bdb_attrSet	44
+function	00048044	bdb_attrGet	stack/zigbee/bdb/bdb.c	.text.bdb_attrGet	56
+call	0004807c	tl_bdbReset			0
+function	000480d0	tl_bdbReset2FN	stack/zigbee/bdb/bdb.c	.text.tl_bdbReset2FN	16
+call	0004f6f4	is_device_factory_new			0
+constant	00059978	CSWTCH.36	stack/zigbee/zcl/zcl.c	.rodata.CSWTCH.36	236
+constant	00059adc	crc32_table	proj/common/utility.c	.rodata.crc32_table	1024
+constant	0005a13c	g_bdbAttrTbl	stack/zigbee/bdb/bdb.c	.rodata.g_bdbAttrTbl	36
+constant	0005a1ac	Touchlink input labels	stack/zigbee/zcl/zll_commissioning/zcl_toucklink_security.c	.rodata.str1.4	16
+init	008433a4	myUartDriver	proj/drivers/drv_uart.c	.data.myUartDriver	12
+address	008433dc	g_zllTouchLink			0
+address	00843434	zcl_attr_downloadFileVer			0
+address	00843444	zcl_attr_imageTypeID			0
+init	00843454	cnt_rssi	stack/ieee802154/phy/phy.c	.data.cnt_rssi	4
+address	0084345c	zclGpAttr_gppMaxProxyTabEntries			0
+bss	00845ed8	tl_putChar	proj/common/tlPrintf.c	.bss.tl_putChar	4
+bss	008477dc	T_evtExcept	proj/os/ev.c	.bss.T_evtExcept	8
+bss	00847804	g_sysExceptCallback	proj/os/ev.c	.bss.g_sysExceptCallback	4
+bss	00847810	uartDrvTxBuf	proj/drivers/drv_uart.c	.bss.uartDrvTxBuf	4
+address	0084786c	zcl_attr_manufacturerID			0
+address	00847884	zclGpAttr_proxyTabEntry			0
+bss	008478f8	g_bdbCtx	stack/zigbee/bdb/bdb.c	.bss.g_bdbCtx	48
+address	00847e00	g_zbInfo			0
+address	008483d8	zcl_vars			0
+address	008483e4	zcl_seqNum			0
+address	00848cf4	soft_rssi			0
+bss	00848d0e	fPaEn	stack/ieee802154/phy/phy.c	.bss.fPaEn	1
+address	00848da0	sum_rssi			0
+address	00848da4	g_gpProxyTab			0

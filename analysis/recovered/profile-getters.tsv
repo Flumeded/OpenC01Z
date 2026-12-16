@@ -1,0 +1,62 @@
+entry	field	descriptor	unloaded_return	loaded_behavior
+0001df54	rstnum	0005add4	ff	3..255 writeback
+0001df78	rstaddnum	0005ade0	ff	raw
+0001df94	wfct	0005adf8	ff	raw
+0001dfb0	remdmode	0005ae04	ff	raw
+0001dfcc	pairt	0005ae10	ffff	6..65535 writeback
+0001dff4	rstcor	0005ae1c	ff	color code
+0001e044	rstbr	0005ae28	ff	10..100
+0001e06c	rsttemp	0005ae34	ff	0..100
+0001e094	defcolor	0005ae40	ff	color code
+0001e0e4	defbright	0005ae4c	ff	10..100
+0001e10c	deftemp	0005ae58	ff	0..100
+0001e134	zllvalue	0005ae64	ce	negative two digits
+0001e164	onoffmode	0005ae70	00	raw
+0001e180	pmemory	0005ae88	ff	raw
+0001e19c	notdisturb	0005b104	ff	raw
+0001e1b8	cwtype	0005ae94	ff	raw
+0001e1d4	cwmaxp	0005aea0	ff	raw
+0001e1f0	brightmin	0005aeac	ff	raw
+0001e20c	brightmax	0005aeb8	ff	raw
+0001e228	colormin	0005aec4	ff	raw
+0001e244	colormax	0005aed0	ff	raw
+0001e260	dmod	0005aedc	ff	raw
+0001e27c	ctrl_pin	0005aee8	ff	raw
+0001e298	ctrl_lv	0005aef4	ff	raw
+0001e2b4	pwmhz	0005af00	ffffffff	raw
+0001e2d0	r_pin	0005af0c	ff	raw
+0001e2ec	r_lv	0005af18	ff	raw
+0001e308	g_pin	0005af24	ff	raw
+0001e324	b_pin	0005af3c	ff	raw
+0001e340	c_pin	0005af54	ff	raw
+0001e35c	c_lv	0005af60	ff	raw
+0001e378	w_pin	0005af6c	ff	raw
+0001e394	iicr	0005af84	ff	raw
+0001e3b0	iicg	0005af90	ff	raw
+0001e3cc	iicb	0005af9c	ff	raw
+0001e3e8	iicc	0005afa8	ff	raw
+0001e404	iicw	0005afb4	ff	raw
+0001e420	iicscl	0005afc0	ff	raw
+0001e43c	iicsda	0005afcc	ff	raw
+0001e458	wampere	0005afd8	ff	raw
+0001e474	campere	0005afe4	ff	raw
+0001e490	ehwcur	0005b008	ff	raw
+0001e4ac	ehccur	0005b014	ff	raw
+0001e4c8	2235wcur	0005b020	ff	raw
+0001e4e4	2235ccur	0005b02c	ff	raw
+0001e500	2335wcur	0005b038	ff	raw
+0001e51c	2335ccur	0005b044	ff	raw
+0001e538	iicwcur	0005aff0	ff	raw
+0001e554	iicccur	0005affc	ff	raw
+0001e570	cjwcur	0005b050	ff	raw
+0001e58c	cjccur	0005b05c	ff	raw
+0001e5a8	dccur	0005b074	ff	raw
+0001e5c4	dwcur	0005b068	ff	raw
+0001e5e0	drgbcur	0005b080	ff	raw
+0001e680	prodagain	0005b0d4	ff	raw
+0001e69c	cagt	0005b0e0	ff	raw
+0001e6b8	wt	0005b0ec	ff	raw
+0001e6d4	rgbt	0005b0f8	ff	raw
+0001e6f0	colormaxp	0005b11c	ff	raw
+0001e70c	colorpfun	0005b110	ff	raw
+0001e73c	onofftime	0005ae7c	ffff	raw

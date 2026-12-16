@@ -1,0 +1,45 @@
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
+@@ -64,2 +64,9 @@
+ 
++#undef FILE_VERSION
++#ifdef C01Z_PARENT_POLICY
++#define FILE_VERSION                    0x00000070
++#else
++#define FILE_VERSION                    0x0000006f
++#endif
++
+ /* Pre-compiled link configuration. */
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
+@@ -37,2 +37,3 @@
+ #include "sampleLightCtrl.h"
++#include "c01z_link.h"
+ 
+@@ -135,2 +136,7 @@
+ 
++bool c01z_rejoin_timer_active(void)
++{
++    return rejoinBackoffTimerEvt != NULL;
++}
++
+ static s32 sampleLight_rejoinBackoff(void *arg)
+@@ -265,4 +271,7 @@
+     case BDB_COMMISSION_STA_REJOIN_FAILURE:
++        sampleLight_rejoinTimerStart();
++        break;
+     case BDB_LOSS_CONNECTIVITY:
+-        sampleLight_rejoinTimerStart();
++        if (zb_isDeviceJoinedNwk()) c01z_link_hint();
++        else sampleLight_rejoinTimerStart();
+         break;
+--- a/tl_zigbee_sdk/stack/zigbee/zdo/zdp.c
++++ b/tl_zigbee_sdk/stack/zigbee/zdo/zdp.c
+@@ -25,2 +25,3 @@
+ #include "../common/includes/zb_common.h"
++#include "c01z_link.h"
+ 
+@@ -161,2 +162,3 @@
+ 
++    c01z_link_response(pZdpInd);
+     zdp_cb_process(pZdpInd->seq_num, ind);

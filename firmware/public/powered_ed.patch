@@ -1,0 +1,19 @@
+--- a/tl_zigbee_sdk/stack/zigbee/af/zb_af.c
++++ b/tl_zigbee_sdk/stack/zigbee/af/zb_af.c
+@@ -53,6 +53,7 @@
+     #define SERVER_MASK                 (ND_DESC_STACK_REV)
+     #if ZB_MAC_RX_ON_WHEN_IDLE
+     #define MAC_CAPABILITY_FLAGS        (MAC_CAP_DEVICE_TYPE_RFD | \
++                                         MAC_CAP_POWER_SOURCE_MAINS | \
+                                          MAC_CAP_RX_ON_WHEN_IDLE | \
+                                          MAC_CAP_ALLOCATE_ADDRESS)
+     #else
+@@ -85,7 +86,7 @@
+ 
+ //power descriptor
+ static power_descriptor_t pdt = {
+-#if (ZB_COORDINATOR_ROLE || ZB_ROUTER_ROLE)
++#if (ZB_COORDINATOR_ROLE || ZB_ROUTER_ROLE || (ZB_ED_ROLE && ZB_MAC_RX_ON_WHEN_IDLE))
+     .current_power_mode                 = POWER_MODE_RECEIVER_SYNCHRONIZED_WHEN_ON_IDLE,
+     .available_power_sources            = POWER_SRC_MAINS_POWER,
+     .current_power_source               = POWER_SRC_MAINS_POWER,

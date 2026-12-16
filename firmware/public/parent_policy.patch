@@ -1,0 +1,46 @@
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/version_cfg.h
+@@ -60,7 +60,7 @@
+  */
+ #define MANUFACTURER_CODE               MANUFACTURER_CODE_TELINK//Telink ID
+ #define IMAGE_TYPE                      0xD3A3
+-#define FILE_VERSION                    0x0000006d
++#define FILE_VERSION                    0x0000006e
+ 
+ /* Pre-compiled link configuration. */
+ #define IS_BOOT_LOADER_IMAGE            0
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zb_appCb.c
+@@ -34,6 +34,7 @@
+ #include "ota.h"
+ #include "sampleLight.h"
+ #include "c01z_diag.h"
++#include "c01z_public.h"
+ #include "sampleLightCtrl.h"
+ 
+ /**********************************************************************
+@@ -137,7 +138,7 @@
+ {
+     (void)arg;
+ 
+-    if (zb_isDeviceFactoryNew() || (!parentLost && zb_isDeviceJoinedNwk())) {
++    if (zb_isDeviceFactoryNew() || (!parentLost && zb_isDeviceJoinedNwk() && !c01z_parent_mismatch())) {
+         rejoinBackoffTimerEvt = NULL;
+         return -1;
+     }
+@@ -181,6 +182,7 @@
+ 
+     if (status == BDB_INIT_STATUS_SUCCESS) {
+         if (joinedNetwork) {
++            if (c01z_parent_mismatch()) sampleLight_rejoinTimerStart();
+             heartInterval = 1000;
+ 
+ #ifdef ZCL_OTA
+@@ -226,6 +228,7 @@
+     case BDB_COMMISSION_STA_SUCCESS:
+         parentLost = FALSE;
+         if (rejoinBackoffTimerEvt) TL_ZB_TIMER_CANCEL(&rejoinBackoffTimerEvt);
++        if (c01z_parent_mismatch()) sampleLight_rejoinTimerStart();
+         heartInterval = 1000;
+ 
+ #ifdef ZCL_OTA

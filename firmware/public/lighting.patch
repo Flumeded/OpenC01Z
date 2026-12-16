@@ -1,0 +1,332 @@
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_levelCb.c
+@@ -31,6 +31,7 @@
+ #include "zb_api.h"
+ #include "zcl_include.h"
+ #include "sampleLight.h"
++#include "c01z_service.h"
+ #include "c01z_diag.h"
+ #include "sampleLightCtrl.h"
+ #include "c01z_public.h"
+@@ -298,7 +299,7 @@
+  *
+  * @return	None
+  */
+-static void sampleLight_stopProcess(u8 cmdId, stop_t *cmd)
++void sampleLight_cancelLevelChange(void)
+ {
+     c01z_fade_stop();
+     zcl_levelAttr_t *pLevel = zcl_levelAttrGet();
+@@ -322,6 +323,9 @@
+ {
+     if (pAddrInfo->dstEp == SAMPLE_LIGHT_ENDPOINT) {
+         c01z_diag_command(ZCL_CLUSTER_GEN_LEVEL_CONTROL, cmdId, pAddrInfo->seqNum);
++        if (cmdId == ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF &&
++            (!((moveToLvl_t *)cmdPayload)->level || !g_zcl_onOffAttrs.onOff))
++            c01z_countdown_cancel();
+         switch (cmdId) {
+         case ZCL_CMD_LEVEL_MOVE_TO_LEVEL:
+         case ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF:
+@@ -337,7 +341,7 @@
+             break;
+         case ZCL_CMD_LEVEL_STOP:
+         case ZCL_CMD_LEVEL_STOP_WITH_ON_OFF:
+-            sampleLight_stopProcess(cmdId, (stop_t *)cmdPayload);
++            sampleLight_cancelLevelChange();
+             break;
+         default:
+             break;
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_onOffCb.c
+@@ -207,31 +207,37 @@
+  *
+  * @return  None
+  */
+-static void sampleLight_onoff_offWithEffectProcess(zcl_onoff_offWithEffectCmd_t *cmd)
+-{
+-    zcl_onOffAttr_t *pOnOff = zcl_onoffAttrGet();
+-    pOnOff->globalSceneControl = FALSE;
+-
+-    //TODO:
+-
+-    sampleLight_onOffUpdate(ZCL_CMD_ONOFF_OFF);
+-}
+-
+-/*********************************************************************
+- * @fn      sampleLight_onoff_onWithRecallGlobalSceneProcess
+- *
+- * @brief
+- *
+- * @param   cmd
+- *
+- * @return  None
+- */
++static u8 globalSceneLevel;
++static bool globalSceneOn;
++
++static status_t sampleLight_onoff_offWithEffectProcess(zcl_onoff_offWithEffectCmd_t *cmd)
++{
++    if (!cmd || !((cmd->effectId == 0 && cmd->effectVariant <= 2) ||
++                  (cmd->effectId == 1 && cmd->effectVariant == 0)))
++        return ZCL_STA_INVALID_VALUE;
++    if (g_zcl_onOffAttrs.globalSceneControl) {
++        globalSceneLevel = g_zcl_levelAttrs.curLevel;
++        globalSceneOn = g_zcl_onOffAttrs.onOff;
++        g_zcl_onOffAttrs.globalSceneControl = FALSE;
++    }
++    if (cmd->effectId == 1 || cmd->effectVariant == 2) {
++        sampleLight_cancelLevelChange();
++        c01z_fade_two_stage_off(cmd->effectId == 1);
++        return ZCL_STA_SUCCESS;
++    }
++    moveToLvl_t off = {.level = 0, .transitionTime = cmd->effectVariant ? 0 : 8};
++    sampleLight_moveToLevelProcess(ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF, &off);
++    return ZCL_STA_SUCCESS;
++}
++
+ static void sampleLight_onoff_onWithRecallGlobalSceneProcess(void)
+ {
+-    zcl_onOffAttr_t *pOnOff = zcl_onoffAttrGet();
+-    pOnOff->globalSceneControl = TRUE;
+-
+-    //TODO:
++    if (g_zcl_onOffAttrs.globalSceneControl) return;
++    moveToLvl_t level = {.level = globalSceneLevel, .transitionTime = 0};
++    if (!globalSceneOn) sampleLight_onOffUpdate(ZCL_CMD_ONOFF_OFF);
++    sampleLight_moveToLevelProcess(globalSceneOn ? ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF :
++                                  ZCL_CMD_LEVEL_MOVE_TO_LEVEL, &level);
++    g_zcl_onOffAttrs.globalSceneControl = TRUE;
+ }
+ 
+ /*********************************************************************
+@@ -245,29 +251,39 @@
+  *
+  * @return  status_t
+  */
++/* Restore the last lit level if a switch interrupts a transition to Off. */
++void sampleLight_switch(u8 command, bool usePreset)
++{
++    bool wasOn = g_zcl_onOffAttrs.onOff;
++    bool turnOn = command == ZCL_CMD_ONOFF_ON || (command == ZCL_CMD_ONOFF_TOGGLE && !wasOn);
++    u8 level = c01z_fade_switch_level();
++    if (turnOn && !wasOn && usePreset) {
++        u8 preset = c01z_plain_on_level();
++        if (preset) level = preset;
++    }
++    sampleLight_cancelLevelChange();
++    /* Update the PWM compare while the gate is off when crossing from/to Off. */
++    if (!turnOn) sampleLight_onOffUpdate(ZCL_CMD_ONOFF_OFF);
++    if (level) {
++        g_zcl_levelAttrs.curLevel = level;
++        c01z_refresh_level();
++    }
++    if (turnOn) sampleLight_onOffUpdate(ZCL_CMD_ONOFF_ON);
++}
++
+ status_t sampleLight_onOffCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload)
+ {
+     if (pAddrInfo->dstEp == SAMPLE_LIGHT_ENDPOINT) {
+         c01z_diag_command(ZCL_CLUSTER_GEN_ON_OFF, cmdId, pAddrInfo->seqNum);
+         switch (cmdId) {
+         case ZCL_CMD_ONOFF_ON:
++        case ZCL_CMD_ONOFF_OFF:
+         case ZCL_CMD_ONOFF_TOGGLE:
+-            if (!g_zcl_onOffAttrs.onOff) {
+-                u8 preset = c01z_plain_on_level();
+-                if (preset) {
+-                    c01z_fade_stop();
+-                    g_zcl_levelAttrs.curLevel = preset;
+-                    c01z_refresh_level();
+-                }
+-            }
+-            sampleLight_onOffUpdate(cmdId);
+-            break;
+-        case ZCL_CMD_ONOFF_OFF:
+-            sampleLight_onOffUpdate(cmdId);
++            c01z_countdown_cancel();
++            sampleLight_switch(cmdId, TRUE);
+             break;
+         case ZCL_CMD_OFF_WITH_EFFECT:
+-            sampleLight_onoff_offWithEffectProcess((zcl_onoff_offWithEffectCmd_t *)cmdPayload);
+-            break;
++            return sampleLight_onoff_offWithEffectProcess((zcl_onoff_offWithEffectCmd_t *)cmdPayload);
+         case ZCL_CMD_ON_WITH_RECALL_GLOBAL_SCENE:
+             sampleLight_onoff_onWithRecallGlobalSceneProcess();
+             break;
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_sceneCb.c
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/zcl_sceneCb.c
+@@ -46,111 +46,32 @@
+  */
+ static void sampleLight_sceneRecallReqHandler(zclIncomingAddrInfo_t *pAddrInfo, zcl_sceneEntry_t *pScene)
+ {
+-    u8 *pData = pScene->extField;
+-    u16 clusterID = 0xFFFF;
+-    u8 extLen = 0;
+-
+-    while (pData < pScene->extField + pScene->extFieldLen) {
+-        clusterID = BUILD_U16(pData[0], pData[1]);
+-        pData += 2;//cluster id
+-
+-        extLen = *pData++;//length
+-
+-#ifdef ZCL_ON_OFF
+-        if (clusterID == ZCL_CLUSTER_GEN_ON_OFF) {
+-            if (extLen >= 1) {
+-                u8 onOff = *pData++;
+-
+-                sampleLight_onOffCb(pAddrInfo, onOff, NULL);
+-                extLen--;
+-            }
+-        } else
+-#endif
+-#ifdef ZCL_LEVEL_CTRL
+-        if (clusterID == ZCL_CLUSTER_GEN_LEVEL_CONTROL) {
+-            if (extLen >= 1) {
+-                moveToLvl_t moveToLevel = {0};
+-                moveToLevel.optPresent = 0;
+-                moveToLevel.level = *pData++;
+-                moveToLevel.transitionTime = pScene->transTime * 10 + pScene->transTime100ms;
+-
+-                sampleLight_levelCb(pAddrInfo, ZCL_CMD_LEVEL_MOVE_TO_LEVEL, &moveToLevel);
+-                extLen--;
+-            }
+-        }else
+-#endif
+-#ifdef ZCL_LIGHT_COLOR_CONTROL
+-        if (clusterID == ZCL_CLUSTER_LIGHTING_COLOR_CONTROL) {
+-            if (extLen >= 13) {
+-#if COLOR_RGB_SUPPORT && !defined(COLOR_X_Y_DISABLE)
+-                zcl_colorCtrlMoveToColorCmd_t move2Color = {0};
+-                move2Color.optPresent = 0;
+-                move2Color.colorX = BUILD_U16(pData[0], pData[1]);
+-                move2Color.colorY = BUILD_U16(pData[2], pData[3]);
+-                move2Color.transitionTime = pScene->transTime * 10 + pScene->transTime100ms;
+-#endif
+-                pData += 4;
+-                extLen -= 4;//x + y
+-
+-#if COLOR_RGB_SUPPORT && !defined(COLOR_X_Y_DISABLE)
+-                if (move2Color.colorX || move2Color.colorY) {
+-                    sampleLight_colorCtrlCb(pAddrInfo, ZCL_CMD_LIGHT_COLOR_CONTROL_MOVE_TO_COLOR, &move2Color);
+-                } else
+-#endif
+-                {
+-#if COLOR_RGB_SUPPORT
+-                    zcl_colorCtrlEnhancedMoveToHueAndSaturationCmd_t move2EnhHueAndSat = {0};
+-                    move2EnhHueAndSat.optPresent = 0;
+-                    move2EnhHueAndSat.enhancedHue = BUILD_U16(pData[0], pData[1]);
+-                    move2EnhHueAndSat.saturation = pData[2];
+-                    move2EnhHueAndSat.transitionTime = pScene->transTime * 10 + pScene->transTime100ms;
+-#endif
+-                    pData += 3;
+-                    extLen -= 3;//enhHue + sat
+-#if COLOR_RGB_SUPPORT
+-                    zcl_colorCtrlColorLoopSetCmd_t colorLoopSet = {0};
+-                    colorLoopSet.optPresent = 0;
+-                    colorLoopSet.updateFlags.bits.action = 1;
+-                    colorLoopSet.updateFlags.bits.direction = 1;
+-                    colorLoopSet.updateFlags.bits.time = 1;
+-                    colorLoopSet.action = pData[0] ? COLOR_LOOP_SET_ACTION_FROM_ENHANCED_CURRENT_HUE : COLOR_LOOP_SET_DEACTION;
+-                    colorLoopSet.direction = pData[1];
+-                    colorLoopSet.time = BUILD_U16(pData[2], pData[3]);
+-#endif
+-                    pData += 4;
+-                    extLen -= 4;//active + direction + time
+-#if COLOR_RGB_SUPPORT
+-                    if (move2EnhHueAndSat.enhancedHue || move2EnhHueAndSat.saturation) {
+-                        sampleLight_colorCtrlCb(pAddrInfo, ZCL_CMD_LIGHT_COLOR_CONTROL_ENHANCED_MOVE_TO_HUE_AND_SATURATION, &move2EnhHueAndSat);
+-                    }
+-
+-                    if (colorLoopSet.action || colorLoopSet.direction || colorLoopSet.time) {
+-                        sampleLight_colorCtrlCb(pAddrInfo, ZCL_CMD_LIGHT_COLOR_CONTROL_COLOR_LOOP_SET, &colorLoopSet);
+-                    }
+-#endif
+-#if COLOR_CCT_SUPPORT
+-                    zcl_colorCtrlMoveToColorTemperatureCmd_t move2CT = {0};
+-                    move2CT.optPresent = 0;
+-                    move2CT.colorTemperature = BUILD_U16(pData[0], pData[1]);
+-                    move2CT.transitionTime = pScene->transTime * 10 + pScene->transTime100ms;
+-#endif
+-                    pData += 2;
+-                    extLen -= 2;//colorTemperature
+-#if COLOR_CCT_SUPPORT
+-                    if (move2CT.colorTemperature) {
+-                        sampleLight_colorCtrlCb(pAddrInfo, ZCL_CMD_LIGHT_COLOR_CONTROL_MOVE_TO_COLOR_TEMPERATURE, &move2CT);
+-                    }
+-#endif
+-                }
+-            }
+-        }else
+-#endif
+-        {
+-            //do nothing
+-        }
+-
+-        pData += extLen;
+-    }
++    (void)pAddrInfo;
++    const u8 *field = pScene->extField;
++    unsigned remaining = pScene->extFieldLen;
++    if (remaining > sizeof(pScene->extField)) return;
++    int on = -1, level = -1;
++    while (remaining) {
++        if (remaining < 3 || field[2] > remaining - 3) return;
++        u16 cluster = BUILD_U16(field[0], field[1]);
++        unsigned size = field[2];
++        if (size && cluster == ZCL_CLUSTER_GEN_ON_OFF && field[3] <= 1) on = field[3];
++        if (size && cluster == ZCL_CLUSTER_GEN_LEVEL_CONTROL && field[3] <= 254) level = field[3];
++        remaining -= 3 + size;
++        field += 3 + size;
++    }
++    if (level < 0) {
++        if (on >= 0) sampleLight_switch(on ? ZCL_CMD_ONOFF_ON : ZCL_CMD_ONOFF_OFF, FALSE);
++        return;
++    }
++    if (on >= 0) sampleLight_cancelLevelChange();
++    if (on == 0) sampleLight_onOffUpdate(ZCL_CMD_ONOFF_OFF);
++    u32 duration = (u32)pScene->transTime * 10 + pScene->transTime100ms;
++    moveToLvl_t target = {.level = level, .transitionTime = duration > 65534 ? 65534 : duration};
++    if (on == 0) target.transitionTime = 0;
++    sampleLight_moveToLevelProcess(on == 1 ? ZCL_CMD_LEVEL_MOVE_TO_LEVEL_WITH_ON_OFF :
++                                       ZCL_CMD_LEVEL_MOVE_TO_LEVEL, &target);
++
+ }
+ 
+ /*********************************************************************
+--- a/tl_zigbee_sdk/stack/zigbee/zcl/general/zcl_onoff.c
++++ b/tl_zigbee_sdk/stack/zigbee/zcl/general/zcl_onoff.c
+@@ -171,7 +171,8 @@
+ 
+     if (status == ZCL_STA_SUCCESS) {
+         if (pInMsg->clusterAppCb) {
+-            pInMsg->clusterAppCb(&(pInMsg->addrInfo), pInMsg->hdr.cmd, &cmdPayload);
++            status = pInMsg->clusterAppCb(&(pInMsg->addrInfo), pInMsg->hdr.cmd, &cmdPayload);
++            if (status != ZCL_STA_SUCCESS) return status;
+ 
+ #ifdef ZCL_SCENE
+             u16 attrLen = 0;
+--- a/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.h
++++ b/tl_zigbee_sdk/apps/zigbee/sampleLight/sampleLight.h
+@@ -238,6 +238,9 @@
+ status_t sampleLight_identifyCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload);
+ status_t sampleLight_sceneCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload);
+ status_t sampleLight_onOffCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload);
++void sampleLight_switch(u8 command, bool usePreset);
++void sampleLight_cancelLevelChange(void);
++void sampleLight_moveToLevelProcess(u8 cmdId, moveToLvl_t *cmd);
+ status_t sampleLight_levelCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload);
+ status_t sampleLight_colorCtrlCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, void *cmdPayload);
+ 
+diff --git a/tl_zigbee_sdk/stack/zigbee/zcl/general/zcl_scene.c b/tl_zigbee_sdk/stack/zigbee/zcl/general/zcl_scene.c
+--- a/tl_zigbee_sdk/stack/zigbee/zcl/general/zcl_scene.c
++++ b/tl_zigbee_sdk/stack/zigbee/zcl/general/zcl_scene.c
+@@ -255,7 +255,8 @@
+     u8 addCnt = 0;
+ 
+     for (i = 0; i < sceneCnt; i++) {
+-        if (zcl_scene_findEntry(endpoint, pCopyScene->groupIdTo, sceneList[i]) == NULL) {
++        u8 targetId = ZB_SCENE_CLUSTER_COPY_SCENE_MODE_ALL(pCopyScene->mode) ? sceneList[i] : pCopyScene->sceneIdTo;
++        if (zcl_scene_findEntry(endpoint, pCopyScene->groupIdTo, targetId) == NULL) {
+             addCnt++;
+         }
+     }

@@ -1,0 +1,4 @@
+[submodule "firmware/telink_zigbee_sdk"]
+	path = firmware/telink_zigbee_sdk
+	url = https://github.com/telink-semi/telink_zigbee_sdk.git
+	shallow = true
